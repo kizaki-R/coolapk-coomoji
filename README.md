@@ -16,6 +16,12 @@ Built-in emoji extracted from the official Coolapk Android app (v16.7.5):
   - 頁面下方有「下載榜 / 複製榜」前 20 名
 - **整包下載**：<https://github.com/kizaki-R/coolapk-coomoji/releases/latest>
 
+## SEO 與社群分享
+
+- 已加入 canonical、keywords、Open Graph、Twitter Card 與 JSON-LD（`ImageGallery`）結構化資料。
+- 社群分享圖為 1200×630 PNG：`og-image.png`（繁中）、`og-image-zh-hans.png`（简中）；原始版面在 `scripts/social-card.html`，頁面切換語言時 OG/Twitter 的圖片與文字也會跟著切換。
+- `sitemap.xml` 列出畫廊首頁；`robots.txt` 允許收錄。GitHub Pages 專案站的 robots.txt 位於子路徑，Google 可能只讀取網域根目錄的 robots.txt，建議另外在 Google Search Console 提交 `https://kizaki-r.github.io/coolapk-coomoji/sitemap.xml`。
+
 ## 統計與排行榜
 
 - 按下卡片或預覽視窗的複製／下載按鈕（或直接點擊表情圖片、複製連結）時，頁面會呼叫公開的 [Abacus](https://github.com/JasonLovesDoggo/abacus) 計數器 +1；卡片按鈕、預覽視窗按鈕與排行榜會顯示該表情目前的次數。
@@ -66,10 +72,15 @@ coolapk-coomoji/
 │   ├── extract_coolapk_emojis.py
 │   ├── gallery_template.html
 │   ├── emoji_names.json
+│   ├── social-card.html          社群分享圖版面來源
 │   ├── update_stats.py
 │   └── requirements.txt
 ├── labels.json
 ├── stats.json                    下載／複製次數快照
+├── og-image.png                  社群分享圖（繁中，1200×630）
+├── og-image-zh-hans.png          社群分享圖（简中，1200×630）
+├── sitemap.xml
+├── robots.txt
 ├── index.html
 ├── README.md
 └── .gitignore
