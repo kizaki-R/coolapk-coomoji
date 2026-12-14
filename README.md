@@ -78,6 +78,27 @@ python scripts/extract_coolapk_emojis.py /path/to/CoolApk-16.7.5.apk -o coolapk-
 a323890ac9ab9757d3404fc13f8f0cf9f763e1af7e03c1ac6625c3cced77f344
 ```
 
+## 你也能自己拆（更新到新版本）
+
+不一定要等人更新。只要酷安沒有改變資源的儲存方式，你可以自己從新 APK 重新提取：
+
+1. 到 [酷安官網](https://www.coolapk.com/) 點「立即下載酷安Android版」，取得最新 APK。
+2. 準備 Python 3.9+（本專案以 Python 3.12 測試），然後執行：
+
+   ```bash
+   git clone https://github.com/kizaki-R/coolapk-coomoji.git
+   cd coolapk-coomoji
+   pip install -r scripts/requirements.txt
+   python scripts/extract_coolapk_emojis.py /path/to/CoolApk-新版本.apk -o coolapk-emojis
+   ```
+
+3. 打開 `coolapk-emojis/` 檢查結果。腳本會產生 `酷安表情/`、`牛牛表情/`、`其他/`、`預覽/`、`labels.json` 與互動畫廊 `index.html`。
+4. 若要更新本 repo，把產生的資料夾與檔案覆蓋回 repo 的對應位置，commit 並 push 即可（GitHub Pages 會自動重新部署）。若新版本移除了某些表情，記得把舊檔一併刪掉。
+
+- **會自動適應**：新增或刪除 `coolapk_emotion_*`、`niuniu_emotion_*` 表情時，數量、名稱、預覽與畫廊都會跟著更新。
+- **可能需要修改腳本**：資源前綴改名、改成遠端下載（酷幣貼紙就是例子）、加密容器、split APK 拆分，或 `resources.arsc` 格式讓 androguard 解析失敗。
+- 本專案只在 **CoolApk 16.7.5** 實測；新版若失敗，歡迎開 issue 附上版本號與錯誤訊息。
+
 ## 授權與聲明
 
 - 本專案僅供個人收藏、技術研究與粉絲交流，**請勿用於商業用途**。
