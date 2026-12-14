@@ -12,7 +12,17 @@ Built-in emoji extracted from the official Coolapk Android app (v16.7.5):
   - 點擊任一張表情即可放大預覽
   - 可單張「下載 PNG」、把圖片「複製」到剪貼簿，或複製圖片連結
   - 可依「酷安表情 / 牛牛表情」分組，或輸入檔名搜尋
+  - 每張表情會顯示下載／複製次數，頁面下方有「下載榜 / 複製榜」前 20 名
 - **整包下載**：<https://github.com/kizaki-R/coolapk-coomoji/releases/latest>
+
+## 統計與排行榜
+
+- 按下「下載 PNG」或「複製圖片／複製連結」時，頁面會呼叫公開的 [Abacus](https://github.com/JasonLovesDoggo/abacus) 計數器 +1；卡片與預覽視窗會顯示該表情目前的次數。
+- 排行榜由 GitHub Actions 每隔約 2 小時抓取所有計數器，寫入 `stats.json`；畫廊再讀取這份快照顯示「下載榜 / 複製榜」前 20 名。Actions 排程可能延遲，因此排名不是即時，頁面會顯示快照時間。
+- 你剛按下的那一次會即時更新該表情的數字；其他表情與排名要等下一次快照。
+- 計數 key 形式為 `dl_<set>_<name>` / `cp_<set>_<name>`，namespace 為 `kizaki-r-coolapk-coomoji`。計數是公開匿名的，只儲存次數，不儲存個人識別資訊。
+- 「複製」次數包含「複製圖片」與「複製連結」；「下載」次數以按下畫廊內的下載按鈕為準。
+- 若第三方服務不可用，畫廊仍可正常使用，只是統計不會更新。想手動更新快照可執行 `python scripts/update_stats.py`（需要網路，約 2 分鐘）。
 
 ## 預覽
 
@@ -28,13 +38,15 @@ Built-in emoji extracted from the official Coolapk Android app (v16.7.5):
 | `牛牛表情/` | 32 | `niuniu_emotion_` | 「牛牛」表情組 |
 | `其他/` | 1 | `niuniu_emotion_tab_logo` | 表情面板 tab 圖示，不算表情本身 |
 | `預覽/` | 3 | — | 含檔名的預覽拼圖 |
-| `scripts/` | — | — | 提取腳本與依賴 |
+| `scripts/` | — | — | 提取、統計腳本與依賴 |
+| `.github/workflows/` | — | — | 定期更新統計快照的 Actions |
 
 - 所有圖片皆為 APK 內原生 **96×96 PNG**、透明背景（RGBA，少數為 LA/P 模式）。
 - 檔名沿用 APK 資源名並去掉前綴：`酷安表情/1_hahaha.png` 對應 `coolapk_emotion_1_hahaha`。
 - 無重複圖片（131 / 32 張皆唯一）。
 - `labels.json`：App 內表情名稱陣列（酷安 108 個、牛牛 32 個；另有酷幣貼紙名稱清單）。
-- `index.html`：可互動的縮圖畫廊，支援放大預覽、單張下載、複製圖片、搜尋與分組；GitHub Pages 即由此檔提供。
+- `index.html`：可互動的縮圖畫廊，支援放大預覽、單張下載、複製圖片、搜尋、分組與統計排行榜；GitHub Pages 即由此檔提供。
+- `stats.json`：下載／複製次數的排行榜快照（由 Actions 定期更新）。
 
 ## 目錄結構
 
@@ -44,11 +56,15 @@ coolapk-coomoji/
 ├── 牛牛表情/             32 張 PNG
 ├── 其他/                  1 張 PNG
 ├── 預覽/                  3 張預覽拼圖
+├── .github/workflows/
+│   └── update-stats.yml         定期抓取 Abacus 計數快照
 ├── scripts/
 │   ├── extract_coolapk_emojis.py
 │   ├── gallery_template.html
+│   ├── update_stats.py
 │   └── requirements.txt
 ├── labels.json
+├── stats.json                    下載／複製次數快照
 ├── index.html
 ├── README.md
 └── .gitignore
@@ -71,7 +87,7 @@ pip install -r scripts/requirements.txt
 python scripts/extract_coolapk_emojis.py /path/to/CoolApk-16.7.5.apk -o coolapk-emojis
 ```
 
-腳本會輸出 `酷安表情/`、`牛牛表情/`、`其他/`、`預覽/`、`labels.json` 與 `index.html`（用 `gallery_template.html` 產生）。
+腳本會輸出 `酷安表情/`、`牛牛表情/`、`其他/`、`預覽/`、`labels.json` 與 `index.html`（用 `gallery_template.html` 產生）。`stats.json` 由 Actions 定期更新；若新增表情，下一次快照會自動把新項目加入統計。
 此版本提取自 **CoolApk Android 16.7.5（build 2612081，arm64-v8a）**，APK SHA-256：
 
 ```

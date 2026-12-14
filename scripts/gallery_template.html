@@ -23,6 +23,7 @@ h1{font-size:20px;margin:0;letter-spacing:.2px}
 .tab.active{background:#fff;color:var(--accent-dark);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .gh-link{font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff;white-space:nowrap}
 .gh-link:hover{border-color:#c8ccd2}
+.title-links{display:flex;align-items:center;gap:8px}
 main{max-width:1180px;margin:0 auto;padding:20px}
 .count{font-size:13px;color:var(--muted);margin:0 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
@@ -33,7 +34,33 @@ main{max-width:1180px;margin:0 auto;padding:20px}
 .thumb{width:96px;height:96px;display:grid;place-items:center;border-radius:10px;background-color:#fff;background-image:linear-gradient(45deg,#f1f1f1 25%,transparent 25%),linear-gradient(-45deg,#f1f1f1 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#f1f1f1 75%),linear-gradient(-45deg,transparent 75%,#f1f1f1 75%);background-size:12px 12px;background-position:0 0,0 6px,6px -6px,-6px 0}
 .thumb img{width:96px;height:96px;object-fit:contain;display:block}
 .name{font-size:11px;color:#4b5563;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-stats{display:flex;align-items:center;justify-content:center;gap:7px;font-size:10px;line-height:1.1;color:#6b7280;font-variant-numeric:tabular-nums}
+.card-stats .stat{white-space:nowrap}
 .empty{display:none;padding:60px 0;text-align:center;color:var(--muted);font-size:14px}
+#ranking{scroll-margin-top:120px;margin-top:40px}
+.ranking-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.ranking-head h2{font-size:18px;margin:0}
+.rank-tabs{display:flex;gap:4px;background:#eef0f2;border-radius:10px;padding:3px}
+.rank-tab{border:0;background:transparent;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;color:#374151;white-space:nowrap;font-family:inherit}
+.rank-tab.active{background:#fff;color:var(--accent-dark);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.rank-meta{margin:0 0 10px;font-size:12px;line-height:1.6;color:var(--muted)}
+.rank-total{font-weight:600;color:#4b5563}
+.rank-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
+.rank-item + .rank-item{border-top:1px solid var(--line)}
+.rank-row{display:grid;grid-template-columns:30px 48px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;padding:9px 14px;border:0;background:transparent;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.rank-row:hover{background:#f9fafb}
+.rank-row:focus-visible{outline:3px solid rgba(22,163,74,.35);outline-offset:-3px}
+.rank-num{text-align:center;font-weight:700;font-size:14px;color:#9ca3af;font-variant-numeric:tabular-nums}
+.rank-num.top1{color:#d97706}
+.rank-num.top2{color:#6b7280}
+.rank-num.top3{color:#b45309}
+.rank-thumb{width:48px;height:48px;display:grid;place-items:center;border-radius:9px;border:1px solid #f0f0f0;background-color:#fff;background-image:linear-gradient(45deg,#f1f1f1 25%,transparent 25%),linear-gradient(-45deg,#f1f1f1 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#f1f1f1 75%),linear-gradient(-45deg,transparent 75%,#f1f1f1 75%);background-size:10px 10px;background-position:0 0,0 5px,5px -5px,-5px 0}
+.rank-thumb img{width:44px;height:44px;object-fit:contain;display:block}
+.rank-info{display:block;min-width:0}
+.rank-name{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-set{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+.rank-metric{font-size:13px;font-weight:600;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;color:#374151}
+.rank-empty{padding:28px 16px;text-align:center;color:var(--muted);font-size:13px}
 dialog{border:0;padding:0;border-radius:20px;background:transparent;max-width:none;max-height:none;overflow:visible}
 dialog::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(2px)}
 .viewer{background:#fff;border-radius:20px;padding:20px;width:min(92vw,440px);box-shadow:0 25px 60px rgba(0,0,0,.3)}
@@ -52,6 +79,7 @@ dialog::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(2px)}
 .btn.primary:hover{background:var(--accent-dark)}
 .btn svg{width:16px;height:16px;flex:none}
 .hint{font-size:12px;color:var(--muted);text-align:center;margin:12px 0 0;line-height:1.6}
+.viewer-stats{text-align:center;font-size:12px;color:#4b5563;margin:12px 0 0;font-variant-numeric:tabular-nums}
 footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:12px;line-height:1.7}
 footer a{color:#4b5563}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#111827;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:90vw;text-align:center}
@@ -70,7 +98,10 @@ footer a{color:#4b5563}
   <div class="header-inner">
     <div class="title-row">
       <h1>酷安內建 Emoji</h1>
-      <a class="gh-link" href="https://github.com/kizaki-R/coolapk-coomoji" target="_blank" rel="noopener">GitHub ↗</a>
+      <div class="title-links">
+        <a class="gh-link" href="#ranking">排行榜</a>
+        <a class="gh-link" href="https://github.com/kizaki-R/coolapk-coomoji" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
     </div>
     <p class="sub">點選任一張表情即可預覽、下載或複製圖片 · 96×96 透明 PNG · 共 <span id="totalCount"></span> 張</p>
     <div class="controls">
@@ -88,10 +119,23 @@ footer a{color:#4b5563}
   <p class="count" id="count"></p>
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty">找不到符合的表情，試試其他關鍵字。</div>
+
+  <section id="ranking" aria-labelledby="ranking-title">
+    <div class="ranking-head">
+      <h2 id="ranking-title">排行榜</h2>
+      <div class="rank-tabs" role="tablist" aria-label="排行榜類型">
+        <button class="rank-tab active" type="button" data-metric="dl" role="tab" aria-selected="true">下載榜</button>
+        <button class="rank-tab" type="button" data-metric="cp" role="tab" aria-selected="false">複製榜</button>
+      </div>
+    </div>
+    <p class="rank-meta"><span class="rank-total" id="rankTotal"></span><span id="rankNote"></span></p>
+    <ol class="rank-list" id="rankList"></ol>
+  </section>
 </main>
 
 <footer>
   圖片提取自 Coolapk Android 16.7.5，著作權屬於酷安及其創作者，僅供個人收藏與研究，請勿商用。
+  下載／複製次數由 <a href="https://github.com/JasonLovesDoggo/abacus" target="_blank" rel="noopener">Abacus</a> 匿名計數，排行榜約每 2 小時更新。
   <a href="https://github.com/kizaki-R/coolapk-coomoji" target="_blank" rel="noopener">原始碼與說明</a>
 </footer>
 
@@ -106,6 +150,7 @@ footer a{color:#4b5563}
       <img id="viewerImg" alt="" width="300" height="300">
       <button class="nav" id="nextBtn" type="button" aria-label="下一張">›</button>
     </div>
+    <p class="viewer-stats" id="viewerStats"></p>
     <div class="actions">
       <a class="btn primary" id="downloadBtn" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
@@ -138,6 +183,13 @@ const viewerImg = document.getElementById('viewerImg');
 const viewerTitle = document.getElementById('viewerTitle');
 const downloadBtn = document.getElementById('downloadBtn');
 const toastEl = document.getElementById('toast');
+const viewerStatsEl = document.getElementById('viewerStats');
+const rankListEl = document.getElementById('rankList');
+const rankTotalEl = document.getElementById('rankTotal');
+const rankNoteEl = document.getElementById('rankNote');
+const rankTabs = Array.from(document.querySelectorAll('.rank-tab'));
+const COUNTER_BASE = 'https://abacus.jasoncameron.dev';
+const COUNTER_NAMESPACE = 'kizaki-r-coolapk-coomoji';
 
 document.getElementById('totalCount').textContent = EMOJIS.length;
 
@@ -147,6 +199,10 @@ let visible = [];
 let pos = 0;
 let toastTimer = 0;
 const cards = [];
+const cardStats = [];
+let statsStatus = 'loading';
+let rankMetric = 'dl';
+const STATS = { updated_at: null, items: {} };
 
 EMOJIS.forEach((emoji, index) => {
   const card = document.createElement('button');
@@ -168,6 +224,20 @@ EMOJIS.forEach((emoji, index) => {
   name.textContent = emoji.name;
   card.appendChild(thumb);
   card.appendChild(name);
+  const statsLine = document.createElement('div');
+  statsLine.className = 'card-stats';
+  const statDl = document.createElement('span');
+  statDl.className = 'stat';
+  statDl.title = '下載次數';
+  statDl.textContent = '↓ 0';
+  const statCp = document.createElement('span');
+  statCp.className = 'stat';
+  statCp.title = '複製次數（圖片或連結）';
+  statCp.textContent = '⧉ 0';
+  statsLine.appendChild(statDl);
+  statsLine.appendChild(statCp);
+  card.appendChild(statsLine);
+  cardStats.push({ dl: statDl, cp: statCp });
   card.addEventListener('click', () => openViewer(index));
   cards.push(card);
   gridEl.appendChild(card);
@@ -205,6 +275,7 @@ function showCurrent() {
   viewerTitle.textContent = e.name + ' · ' + SET_LABEL[e.set];
   downloadBtn.href = e.file;
   downloadBtn.download = e.name + '.png';
+  updateViewerStats(e);
 }
 
 function syncViewer() {
@@ -255,6 +326,17 @@ tabs.forEach((tab) => {
     syncViewer();
   });
 });
+rankTabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    rankMetric = tab.dataset.metric;
+    rankTabs.forEach(t => {
+      const on = t === tab;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    buildRanking();
+  });
+});
 
 function toast(message) {
   toastEl.textContent = message;
@@ -265,6 +347,178 @@ function toast(message) {
 
 function currentEmoji() {
   return visible.length ? EMOJIS[visible[pos]] : null;
+}
+
+function statsFor(emoji) {
+  const key = emoji.set + '/' + emoji.name;
+  let s = STATS.items[key];
+  if (!s) s = STATS.items[key] = { dl: 0, cp: 0 };
+  if (typeof s.dl !== 'number') s.dl = Number(s.dl) || 0;
+  if (typeof s.cp !== 'number') s.cp = Number(s.cp) || 0;
+  return s;
+}
+
+function formatTime(iso) {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return String(iso || '未知');
+  const pad = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '/' + pad(d.getMonth() + 1) + '/' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
+
+function updateViewerStats(emoji) {
+  const s = statsFor(emoji);
+  viewerStatsEl.textContent = '↓ 下載 ' + s.dl + ' 次 ・ ⧉ 複製 ' + s.cp + ' 次';
+}
+
+function updateStatsUI() {
+  EMOJIS.forEach((emoji, i) => {
+    const s = statsFor(emoji);
+    cardStats[i].dl.textContent = '↓ ' + s.dl;
+    cardStats[i].cp.textContent = '⧉ ' + s.cp;
+  });
+  if (dialog.open) {
+    const e = currentEmoji();
+    if (e) updateViewerStats(e);
+  }
+  buildRanking();
+}
+
+function buildRanking() {
+  const label = rankMetric === 'dl' ? '下載' : '複製';
+  const rows = EMOJIS.map((emoji, index) => ({ emoji, index, stats: statsFor(emoji) }))
+    .map(row => ({ ...row, value: rankMetric === 'dl' ? row.stats.dl : row.stats.cp }))
+    .filter(row => row.value > 0)
+    .sort((a, b) => (b.value - a.value)
+      || ((b.stats.dl + b.stats.cp) - (a.stats.dl + a.stats.cp))
+      || (a.index - b.index))
+    .slice(0, 20);
+
+  let totalDl = 0, totalCp = 0;
+  EMOJIS.forEach(emoji => {
+    const s = statsFor(emoji);
+    totalDl += s.dl;
+    totalCp += s.cp;
+  });
+  rankTotalEl.textContent = '總計：下載 ' + totalDl + ' 次 · 複製 ' + totalCp + ' 次';
+
+  if (statsStatus === 'loading' && !rows.length) {
+    rankNoteEl.textContent = ' · 統計載入中…';
+  } else if (statsStatus === 'error' && !rows.length) {
+    rankNoteEl.textContent = ' · 無法載入 stats.json';
+  } else if (!rows.length) {
+    rankNoteEl.textContent = ' · 還沒有' + label + '紀錄，點一張表情開始吧';
+  } else {
+    const when = STATS.updated_at ? formatTime(STATS.updated_at) : '未知';
+    rankNoteEl.textContent = ' · 依' + label + '次數排序（前 20 名）· 快照更新：' + when;
+  }
+
+  rankListEl.replaceChildren();
+  if (!rows.length) {
+    const li = document.createElement('li');
+    li.className = 'rank-empty';
+    li.textContent = statsStatus === 'loading'
+      ? '排行榜載入中…'
+      : statsStatus === 'error'
+        ? '統計資料暫時無法取得，請稍後再試。'
+        : '目前還沒有' + label + '紀錄。';
+    rankListEl.appendChild(li);
+    return;
+  }
+
+  rows.forEach((row, idx) => {
+    const li = document.createElement('li');
+    li.className = 'rank-item';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'rank-row';
+    btn.setAttribute('aria-label', '預覽 ' + row.emoji.name + '（第 ' + (idx + 1) + ' 名）');
+    const num = document.createElement('span');
+    num.className = 'rank-num' + (idx < 3 ? ' top' + (idx + 1) : '');
+    num.textContent = String(idx + 1);
+    const thumb = document.createElement('span');
+    thumb.className = 'rank-thumb';
+    const img = document.createElement('img');
+    img.src = row.emoji.file;
+    img.alt = row.emoji.name;
+    img.width = 44;
+    img.height = 44;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    thumb.appendChild(img);
+    const info = document.createElement('div');
+    info.className = 'rank-info';
+    const nameEl = document.createElement('div');
+    nameEl.className = 'rank-name';
+    nameEl.textContent = row.emoji.name;
+    const setEl = document.createElement('div');
+    setEl.className = 'rank-set';
+    setEl.textContent = SET_LABEL[row.emoji.set];
+    info.appendChild(nameEl);
+    info.appendChild(setEl);
+    const metric = document.createElement('span');
+    metric.className = 'rank-metric';
+    metric.textContent = label + ' ' + row.value + ' 次';
+    btn.appendChild(num);
+    btn.appendChild(thumb);
+    btn.appendChild(info);
+    btn.appendChild(metric);
+    btn.addEventListener('click', () => openFromRanking(row.index));
+    li.appendChild(btn);
+    rankListEl.appendChild(li);
+  });
+}
+
+function openFromRanking(index) {
+  activeSet = 'all';
+  query = '';
+  searchEl.value = '';
+  tabs.forEach(t => {
+    const on = t.dataset.set === 'all';
+    t.classList.toggle('active', on);
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  render();
+  openViewer(index);
+}
+
+async function loadStats() {
+  try {
+    const res = await fetch('stats.json?v=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (!data || !data.items || typeof data.items !== 'object') throw new Error('invalid stats.json');
+    STATS.updated_at = data.updated_at || null;
+    Object.entries(data.items).forEach(([key, val]) => {
+      const cur = STATS.items[key] || { dl: 0, cp: 0 };
+      STATS.items[key] = {
+        dl: Math.max(Number(cur.dl) || 0, Number(val.dl) || 0),
+        cp: Math.max(Number(cur.cp) || 0, Number(val.cp) || 0)
+      };
+    });
+    statsStatus = 'ready';
+  } catch (err) {
+    statsStatus = 'error';
+    console.warn('無法載入 stats.json', err);
+  }
+  updateStatsUI();
+}
+
+function recordHit(emoji, kind) {
+  const key = (kind === 'dl' ? 'dl_' : 'cp_') + emoji.set + '_' + emoji.name;
+  const url = COUNTER_BASE + '/hit/' + COUNTER_NAMESPACE + '/' + encodeURIComponent(key);
+  fetch(url, { cache: 'no-store', keepalive: true })
+    .then(res => {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(data => {
+      if (data && Number.isFinite(Number(data.value))) {
+        const s = statsFor(emoji);
+        s[kind] = Math.max(s[kind] || 0, Number(data.value));
+        updateStatsUI();
+      }
+    })
+    .catch(err => console.warn('統計更新失敗', kind, emoji.name, err));
 }
 
 async function copyImage() {
@@ -283,11 +537,13 @@ async function copyImage() {
     });
     await navigator.clipboard.write([new ClipboardItem({ 'image/png': blobPromise })]);
     toast('已複製圖片，可直接貼上');
+    recordHit(e, 'cp');
   } catch (err1) {
     try {
       const blob = await (await fetch(url)).blob();
       await navigator.clipboard.write([new ClipboardItem({ [blob.type || 'image/png']: blob })]);
       toast('已複製圖片，可直接貼上');
+      recordHit(e, 'cp');
     } catch (err2) {
       toast('複製失敗：瀏覽器不支援或未允許剪貼簿權限，請改用「下載 PNG」');
     }
@@ -301,6 +557,7 @@ async function copyLink() {
   try {
     await navigator.clipboard.writeText(url);
     toast('已複製圖片連結');
+    recordHit(e, 'cp');
   } catch (err) {
     const area = document.createElement('textarea');
     area.value = url;
@@ -311,6 +568,7 @@ async function copyLink() {
     try {
       document.execCommand('copy');
       toast('已複製圖片連結');
+      recordHit(e, 'cp');
     } catch (err2) {
       toast('複製連結失敗，請手動複製網址');
     }
@@ -320,8 +578,14 @@ async function copyLink() {
 
 document.getElementById('copyBtn').addEventListener('click', copyImage);
 document.getElementById('copyLinkBtn').addEventListener('click', copyLink);
+downloadBtn.addEventListener('click', () => {
+  const e = currentEmoji();
+  if (e) recordHit(e, 'dl');
+});
 
 render();
+buildRanking();
+loadStats();
 </script>
 </body>
 </html>
