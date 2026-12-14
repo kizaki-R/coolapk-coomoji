@@ -64,7 +64,7 @@ main{max-width:1280px;margin:0 auto;padding:24px 28px 8px}
 .count{display:flex;align-items:center;font-size:12px;letter-spacing:.03em;color:var(--muted);margin:0 0 16px}
 .count::before{content:"";display:inline-block;width:18px;height:2px;border-radius:2px;background:var(--accent);margin-right:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px}
-.card{position:relative;padding:6px 6px 12px;transition:transform .2s ease;display:flex;flex-direction:column;align-items:center;gap:8px}
+.card{position:relative;padding:6px 6px 10px;transition:transform .2s ease;display:flex;flex-direction:column;align-items:center;gap:6px}
 .card:hover{transform:translateY(-4px)}
 .thumb-wrap{position:relative}
 .thumb-btn{border:0;background:transparent;padding:0;margin:0;cursor:pointer;border-radius:32px;display:block}
@@ -79,6 +79,15 @@ main{max-width:1280px;margin:0 auto;padding:24px 28px 8px}
 .preview-btn:focus-visible{outline:3px solid rgba(22,163,74,.35);outline-offset:1px}
 .preview-btn svg{width:15px;height:15px;display:block}
 .name{font-size:11px;font-weight:500;color:#64748b;letter-spacing:.01em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-actions{display:flex;gap:2px;width:100%;margin-top:0}
+.mini-btn{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid transparent;border-radius:999px;padding:6px 6px;font:inherit;font-size:11px;font-weight:500;line-height:1.15;cursor:pointer;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums;transition:background .15s,border-color .15s,color .15s,transform .15s,box-shadow .15s}
+.mini-btn:active{transform:scale(.98)}
+.mini-btn:focus-visible{outline:3px solid rgba(22,163,74,.35);outline-offset:1px}
+.mini-btn b{font-weight:700}
+.mini-btn.copy{background:transparent;border-color:transparent;color:#64748b}
+.mini-btn.copy:hover{background:#fff;border-color:var(--line);color:#0f172a;box-shadow:0 4px 12px rgba(15,23,42,.05)}
+.mini-btn.dl{background:rgba(236,253,245,.78);border-color:rgba(187,247,208,.9);color:#047857}
+.mini-btn.dl:hover{background:#dcfce7;border-color:#86efac}
 .empty{display:none;margin:24px 0;padding:48px 20px;text-align:center;border:1px dashed #cbd5e1;border-radius:20px;background:rgba(255,255,255,.6);color:var(--muted);font-size:14px}
 
 /* Ranking */
@@ -187,8 +196,6 @@ footer a{color:#475569;text-decoration-color:#cbd5e1;text-underline-offset:2px}
         <span class="chip"><span data-i18n="chipTotalPrefix">共</span> <strong id="totalCount"></strong> <span data-i18n="chipTotalSuffix">張</span></span>
         <span class="chip" data-i18n="chipPng">96×96 透明 PNG</span>
         <span class="chip" data-i18n="chipClickCopy">點圖即複製</span>
-        <span class="chip"><span data-i18n="chipDownload">下載</span> <strong id="heroDl">0</strong></span>
-        <span class="chip"><span data-i18n="chipCopy">複製</span> <strong id="heroCp">0</strong></span>
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
@@ -428,8 +435,6 @@ const dialogToastEl = document.getElementById('toastInDialog');
 const toastEls = [pageToastEl, dialogToastEl];
 const rankListEl = document.getElementById('rankList');
 const rankTotalEl = document.getElementById('rankTotal');
-const heroDlEl = document.getElementById('heroDl');
-const heroCpEl = document.getElementById('heroCp');
 const rankNoteEl = document.getElementById('rankNote');
 const rankTabs = Array.from(document.querySelectorAll('.rank-tab'));
 const langButtons = Array.from(document.querySelectorAll('.lang-btn'));
@@ -444,6 +449,7 @@ let visible = [];
 let pos = 0;
 let toastTimer = 0;
 const cards = [];
+const cardStats = [];
 let statsStatus = 'loading';
 let rankMetric = 'dl';
 const STATS = { updated_at: null, items: {} };
@@ -492,9 +498,46 @@ EMOJIS.forEach((emoji, index) => {
   name.textContent = label;
   name.title = emoji.name + '.png';
 
+  const actions = document.createElement('div');
+  actions.className = 'card-actions';
+  const copyMiniBtn = document.createElement('button');
+  copyMiniBtn.type = 'button';
+  copyMiniBtn.className = 'mini-btn copy';
+  copyMiniBtn.title = tr('copyTitleCount', 0);
+  const copyLabelSpan = document.createElement('span');
+  copyLabelSpan.dataset.i18n = 'chipCopy';
+  copyLabelSpan.textContent = tr('chipCopy');
+  copyMiniBtn.appendChild(copyLabelSpan);
+  copyMiniBtn.appendChild(document.createTextNode(' '));
+  const copyCountEl = document.createElement('b');
+  copyCountEl.textContent = '0';
+  copyMiniBtn.appendChild(copyCountEl);
+  copyMiniBtn.setAttribute('aria-label', tr('copyAriaCount', 0));
+  copyMiniBtn.addEventListener('click', () => copyImage(emoji));
+
+  const dlMiniBtn = document.createElement('a');
+  dlMiniBtn.className = 'mini-btn dl';
+  dlMiniBtn.href = emoji.file;
+  dlMiniBtn.download = emoji.name + '.png';
+  dlMiniBtn.title = tr('downloadTitleCount', 0);
+  const dlLabelSpan = document.createElement('span');
+  dlLabelSpan.dataset.i18n = 'chipDownload';
+  dlLabelSpan.textContent = tr('chipDownload');
+  dlMiniBtn.appendChild(dlLabelSpan);
+  dlMiniBtn.appendChild(document.createTextNode(' '));
+  const dlCountEl = document.createElement('b');
+  dlCountEl.textContent = '0';
+  dlMiniBtn.appendChild(dlCountEl);
+  dlMiniBtn.setAttribute('aria-label', tr('downloadAriaCount', 0));
+  dlMiniBtn.addEventListener('click', () => recordHit(emoji, 'dl'));
+
+  actions.appendChild(copyMiniBtn);
+  actions.appendChild(dlMiniBtn);
   card.appendChild(thumbWrap);
   card.appendChild(name);
+  card.appendChild(actions);
   cards.push(card);
+  cardStats.push({ dl: dlCountEl, cp: copyCountEl, copyBtn: copyMiniBtn, dlBtn: dlMiniBtn });
   gridEl.appendChild(card);
 });
 
@@ -639,7 +682,22 @@ function updateViewerStats(emoji) {
   copyBtn.setAttribute('aria-label', tr('copyAriaCount', s.cp));
 }
 
+function updateCardStatsUI() {
+  EMOJIS.forEach((emoji, i) => {
+    const els = cardStats[i];
+    if (!els) return;
+    const s = statsFor(emoji);
+    els.dl.textContent = s.dl;
+    els.cp.textContent = s.cp;
+    els.copyBtn.title = tr('copyTitleCount', s.cp);
+    els.copyBtn.setAttribute('aria-label', tr('copyAriaCount', s.cp));
+    els.dlBtn.title = tr('downloadTitleCount', s.dl);
+    els.dlBtn.setAttribute('aria-label', tr('downloadAriaCount', s.dl));
+  });
+}
+
 function updateStatsUI() {
+  updateCardStatsUI();
   if (dialog.open) {
     const e = currentEmoji();
     if (e) updateViewerStats(e);
@@ -664,8 +722,6 @@ function buildRanking() {
     totalCp += s.cp;
   });
   rankTotalEl.textContent = tr('rankTotal', totalDl, totalCp);
-  heroDlEl.textContent = totalDl;
-  heroCpEl.textContent = totalCp;
 
   if (statsStatus === 'loading' && !rows.length) {
     rankNoteEl.textContent = tr('rankNoteLoading');
@@ -899,6 +955,7 @@ function applyLanguage(lang, persist = true) {
       updateViewerStats(e);
     }
   }
+  updateCardStatsUI();
   render();
   buildRanking();
 }
