@@ -26,16 +26,24 @@ h1{font-size:20px;margin:0;letter-spacing:.2px}
 .title-links{display:flex;align-items:center;gap:8px}
 main{max-width:1180px;margin:0 auto;padding:20px}
 .count{font-size:13px;color:var(--muted);margin:0 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
-.card{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px 8px 8px;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease,border-color .12s;display:flex;flex-direction:column;align-items:center;gap:5px;font:inherit;color:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px 8px 8px;transition:transform .12s ease,box-shadow .12s ease,border-color .12s;display:flex;flex-direction:column;align-items:center;gap:5px}
 .card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.08);border-color:#d1d5db}
-.card:active{transform:translateY(0)}
-.card:focus-visible{outline:3px solid rgba(22,163,74,.35);outline-offset:2px}
+.thumb-wrap{position:relative}
+.thumb-btn{border:0;background:transparent;padding:0;margin:0;cursor:pointer;border-radius:10px;display:block}
+.thumb-btn:focus-visible{outline:3px solid rgba(22,163,74,.35);outline-offset:2px}
+.preview-btn{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.94);display:grid;place-items:center;cursor:pointer;color:#374151;padding:0;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.preview-btn:hover{background:#fff;border-color:#c8ccd2}
+.preview-btn:focus-visible{outline:3px solid rgba(22,163,74,.35);outline-offset:1px}
+.preview-btn svg{width:14px;height:14px;display:block}
 .thumb{width:96px;height:96px;display:grid;place-items:center;border-radius:10px;background-color:#fff;background-image:linear-gradient(45deg,#f1f1f1 25%,transparent 25%),linear-gradient(-45deg,#f1f1f1 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#f1f1f1 75%),linear-gradient(-45deg,transparent 75%,#f1f1f1 75%);background-size:12px 12px;background-position:0 0,0 6px,6px -6px,-6px 0}
 .thumb img{width:96px;height:96px;object-fit:contain;display:block}
 .name{font-size:11px;color:#4b5563;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.card-stats{display:flex;align-items:center;justify-content:center;gap:7px;font-size:10px;line-height:1.1;color:#6b7280;font-variant-numeric:tabular-nums}
-.card-stats .stat{white-space:nowrap}
+.card-actions{display:flex;gap:4px;width:100%}
+.mini-btn{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:3px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 4px;font:inherit;font-size:10px;line-height:1.2;color:#374151;cursor:pointer;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mini-btn:hover{background:#f9fafb;border-color:#d1d5db}
+.mini-btn:focus-visible{outline:3px solid rgba(22,163,74,.35);outline-offset:1px}
+.mini-btn b{font-weight:600;color:#111827}
 .empty{display:none;padding:60px 0;text-align:center;color:var(--muted);font-size:14px}
 #ranking{scroll-margin-top:120px;margin-top:40px}
 .ranking-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
@@ -69,7 +77,9 @@ dialog::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(2px)}
 .icon-btn{border:1px solid var(--line);background:#fff;border-radius:10px;width:34px;height:34px;font-size:16px;line-height:1;cursor:pointer;color:#374151;flex:none}
 .icon-btn:hover{background:#f3f4f6}
 .stage{border-radius:14px;border:1px solid var(--line);min-height:300px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px;padding:8px;background-color:#fff;background-image:linear-gradient(45deg,#f1f1f1 25%,transparent 25%),linear-gradient(-45deg,#f1f1f1 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#f1f1f1 75%),linear-gradient(-45deg,transparent 75%,#f1f1f1 75%);background-size:14px 14px;background-position:0 0,0 7px,7px -7px,-7px 0}
-.stage img{width:min(64vw,300px);height:auto;aspect-ratio:1/1;object-fit:contain;justify-self:center;display:block}
+.stage img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;display:block}
+.viewer-copy{border:0;background:transparent;padding:0;margin:0;cursor:pointer;width:min(64vw,300px);justify-self:center;border-radius:12px}
+.viewer-copy:focus-visible{outline:3px solid rgba(22,163,74,.35);outline-offset:2px}
 .nav{border:0;background:#f3f4f6;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:20px;line-height:1;color:#374151;display:grid;place-items:center}
 .nav:hover{background:#e5e7eb}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;justify-content:center}
@@ -79,16 +89,15 @@ dialog::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(2px)}
 .btn.primary:hover{background:var(--accent-dark)}
 .btn svg{width:16px;height:16px;flex:none}
 .hint{font-size:12px;color:var(--muted);text-align:center;margin:12px 0 0;line-height:1.6}
-.viewer-stats{text-align:center;font-size:12px;color:#4b5563;margin:12px 0 0;font-variant-numeric:tabular-nums}
 footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:12px;line-height:1.7}
 footer a{color:#4b5563}
-#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#111827;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:90vw;text-align:center}
-#toast.show{opacity:1;transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#111827;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 @media (max-width:480px){
-  .grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
   .card{padding:8px 4px 6px}
   .thumb,.thumb img{width:84px;height:84px}
-  .stage img{width:min(68vw,250px)}
+  .viewer-copy{width:min(68vw,250px)}
   .viewer{padding:16px}
 }
 </style>
@@ -103,7 +112,7 @@ footer a{color:#4b5563}
         <a class="gh-link" href="https://github.com/kizaki-R/coolapk-coomoji" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <p class="sub">點選任一張表情即可預覽、下載或複製圖片 · 96×96 透明 PNG · 共 <span id="totalCount"></span> 張</p>
+    <p class="sub">點圖直接複製 · 放大鏡預覽 · 96×96 透明 PNG · 共 <span id="totalCount"></span> 張</p>
     <div class="controls">
       <input id="search" class="search" type="search" placeholder="搜尋檔名，例如 doge、huaji、smile…" autocomplete="off" aria-label="搜尋表情">
       <div class="tabs" role="tablist" aria-label="表情組">
@@ -147,28 +156,31 @@ footer a{color:#4b5563}
     </div>
     <div class="stage">
       <button class="nav" id="prevBtn" type="button" aria-label="上一張">‹</button>
-      <img id="viewerImg" alt="" width="300" height="300">
+      <button class="viewer-copy" id="viewerCopyBtn" type="button" title="點擊複製圖片" aria-label="複製目前的表情圖片">
+        <img id="viewerImg" alt="" width="300" height="300">
+      </button>
       <button class="nav" id="nextBtn" type="button" aria-label="下一張">›</button>
     </div>
-    <p class="viewer-stats" id="viewerStats"></p>
     <div class="actions">
-      <a class="btn primary" id="downloadBtn" download>
+      <a class="btn primary" id="downloadBtn" download title="下載 PNG">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
-        下載 PNG
+        下載 <span id="downloadBtnCount">0</span>
       </a>
-      <button class="btn" id="copyBtn" type="button">
+      <button class="btn" id="copyBtn" type="button" title="複製圖片">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        複製圖片
+        複製 <span id="copyBtnCount">0</span>
       </button>
       <button class="btn" id="copyLinkBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
         複製連結
       </button>
     </div>
-    <p class="hint">「複製圖片」會把 PNG 放進剪貼簿，可直接貼到 LINE、Discord、Notion 等應用程式；若瀏覽器不支援，會提示你改用下載。</p>
+    <p class="hint">點擊大圖或按「複製」會把 PNG 放進剪貼簿，可直接貼到 LINE、Discord、Notion 等應用程式；若瀏覽器不支援，會提示你改用下載。</p>
   </div>
-  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="toastInDialog" class="toast" role="status" aria-live="polite"></div>
 </dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
 const EMOJIS = __EMOJIS__;
@@ -182,8 +194,13 @@ const dialog = document.getElementById('viewer');
 const viewerImg = document.getElementById('viewerImg');
 const viewerTitle = document.getElementById('viewerTitle');
 const downloadBtn = document.getElementById('downloadBtn');
-const toastEl = document.getElementById('toast');
-const viewerStatsEl = document.getElementById('viewerStats');
+const downloadBtnCountEl = document.getElementById('downloadBtnCount');
+const copyBtn = document.getElementById('copyBtn');
+const copyBtnCountEl = document.getElementById('copyBtnCount');
+const viewerCopyBtn = document.getElementById('viewerCopyBtn');
+const pageToastEl = document.getElementById('toast');
+const dialogToastEl = document.getElementById('toastInDialog');
+const toastEls = [pageToastEl, dialogToastEl];
 const rankListEl = document.getElementById('rankList');
 const rankTotalEl = document.getElementById('rankTotal');
 const rankNoteEl = document.getElementById('rankNote');
@@ -205,11 +222,17 @@ let rankMetric = 'dl';
 const STATS = { updated_at: null, items: {} };
 
 EMOJIS.forEach((emoji, index) => {
-  const card = document.createElement('button');
-  card.type = 'button';
+  const card = document.createElement('div');
   card.className = 'card';
-  card.setAttribute('aria-label', '預覽 ' + emoji.name);
-  const thumb = document.createElement('div');
+  const thumbWrap = document.createElement('div');
+  thumbWrap.className = 'thumb-wrap';
+
+  const thumbBtn = document.createElement('button');
+  thumbBtn.type = 'button';
+  thumbBtn.className = 'thumb-btn';
+  thumbBtn.title = '點擊複製圖片';
+  thumbBtn.setAttribute('aria-label', '複製 ' + emoji.name + ' 圖片');
+  const thumb = document.createElement('span');
   thumb.className = 'thumb';
   const img = document.createElement('img');
   img.src = emoji.file;
@@ -219,27 +242,53 @@ EMOJIS.forEach((emoji, index) => {
   img.loading = 'lazy';
   img.decoding = 'async';
   thumb.appendChild(img);
+  thumbBtn.appendChild(thumb);
+  thumbBtn.addEventListener('click', () => copyImage(emoji));
+
+  const previewBtn = document.createElement('button');
+  previewBtn.type = 'button';
+  previewBtn.className = 'preview-btn';
+  previewBtn.title = '預覽';
+  previewBtn.setAttribute('aria-label', '預覽 ' + emoji.name);
+  previewBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+  previewBtn.addEventListener('click', () => openViewer(index));
+  thumbWrap.appendChild(thumbBtn);
+  thumbWrap.appendChild(previewBtn);
+
   const name = document.createElement('div');
   name.className = 'name';
   name.textContent = emoji.name;
-  card.appendChild(thumb);
+
+  const actions = document.createElement('div');
+  actions.className = 'card-actions';
+  const copyMiniBtn = document.createElement('button');
+  copyMiniBtn.type = 'button';
+  copyMiniBtn.className = 'mini-btn copy';
+  copyMiniBtn.title = '複製圖片（已複製 0 次）';
+  copyMiniBtn.appendChild(document.createTextNode('複製 '));
+  const copyCountEl = document.createElement('b');
+  copyCountEl.textContent = '0';
+  copyMiniBtn.appendChild(copyCountEl);
+  copyMiniBtn.addEventListener('click', () => copyImage(emoji));
+
+  const dlMiniBtn = document.createElement('a');
+  dlMiniBtn.className = 'mini-btn dl';
+  dlMiniBtn.href = emoji.file;
+  dlMiniBtn.download = emoji.name + '.png';
+  dlMiniBtn.title = '下載 PNG（已下載 0 次）';
+  dlMiniBtn.appendChild(document.createTextNode('下載 '));
+  const dlCountEl = document.createElement('b');
+  dlCountEl.textContent = '0';
+  dlMiniBtn.appendChild(dlCountEl);
+  dlMiniBtn.addEventListener('click', () => recordHit(emoji, 'dl'));
+
+  actions.appendChild(copyMiniBtn);
+  actions.appendChild(dlMiniBtn);
+  card.appendChild(thumbWrap);
   card.appendChild(name);
-  const statsLine = document.createElement('div');
-  statsLine.className = 'card-stats';
-  const statDl = document.createElement('span');
-  statDl.className = 'stat';
-  statDl.title = '下載次數';
-  statDl.textContent = '↓ 0';
-  const statCp = document.createElement('span');
-  statCp.className = 'stat';
-  statCp.title = '複製次數（圖片或連結）';
-  statCp.textContent = '⧉ 0';
-  statsLine.appendChild(statDl);
-  statsLine.appendChild(statCp);
-  card.appendChild(statsLine);
-  cardStats.push({ dl: statDl, cp: statCp });
-  card.addEventListener('click', () => openViewer(index));
+  card.appendChild(actions);
   cards.push(card);
+  cardStats.push({ dl: dlCountEl, cp: copyCountEl, copyBtn: copyMiniBtn, dlBtn: dlMiniBtn });
   gridEl.appendChild(card);
 });
 
@@ -262,7 +311,10 @@ function openViewer(cardIndex) {
   const p = visible.indexOf(cardIndex);
   if (p === -1) return;
   pos = p;
-  if (!dialog.open) dialog.showModal();
+  if (!dialog.open) {
+    pageToastEl.classList.remove('show');
+    dialog.showModal();
+  }
   showCurrent();
 }
 
@@ -304,6 +356,9 @@ document.getElementById('nextBtn').addEventListener('click', () => step(1));
 dialog.addEventListener('click', (event) => {
   if (event.target === dialog) dialog.close();
 });
+dialog.addEventListener('close', () => {
+  dialogToastEl.classList.remove('show');
+});
 dialog.addEventListener('keydown', (event) => {
   if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1); }
   if (event.key === 'ArrowRight') { event.preventDefault(); step(1); }
@@ -339,10 +394,12 @@ rankTabs.forEach((tab) => {
 });
 
 function toast(message) {
-  toastEl.textContent = message;
-  toastEl.classList.add('show');
+  toastEls.forEach(el => el.classList.remove('show'));
+  const el = dialog.open ? dialogToastEl : pageToastEl;
+  el.textContent = message;
+  el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
 }
 
 function currentEmoji() {
@@ -367,14 +424,24 @@ function formatTime(iso) {
 
 function updateViewerStats(emoji) {
   const s = statsFor(emoji);
-  viewerStatsEl.textContent = '↓ 下載 ' + s.dl + ' 次 ・ ⧉ 複製 ' + s.cp + ' 次';
+  downloadBtnCountEl.textContent = s.dl;
+  copyBtnCountEl.textContent = s.cp;
+  downloadBtn.title = '下載 PNG（已下載 ' + s.dl + ' 次）';
+  downloadBtn.setAttribute('aria-label', '下載 PNG，已下載 ' + s.dl + ' 次');
+  copyBtn.title = '複製圖片（已複製 ' + s.cp + ' 次）';
+  copyBtn.setAttribute('aria-label', '複製圖片，已複製 ' + s.cp + ' 次');
 }
 
 function updateStatsUI() {
   EMOJIS.forEach((emoji, i) => {
     const s = statsFor(emoji);
-    cardStats[i].dl.textContent = '↓ ' + s.dl;
-    cardStats[i].cp.textContent = '⧉ ' + s.cp;
+    const els = cardStats[i];
+    els.dl.textContent = s.dl;
+    els.cp.textContent = s.cp;
+    els.copyBtn.title = '複製圖片（已複製 ' + s.cp + ' 次）';
+    els.copyBtn.setAttribute('aria-label', '複製圖片，已複製 ' + s.cp + ' 次');
+    els.dlBtn.title = '下載 PNG（已下載 ' + s.dl + ' 次）';
+    els.dlBtn.setAttribute('aria-label', '下載 PNG，已下載 ' + s.dl + ' 次');
   });
   if (dialog.open) {
     const e = currentEmoji();
@@ -521,8 +588,7 @@ function recordHit(emoji, kind) {
     .catch(err => console.warn('統計更新失敗', kind, emoji.name, err));
 }
 
-async function copyImage() {
-  const e = currentEmoji();
+async function copyImage(e) {
   if (!e) return;
   const url = new URL(e.file, location.href).href;
   if (!navigator.clipboard || !window.ClipboardItem) {
@@ -576,7 +642,8 @@ async function copyLink() {
   }
 }
 
-document.getElementById('copyBtn').addEventListener('click', copyImage);
+copyBtn.addEventListener('click', () => copyImage(currentEmoji()));
+viewerCopyBtn.addEventListener('click', () => copyImage(currentEmoji()));
 document.getElementById('copyLinkBtn').addEventListener('click', copyLink);
 downloadBtn.addEventListener('click', () => {
   const e = currentEmoji();

@@ -9,19 +9,20 @@ Built-in emoji extracted from the official Coolapk Android app (v16.7.5):
 ## 線上瀏覽與下載
 
 - **互動畫廊（GitHub Pages）**：<https://kizaki-r.github.io/coolapk-coomoji/>
-  - 點擊任一張表情即可放大預覽
-  - 可單張「下載 PNG」、把圖片「複製」到剪貼簿，或複製圖片連結
+  - 點擊表情圖片會直接複製圖片到剪貼簿；按右上角放大鏡按鈕可放大預覽
+  - 每張表情下方有「複製 N」「下載 N」按鈕：分別複製圖片／下載 PNG，並顯示累計次數
+  - 預覽視窗中可再複製圖片或複製圖片連結
   - 可依「酷安表情 / 牛牛表情」分組，或輸入檔名搜尋
-  - 每張表情會顯示下載／複製次數，頁面下方有「下載榜 / 複製榜」前 20 名
+  - 頁面下方有「下載榜 / 複製榜」前 20 名
 - **整包下載**：<https://github.com/kizaki-R/coolapk-coomoji/releases/latest>
 
 ## 統計與排行榜
 
-- 按下「下載 PNG」或「複製圖片／複製連結」時，頁面會呼叫公開的 [Abacus](https://github.com/JasonLovesDoggo/abacus) 計數器 +1；卡片與預覽視窗會顯示該表情目前的次數。
+- 按下卡片或預覽視窗的複製／下載按鈕（或直接點擊表情圖片）時，頁面會呼叫公開的 [Abacus](https://github.com/JasonLovesDoggo/abacus) 計數器 +1；卡片按鈕與預覽視窗按鈕會顯示該表情目前的次數。
 - 排行榜由 GitHub Actions 每隔約 2 小時抓取所有計數器，寫入 `stats.json`；畫廊再讀取這份快照顯示「下載榜 / 複製榜」前 20 名。Actions 排程可能延遲，因此排名不是即時，頁面會顯示快照時間。
 - 你剛按下的那一次會即時更新該表情的數字；其他表情與排名要等下一次快照。
 - 計數 key 形式為 `dl_<set>_<name>` / `cp_<set>_<name>`，namespace 為 `kizaki-r-coolapk-coomoji`。計數是公開匿名的，只儲存次數，不儲存個人識別資訊。
-- 「複製」次數包含「複製圖片」與「複製連結」；「下載」次數以按下畫廊內的下載按鈕為準。
+- 「複製」次數包含點擊圖片、複製圖片按鈕與複製連結；「下載」次數以按下畫廊內的下載按鈕為準。
 - 若第三方服務不可用，畫廊仍可正常使用，只是統計不會更新。想手動更新快照可執行 `python scripts/update_stats.py`（需要網路，約 2–4 分鐘）。
 - 計數器沒有身分驗證，任何人都能直接呼叫 API 增加數字；排行榜僅供趣味參考。
 
@@ -46,7 +47,7 @@ Built-in emoji extracted from the official Coolapk Android app (v16.7.5):
 - 檔名沿用 APK 資源名並去掉前綴：`酷安表情/1_hahaha.png` 對應 `coolapk_emotion_1_hahaha`。
 - 無重複圖片（131 / 32 張皆唯一）。
 - `labels.json`：App 內表情名稱陣列（酷安 108 個、牛牛 32 個；另有酷幣貼紙名稱清單）。
-- `index.html`：可互動的縮圖畫廊，支援放大預覽、單張下載、複製圖片、搜尋、分組與統計排行榜；GitHub Pages 即由此檔提供。
+- `index.html`：可互動的縮圖畫廊，支援點圖直接複製、放大鏡預覽、單張下載、搜尋、分組與統計排行榜；GitHub Pages 即由此檔提供。
 - `stats.json`：下載／複製次數的排行榜快照（由 Actions 定期更新）。
 
 ## 目錄結構
