@@ -22,7 +22,8 @@ Built-in emoji extracted from the official Coolapk Android app (v16.7.5):
 - 你剛按下的那一次會即時更新該表情的數字；其他表情與排名要等下一次快照。
 - 計數 key 形式為 `dl_<set>_<name>` / `cp_<set>_<name>`，namespace 為 `kizaki-r-coolapk-coomoji`。計數是公開匿名的，只儲存次數，不儲存個人識別資訊。
 - 「複製」次數包含「複製圖片」與「複製連結」；「下載」次數以按下畫廊內的下載按鈕為準。
-- 若第三方服務不可用，畫廊仍可正常使用，只是統計不會更新。想手動更新快照可執行 `python scripts/update_stats.py`（需要網路，約 2 分鐘）。
+- 若第三方服務不可用，畫廊仍可正常使用，只是統計不會更新。想手動更新快照可執行 `python scripts/update_stats.py`（需要網路，約 2–4 分鐘）。
+- 計數器沒有身分驗證，任何人都能直接呼叫 API 增加數字；排行榜僅供趣味參考。
 
 ## 預覽
 
