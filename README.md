@@ -12,7 +12,7 @@ Built-in emoji extracted from the official Coolapk Android app (v16.7.5):
   - 點擊表情圖片會直接複製圖片到剪貼簿；按右上角放大鏡按鈕可放大預覽
   - 每張表情下方有「複製 N」「下載 N」按鈕：分別複製圖片／下載 PNG，並顯示累計次數
   - 預覽視窗中可再複製圖片或複製圖片連結
-  - 可依「酷安表情 / 牛牛表情」分組，或輸入檔名搜尋
+  - 以酷安官方中文標籤顯示（原檔名不變），可依「酷安表情 / 牛牛表情」分組，或用中文名／原檔名搜尋
   - 頁面下方有「下載榜 / 複製榜」前 20 名
 - **整包下載**：<https://github.com/kizaki-R/coolapk-coomoji/releases/latest>
 
@@ -44,9 +44,11 @@ Built-in emoji extracted from the official Coolapk Android app (v16.7.5):
 | `.github/workflows/` | — | — | 定期更新統計快照的 Actions |
 
 - 所有圖片皆為 APK 內原生 **96×96 PNG**、透明背景（RGBA，少數為 LA/P 模式）。
-- 檔名沿用 APK 資源名並去掉前綴：`酷安表情/1_hahaha.png` 對應 `coolapk_emotion_1_hahaha`。
+- 檔名沿用 APK 資源名並去掉前綴：`酷安表情/1_hahaha.png` 對應 `coolapk_emotion_1_hahaha`，**檔案與下載檔名不變**。
+- 頁面上的顯示名稱使用酷安官方中文標籤（簡體），對照表在 `scripts/emoji_names.json`；例如 `1_hahaha` 顯示為「哈哈哈」，`aggrieved` 顯示為「牛牛伤心」。
 - 無重複圖片（131 / 32 張皆唯一）。
 - `labels.json`：App 內表情名稱陣列（酷安 108 個、牛牛 32 個；另有酷幣貼紙名稱清單）。
+- `scripts/emoji_names.json`：163 張表情的中文顯示名稱對照表（key 為 `set/name`，不影響原檔名）。
 - `index.html`：可互動的縮圖畫廊，支援點圖直接複製、放大鏡預覽、單張下載、搜尋、分組與統計排行榜；GitHub Pages 即由此檔提供。
 - `stats.json`：下載／複製次數的排行榜快照（由 Actions 定期更新）。
 
@@ -63,6 +65,7 @@ coolapk-coomoji/
 ├── scripts/
 │   ├── extract_coolapk_emojis.py
 │   ├── gallery_template.html
+│   ├── emoji_names.json
 │   ├── update_stats.py
 │   └── requirements.txt
 ├── labels.json
@@ -110,7 +113,7 @@ a323890ac9ab9757d3404fc13f8f0cf9f763e1af7e03c1ac6625c3cced77f344
    python scripts/extract_coolapk_emojis.py /path/to/CoolApk-新版本.apk -o coolapk-emojis
    ```
 
-3. 打開 `coolapk-emojis/` 檢查結果。腳本會產生 `酷安表情/`、`牛牛表情/`、`其他/`、`預覽/`、`labels.json` 與互動畫廊 `index.html`。
+3. 打開 `coolapk-emojis/` 檢查結果。腳本會產生 `酷安表情/`、`牛牛表情/`、`其他/`、`預覽/`、`labels.json` 與互動畫廊 `index.html`。新表情若沒有中文對照，會先顯示原檔名；可在 `scripts/emoji_names.json` 補上中文名。
 4. 若要更新本 repo，把產生的資料夾與檔案覆蓋回 repo 的對應位置，commit 並 push 即可（GitHub Pages 會自動重新部署）。若新版本移除了某些表情，記得把舊檔一併刪掉。
 
 - **會自動適應**：新增或刪除 `coolapk_emotion_*`、`niuniu_emotion_*` 表情時，數量、名稱、預覽與畫廊都會跟著更新。

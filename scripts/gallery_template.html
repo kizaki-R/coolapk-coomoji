@@ -117,7 +117,9 @@ dialog{border:0;padding:0;border-radius:24px;background:transparent;max-width:no
 dialog::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(6px)}
 .viewer{background:#fff;border-radius:24px;padding:22px;width:min(92vw,460px);box-shadow:0 30px 80px rgba(15,23,42,.35);border:1px solid rgba(255,255,255,.75)}
 .viewer-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.viewer-heading{min-width:0}
 .viewer-title{font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.viewer-file{font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .icon-btn{border:1px solid var(--line);background:#fff;border-radius:11px;width:36px;height:36px;font-size:16px;line-height:1;cursor:pointer;color:#475569;flex:none;transition:background .15s,border-color .15s}
 .icon-btn:hover{background:#f8fafc;border-color:#cbd5e1}
 .stage{border-radius:18px;border:1px solid #eef2f6;min-height:320px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px;padding:8px;background:linear-gradient(145deg,#fbfcfd 0%,#eef2f6 100%)}
@@ -207,7 +209,7 @@ footer a{color:#475569;text-decoration-color:#cbd5e1;text-underline-offset:2px}
     <div class="controls">
       <div class="search-wrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search" class="search" type="search" placeholder="搜尋檔名，例如 doge、huaji、smile…" autocomplete="off" aria-label="搜尋表情">
+        <input id="search" class="search" type="search" placeholder="搜尋中文名或檔名，例如 doge、huaji、滑稽…" autocomplete="off" aria-label="搜尋表情">
       </div>
       <div class="tabs" role="tablist" aria-label="表情組">
         <button class="tab active" data-set="all" role="tab" aria-selected="true">全部</button>
@@ -242,6 +244,7 @@ footer a{color:#475569;text-decoration-color:#cbd5e1;text-underline-offset:2px}
 
 <footer>
   圖片提取自 Coolapk Android 16.7.5，著作權屬於酷安及其創作者，僅供個人收藏與研究，請勿商用。
+  頁面以酷安官方中文標籤顯示，原始檔名與下載檔名保持不變。
   下載／複製次數由 <a href="https://github.com/JasonLovesDoggo/abacus" target="_blank" rel="noopener">Abacus</a> 匿名計數，排行榜約每 2 小時更新。
   <a href="https://github.com/kizaki-R/coolapk-coomoji" target="_blank" rel="noopener">原始碼與說明</a>
 </footer>
@@ -249,7 +252,10 @@ footer a{color:#475569;text-decoration-color:#cbd5e1;text-underline-offset:2px}
 <dialog id="viewer" aria-label="表情預覽">
   <div class="viewer">
     <div class="viewer-top">
-      <div class="viewer-title" id="viewerTitle"></div>
+      <div class="viewer-heading">
+        <div class="viewer-title" id="viewerTitle"></div>
+        <div class="viewer-file" id="viewerFile"></div>
+      </div>
       <button class="icon-btn" id="closeBtn" type="button" aria-label="關閉">✕</button>
     </div>
     <div class="stage">
@@ -283,6 +289,7 @@ footer a{color:#475569;text-decoration-color:#cbd5e1;text-underline-offset:2px}
 <script>
 const EMOJIS = __EMOJIS__;
 const SET_LABEL = { coolapk: '酷安表情', niuniu: '牛牛表情' };
+const displayOf = (emoji) => emoji.display || emoji.name;
 const gridEl = document.getElementById('grid');
 const countEl = document.getElementById('count');
 const emptyEl = document.getElementById('empty');
@@ -291,6 +298,7 @@ const tabs = Array.from(document.querySelectorAll('.tab'));
 const dialog = document.getElementById('viewer');
 const viewerImg = document.getElementById('viewerImg');
 const viewerTitle = document.getElementById('viewerTitle');
+const viewerFileEl = document.getElementById('viewerFile');
 const downloadBtn = document.getElementById('downloadBtn');
 const downloadBtnCountEl = document.getElementById('downloadBtnCount');
 const copyBtn = document.getElementById('copyBtn');
@@ -328,11 +336,12 @@ EMOJIS.forEach((emoji, index) => {
   const thumbWrap = document.createElement('div');
   thumbWrap.className = 'thumb-wrap';
 
+  const label = displayOf(emoji);
   const thumbBtn = document.createElement('button');
   thumbBtn.type = 'button';
   thumbBtn.className = 'thumb-btn';
   thumbBtn.title = '點擊複製圖片';
-  thumbBtn.setAttribute('aria-label', '複製 ' + emoji.name + ' 圖片');
+  thumbBtn.setAttribute('aria-label', '複製 ' + label + ' 圖片');
   const thumb = document.createElement('span');
   thumb.className = 'thumb';
   const aura = AURAS[index % AURAS.length];
@@ -340,7 +349,7 @@ EMOJIS.forEach((emoji, index) => {
   thumb.style.setProperty('--aura-2', aura[1]);
   const img = document.createElement('img');
   img.src = emoji.file;
-  img.alt = emoji.name;
+  img.alt = label;
   img.width = 96;
   img.height = 96;
   img.loading = 'lazy';
@@ -353,7 +362,7 @@ EMOJIS.forEach((emoji, index) => {
   previewBtn.type = 'button';
   previewBtn.className = 'preview-btn';
   previewBtn.title = '預覽';
-  previewBtn.setAttribute('aria-label', '預覽 ' + emoji.name);
+  previewBtn.setAttribute('aria-label', '預覽 ' + label);
   previewBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
   previewBtn.addEventListener('click', () => openViewer(index));
   thumbWrap.appendChild(thumbBtn);
@@ -361,7 +370,8 @@ EMOJIS.forEach((emoji, index) => {
 
   const name = document.createElement('div');
   name.className = 'name';
-  name.textContent = emoji.name;
+  name.textContent = label;
+  name.title = emoji.name + '.png';
 
   const actions = document.createElement('div');
   actions.className = 'card-actions';
@@ -401,8 +411,8 @@ function render() {
   const shown = [];
   cards.forEach((card, i) => {
     const e = EMOJIS[i];
-    const match = (activeSet === 'all' || e.set === activeSet) &&
-      (!q || e.name.toLowerCase().includes(q) || SET_LABEL[e.set].toLowerCase().includes(q));
+    const haystack = (e.name + ' ' + displayOf(e) + ' ' + SET_LABEL[e.set]).toLowerCase();
+    const match = (activeSet === 'all' || e.set === activeSet) && (!q || haystack.includes(q));
     card.style.display = match ? '' : 'none';
     if (match) shown.push(i);
   });
@@ -427,8 +437,9 @@ function showCurrent() {
   pos = (pos + visible.length) % visible.length;
   const e = EMOJIS[visible[pos]];
   viewerImg.src = e.file;
-  viewerImg.alt = e.name;
-  viewerTitle.textContent = e.name + ' · ' + SET_LABEL[e.set];
+  viewerImg.alt = displayOf(e);
+  viewerTitle.textContent = displayOf(e) + ' · ' + SET_LABEL[e.set];
+  viewerFileEl.textContent = e.name + '.png';
   downloadBtn.href = e.file;
   downloadBtn.download = e.name + '.png';
   updateViewerStats(e);
@@ -604,7 +615,8 @@ function buildRanking() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'rank-row';
-    btn.setAttribute('aria-label', '預覽 ' + row.emoji.name + '（第 ' + (idx + 1) + ' 名）');
+    btn.setAttribute('aria-label', '預覽 ' + displayOf(row.emoji) + '（第 ' + (idx + 1) + ' 名）');
+    btn.title = row.emoji.name + '.png';
     const num = document.createElement('span');
     num.className = 'rank-num' + (idx < 3 ? ' top' + (idx + 1) : '');
     num.textContent = String(idx + 1);
@@ -622,7 +634,7 @@ function buildRanking() {
     info.className = 'rank-info';
     const nameEl = document.createElement('div');
     nameEl.className = 'rank-name';
-    nameEl.textContent = row.emoji.name;
+    nameEl.textContent = displayOf(row.emoji);
     const setEl = document.createElement('div');
     setEl.className = 'rank-set';
     setEl.textContent = SET_LABEL[row.emoji.set];

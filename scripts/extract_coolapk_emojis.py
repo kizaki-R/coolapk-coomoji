@@ -11,7 +11,7 @@
     其他/        niuniu_emotion_tab_logo 等非表情資源
     預覽/        含檔名的預覽拼圖
     labels.json  App 內表情名稱陣列
-    index.html   縮圖瀏覽頁
+    index.html   縮圖瀏覽頁（使用 scripts/emoji_names.json 顯示中文名）
 """
 from __future__ import annotations
 
@@ -138,6 +138,13 @@ def make_previews(out_dir: str, preview_dir: str) -> None:
 
 def make_index(out_dir: str, dirs: dict) -> None:
     """用 gallery_template.html 產生可互動的 index.html。"""
+    names_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "emoji_names.json")
+    try:
+        with open(names_path, encoding="utf-8") as f:
+            display_names = json.load(f)
+    except FileNotFoundError:
+        display_names = {}
+
     entries = []
     for set_key, folder in (("coolapk", "酷安表情"), ("niuniu", "牛牛表情")):
         folder_path = os.path.join(out_dir, folder)
@@ -148,9 +155,11 @@ def make_index(out_dir: str, dirs: dict) -> None:
             key=natural_key,
         )
         for f in files:
+            name = os.path.splitext(f)[0]
             entries.append({
                 "set": set_key,
-                "name": os.path.splitext(f)[0],
+                "name": name,
+                "display": display_names.get(f"{set_key}/{name}", name),
                 "file": f"{folder}/{f}",
             })
 
