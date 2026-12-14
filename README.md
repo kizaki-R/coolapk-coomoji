@@ -1,7 +1,7 @@
 # 酷安內建 Emoji 提取包 · Coolapk Coomoji
 
 從酷安（Coolapk）官方 Android App 提取的內建表情，共 **163 張 96×96 透明背景 PNG**，
-包含預設「酷安表情」與「牛牛表情」兩組，並附上可重現的提取腳本。
+包含預設「酷安表情」與「牛牛表情」兩組，並附上可重現的提取腳本。頁面支援繁體中文／简体中文切換。
 
 Built-in emoji extracted from the official Coolapk Android app (v16.7.5):
 163 transparent 96×96 PNGs across two sticker sets, plus extraction scripts.
@@ -10,19 +10,19 @@ Built-in emoji extracted from the official Coolapk Android app (v16.7.5):
 
 - **互動畫廊（GitHub Pages）**：<https://kizaki-r.github.io/coolapk-coomoji/>
   - 點擊表情圖片會直接複製圖片到剪貼簿；按右上角放大鏡按鈕可放大預覽
-  - 每張表情下方有「複製 N」「下載 N」按鈕：分別複製圖片／下載 PNG，並顯示累計次數
-  - 預覽視窗中可再複製圖片或複製圖片連結
+  - 預覽視窗中可下載 PNG、複製圖片或複製連結，按鈕上會顯示累計次數（卡片本身只放表情與名稱）
+  - 工具列可切換「繁中 / 简中」，介面文字與表情中文顯示名稱會一起切換，選擇會記在瀏覽器
   - 以酷安官方中文標籤顯示（原檔名不變），可依「酷安表情 / 牛牛表情」分組，或用中文名／原檔名搜尋
   - 頁面下方有「下載榜 / 複製榜」前 20 名
 - **整包下載**：<https://github.com/kizaki-R/coolapk-coomoji/releases/latest>
 
 ## 統計與排行榜
 
-- 按下卡片或預覽視窗的複製／下載按鈕（或直接點擊表情圖片）時，頁面會呼叫公開的 [Abacus](https://github.com/JasonLovesDoggo/abacus) 計數器 +1；卡片按鈕與預覽視窗按鈕會顯示該表情目前的次數。
+- 按下預覽視窗的複製／下載按鈕、複製連結，或直接點擊表情圖片時，頁面會呼叫公開的 [Abacus](https://github.com/JasonLovesDoggo/abacus) 計數器 +1；預覽視窗按鈕與排行榜會顯示該表情目前的次數。
 - 排行榜由 GitHub Actions 每隔約 2 小時抓取所有計數器，寫入 `stats.json`；畫廊再讀取這份快照顯示「下載榜 / 複製榜」前 20 名。Actions 排程可能延遲，因此排名不是即時，頁面會顯示快照時間。
 - 你剛按下的那一次會即時更新該表情的數字；其他表情與排名要等下一次快照。
 - 計數 key 形式為 `dl_<set>_<name>` / `cp_<set>_<name>`，namespace 為 `kizaki-r-coolapk-coomoji`。計數是公開匿名的，只儲存次數，不儲存個人識別資訊。
-- 「複製」次數包含點擊圖片、複製圖片按鈕與複製連結；「下載」次數以按下畫廊內的下載按鈕為準。
+- 「複製」次數包含點擊圖片、預覽視窗的複製圖片按鈕與複製連結；「下載」次數以按下預覽視窗的下載按鈕為準。
 - 若第三方服務不可用，畫廊仍可正常使用，只是統計不會更新。想手動更新快照可執行 `python scripts/update_stats.py`（需要網路，約 2–4 分鐘）。
 - 計數器沒有身分驗證，任何人都能直接呼叫 API 增加數字；排行榜僅供趣味參考。
 
@@ -45,11 +45,11 @@ Built-in emoji extracted from the official Coolapk Android app (v16.7.5):
 
 - 所有圖片皆為 APK 內原生 **96×96 PNG**、透明背景（RGBA，少數為 LA/P 模式）。
 - 檔名沿用 APK 資源名並去掉前綴：`酷安表情/1_hahaha.png` 對應 `coolapk_emotion_1_hahaha`，**檔案與下載檔名不變**。
-- 頁面上的顯示名稱使用酷安官方中文標籤（簡體），對照表在 `scripts/emoji_names.json`；例如 `1_hahaha` 顯示為「哈哈哈」，`aggrieved` 顯示為「牛牛伤心」。
+- 頁面上的顯示名稱使用酷安官方中文標籤，並提供繁體轉換；對照表在 `scripts/emoji_names.json`（含 `zh-Hans` / `zh-Hant` 兩欄，不影響原檔名）。例如 `1_hahaha` 顯示為「哈哈哈」，繁體模式下 `aggrieved` 顯示為「牛牛傷心」。
 - 無重複圖片（131 / 32 張皆唯一）。
 - `labels.json`：App 內表情名稱陣列（酷安 108 個、牛牛 32 個；另有酷幣貼紙名稱清單）。
-- `scripts/emoji_names.json`：163 張表情的中文顯示名稱對照表（key 為 `set/name`，不影響原檔名）。
-- `index.html`：可互動的縮圖畫廊，支援點圖直接複製、放大鏡預覽、單張下載、搜尋、分組與統計排行榜；GitHub Pages 即由此檔提供。
+- `scripts/emoji_names.json`：163 張表情的繁中／簡中顯示名稱對照表（key 為 `set/name`，不影響原檔名）。
+- `index.html`：可互動的縮圖畫廊，支援點圖直接複製、放大鏡預覽、單張下載、繁簡切換、搜尋、分組與統計排行榜；GitHub Pages 即由此檔提供。
 - `stats.json`：下載／複製次數的排行榜快照（由 Actions 定期更新）。
 
 ## 目錄結構

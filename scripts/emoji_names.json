@@ -1,165 +1,654 @@
 {
-  "coolapk/1_hahaha": "哈哈哈",
-  "coolapk/2_jingya": "惊讶",
-  "coolapk/3_ciya": "呲牙",
-  "coolapk/4_liulei": "流泪",
-  "coolapk/5_keai": "可爱",
-  "coolapk/6_weixiao": "微笑",
-  "coolapk/7_hehe": "呵呵",
-  "coolapk/8_piezui": "撇嘴",
-  "coolapk/9_se": "色",
-  "coolapk/10_aoman": "傲慢",
-  "coolapk/11_yiwen": "疑问",
-  "coolapk/12_wuyu": "无语",
-  "coolapk/13_huaixiao": "坏笑",
-  "coolapk/14_bishi": "鄙视",
-  "coolapk/15_fanu": "发怒",
-  "coolapk/16_tuosai": "托腮",
-  "coolapk/17_tushe": "吐舌",
-  "coolapk/18_han": "汗",
-  "coolapk/19_koubi": "抠鼻",
-  "coolapk/20_qinqin": "亲亲",
-  "coolapk/21_penxue": "喷血",
-  "coolapk/22_xiaoyan": "笑眼",
-  "coolapk/23_shui": "睡",
-  "coolapk/24_wuzuixiao": "捂嘴笑",
-  "coolapk/25_zaijian": "再见",
-  "coolapk/26_kelian": "可怜",
-  "coolapk/27_qiang": "强",
-  "coolapk/28_ruo": "弱",
-  "coolapk/29_baoquan": "抱拳",
-  "coolapk/30_ok": "ok",
-  "coolapk/31_xiaoku": "笑哭",
-  "coolapk/32_heiha": "嘿哈",
-  "coolapk/33_wulian": "捂脸",
-  "coolapk/34_jizhi": "机智",
-  "coolapk/35_ye": "耶",
-  "coolapk/36_ku": "酷",
-  "coolapk/37_doge": "doge",
-  "coolapk/38_wozuimei": "我最美",
-  "coolapk/39_caidao": "菜刀",
-  "coolapk/40_aixin": "爱心",
-  "coolapk/41_meigui": "玫瑰",
-  "coolapk/42_diaoxie": "凋谢",
-  "coolapk/43_heixian": "黑线",
-  "coolapk/44_pen": "喷",
-  "coolapk/45_yinxian": "阴险",
-  "coolapk/46_nanguo": "难过",
-  "coolapk/47_weiqu": "委屈",
-  "coolapk/48_weiweiyixiao": "微微一笑",
-  "coolapk/49_huanhu": "欢呼",
-  "coolapk/50_xinsui": "心碎",
-  "coolapk/51_chigua": "吃瓜",
-  "coolapk/52_hejiu": "喝酒",
-  "coolapk/53_pu": "噗",
-  "coolapk/54_hongyaowan": "红药丸",
-  "coolapk/55_lvyaowan": "绿药丸",
-  "coolapk/56_dogexiaoku": "doge笑哭",
-  "coolapk/57_dogehechi": "doge呵斥",
-  "coolapk/58_dogeyuanliangta": "doge原谅ta",
-  "coolapk/59_erha": "二哈",
-  "coolapk/60_kuan": "酷安",
-  "coolapk/61_lvmao": "绿帽",
-  "coolapk/62_huaji": "滑稽",
-  "coolapk/63_liuhanhuaji": "流汗滑稽",
-  "coolapk/64_shounuehuaji": "受虐滑稽",
-  "coolapk/65_coshuaji": "cos滑稽",
-  "coolapk/66_doujiyanhuaji": "斗鸡眼滑稽",
-  "coolapk/67_mojinghuaji": "墨镜滑稽",
-  "coolapk/68": "灰色酷币",
-  "coolapk/69": "绿色酷币",
-  "coolapk/70": "白纹酷币",
-  "coolapk/71": "新酷币",
-  "coolapk/72": "新币1分",
-  "coolapk/73": "新酷币50块",
-  "coolapk/74": "新酷币100块",
-  "coolapk/75": "新酷币1$",
-  "coolapk/76": "新酷币2$",
-  "coolapk/77": "新酷币5$",
-  "coolapk/78": "新酷币1€",
-  "coolapk/79": "新酷币2€",
-  "coolapk/80": "新酷币5€",
-  "coolapk/81_naikezui": "耐克嘴",
-  "coolapk/82_miaomiao": "喵喵",
-  "coolapk/83_huoba": "火把",
-  "coolapk/84_baiyan": "白眼",
-  "coolapk/85": "新酷币2分",
-  "coolapk/86": "新酷币5分",
-  "coolapk/87": "新酷币1毛",
-  "coolapk/88": "新酷币2毛",
-  "coolapk/89": "新酷币5毛",
-  "coolapk/90": "新酷币1块",
-  "coolapk/91": "新酷币2块",
-  "coolapk/92": "新酷币5块",
-  "coolapk/93": "新酷币10块",
-  "coolapk/94": "新酷币20块",
-  "coolapk/95_erhading": "二哈盯",
-  "coolapk/96_kuanlvmao": "酷安绿帽",
-  "coolapk/97_haixiu": "害羞",
-  "coolapk/98_wunai": "无奈",
-  "coolapk/99_zhoumei": "皱眉",
-  "coolapk/100_qqdoge": "qqdoge",
-  "coolapk/101_pyjiaoyi": "py交易",
-  "coolapk/102_fadai": "发呆",
-  "coolapk/103_nb": "牛啤",
-  "coolapk/104": "爆怒",
-  "coolapk/105": "t耐克嘴",
-  "coolapk/106": "舒服",
-  "coolapk/107": "懒得理",
-  "coolapk/108": "不开心",
-  "coolapk/109": "挑眉坏笑",
-  "coolapk/1010": "害怕",
-  "coolapk/1011": "哼唧",
-  "coolapk/1012": "挨打",
-  "coolapk/1013": "小嘴滑稽",
-  "coolapk/1014": "假笑",
-  "coolapk/1015": "偷看",
-  "coolapk/1016": "喝茶",
-  "coolapk/1017": "哦吼吼",
-  "coolapk/1018": "掩面笑",
-  "coolapk/1019": "表面哭泣",
-  "coolapk/1020": "表面开心",
-  "coolapk/1021": "酷安钓鱼",
-  "coolapk/1022_zhenbuchuo": "针不戳",
-  "coolapk/1023_liewenhuke": "列文虎克",
-  "coolapk/1024": "真正的音乐",
-  "coolapk/1025": "感知不强",
-  "coolapk/1026": "给我整一个",
-  "coolapk/1027": "yyds",
-  "coolapk/1028": "夏阁艾迪剑",
-  "coolapk/1029": "下次一定",
-  "coolapk/1030": "酷安土豆",
-  "coolapk/1031": "头条通知书",
-  "niuniu/aggrieved": "牛牛伤心",
-  "niuniu/angry": "牛牛生气",
-  "niuniu/awkward": "牛牛冷汗",
-  "niuniu/babble": "牛牛阿巴",
-  "niuniu/cold_sweat": "牛牛害怕",
-  "niuniu/coy": "牛牛害羞",
-  "niuniu/delicious": "牛牛真香",
-  "niuniu/grin": "牛牛呲牙笑",
-  "niuniu/headphones": "牛牛戴耳机",
-  "niuniu/love": "牛牛喜欢",
-  "niuniu/money_grubber": "牛牛财奴",
-  "niuniu/nauseous": "牛牛恶心",
-  "niuniu/pleading": "牛牛求饶",
-  "niuniu/puzzled": "牛牛疑惑",
-  "niuniu/question_face": "牛牛问号脸",
-  "niuniu/sad": "牛牛委屈",
-  "niuniu/scared": "牛牛尴尬",
-  "niuniu/serious": "牛牛认真脸",
-  "niuniu/shout": "牛牛大喊",
-  "niuniu/shy": "牛牛娇羞",
-  "niuniu/sick": "牛牛生病",
-  "niuniu/silly_face": "牛牛鬼脸",
-  "niuniu/smile": "牛牛微笑",
-  "niuniu/star_eyes": "牛牛星星眼",
-  "niuniu/sunglasses": "牛牛墨镜",
-  "niuniu/super_praise": "牛牛爆赞",
-  "niuniu/surprised": "牛牛惊讶",
-  "niuniu/thinking": "牛牛思考",
-  "niuniu/thumbs_up": "牛牛点赞",
-  "niuniu/tired": "牛牛疲惫",
-  "niuniu/wave": "牛牛挥手",
-  "niuniu/wink": "牛牛眨眼"
+  "coolapk/1_hahaha": {
+    "zh-Hans": "哈哈哈",
+    "zh-Hant": "哈哈哈"
+  },
+  "coolapk/2_jingya": {
+    "zh-Hans": "惊讶",
+    "zh-Hant": "驚訝"
+  },
+  "coolapk/3_ciya": {
+    "zh-Hans": "呲牙",
+    "zh-Hant": "呲牙"
+  },
+  "coolapk/4_liulei": {
+    "zh-Hans": "流泪",
+    "zh-Hant": "流淚"
+  },
+  "coolapk/5_keai": {
+    "zh-Hans": "可爱",
+    "zh-Hant": "可愛"
+  },
+  "coolapk/6_weixiao": {
+    "zh-Hans": "微笑",
+    "zh-Hant": "微笑"
+  },
+  "coolapk/7_hehe": {
+    "zh-Hans": "呵呵",
+    "zh-Hant": "呵呵"
+  },
+  "coolapk/8_piezui": {
+    "zh-Hans": "撇嘴",
+    "zh-Hant": "撇嘴"
+  },
+  "coolapk/9_se": {
+    "zh-Hans": "色",
+    "zh-Hant": "色"
+  },
+  "coolapk/10_aoman": {
+    "zh-Hans": "傲慢",
+    "zh-Hant": "傲慢"
+  },
+  "coolapk/11_yiwen": {
+    "zh-Hans": "疑问",
+    "zh-Hant": "疑問"
+  },
+  "coolapk/12_wuyu": {
+    "zh-Hans": "无语",
+    "zh-Hant": "無語"
+  },
+  "coolapk/13_huaixiao": {
+    "zh-Hans": "坏笑",
+    "zh-Hant": "壞笑"
+  },
+  "coolapk/14_bishi": {
+    "zh-Hans": "鄙视",
+    "zh-Hant": "鄙視"
+  },
+  "coolapk/15_fanu": {
+    "zh-Hans": "发怒",
+    "zh-Hant": "發怒"
+  },
+  "coolapk/16_tuosai": {
+    "zh-Hans": "托腮",
+    "zh-Hant": "托腮"
+  },
+  "coolapk/17_tushe": {
+    "zh-Hans": "吐舌",
+    "zh-Hant": "吐舌"
+  },
+  "coolapk/18_han": {
+    "zh-Hans": "汗",
+    "zh-Hant": "汗"
+  },
+  "coolapk/19_koubi": {
+    "zh-Hans": "抠鼻",
+    "zh-Hant": "摳鼻"
+  },
+  "coolapk/20_qinqin": {
+    "zh-Hans": "亲亲",
+    "zh-Hant": "親親"
+  },
+  "coolapk/21_penxue": {
+    "zh-Hans": "喷血",
+    "zh-Hant": "噴血"
+  },
+  "coolapk/22_xiaoyan": {
+    "zh-Hans": "笑眼",
+    "zh-Hant": "笑眼"
+  },
+  "coolapk/23_shui": {
+    "zh-Hans": "睡",
+    "zh-Hant": "睡"
+  },
+  "coolapk/24_wuzuixiao": {
+    "zh-Hans": "捂嘴笑",
+    "zh-Hant": "捂嘴笑"
+  },
+  "coolapk/25_zaijian": {
+    "zh-Hans": "再见",
+    "zh-Hant": "再見"
+  },
+  "coolapk/26_kelian": {
+    "zh-Hans": "可怜",
+    "zh-Hant": "可憐"
+  },
+  "coolapk/27_qiang": {
+    "zh-Hans": "强",
+    "zh-Hant": "強"
+  },
+  "coolapk/28_ruo": {
+    "zh-Hans": "弱",
+    "zh-Hant": "弱"
+  },
+  "coolapk/29_baoquan": {
+    "zh-Hans": "抱拳",
+    "zh-Hant": "抱拳"
+  },
+  "coolapk/30_ok": {
+    "zh-Hans": "ok",
+    "zh-Hant": "ok"
+  },
+  "coolapk/31_xiaoku": {
+    "zh-Hans": "笑哭",
+    "zh-Hant": "笑哭"
+  },
+  "coolapk/32_heiha": {
+    "zh-Hans": "嘿哈",
+    "zh-Hant": "嘿哈"
+  },
+  "coolapk/33_wulian": {
+    "zh-Hans": "捂脸",
+    "zh-Hant": "捂臉"
+  },
+  "coolapk/34_jizhi": {
+    "zh-Hans": "机智",
+    "zh-Hant": "機智"
+  },
+  "coolapk/35_ye": {
+    "zh-Hans": "耶",
+    "zh-Hant": "耶"
+  },
+  "coolapk/36_ku": {
+    "zh-Hans": "酷",
+    "zh-Hant": "酷"
+  },
+  "coolapk/37_doge": {
+    "zh-Hans": "doge",
+    "zh-Hant": "doge"
+  },
+  "coolapk/38_wozuimei": {
+    "zh-Hans": "我最美",
+    "zh-Hant": "我最美"
+  },
+  "coolapk/39_caidao": {
+    "zh-Hans": "菜刀",
+    "zh-Hant": "菜刀"
+  },
+  "coolapk/40_aixin": {
+    "zh-Hans": "爱心",
+    "zh-Hant": "愛心"
+  },
+  "coolapk/41_meigui": {
+    "zh-Hans": "玫瑰",
+    "zh-Hant": "玫瑰"
+  },
+  "coolapk/42_diaoxie": {
+    "zh-Hans": "凋谢",
+    "zh-Hant": "凋謝"
+  },
+  "coolapk/43_heixian": {
+    "zh-Hans": "黑线",
+    "zh-Hant": "黑線"
+  },
+  "coolapk/44_pen": {
+    "zh-Hans": "喷",
+    "zh-Hant": "噴"
+  },
+  "coolapk/45_yinxian": {
+    "zh-Hans": "阴险",
+    "zh-Hant": "陰險"
+  },
+  "coolapk/46_nanguo": {
+    "zh-Hans": "难过",
+    "zh-Hant": "難過"
+  },
+  "coolapk/47_weiqu": {
+    "zh-Hans": "委屈",
+    "zh-Hant": "委屈"
+  },
+  "coolapk/48_weiweiyixiao": {
+    "zh-Hans": "微微一笑",
+    "zh-Hant": "微微一笑"
+  },
+  "coolapk/49_huanhu": {
+    "zh-Hans": "欢呼",
+    "zh-Hant": "歡呼"
+  },
+  "coolapk/50_xinsui": {
+    "zh-Hans": "心碎",
+    "zh-Hant": "心碎"
+  },
+  "coolapk/51_chigua": {
+    "zh-Hans": "吃瓜",
+    "zh-Hant": "吃瓜"
+  },
+  "coolapk/52_hejiu": {
+    "zh-Hans": "喝酒",
+    "zh-Hant": "喝酒"
+  },
+  "coolapk/53_pu": {
+    "zh-Hans": "噗",
+    "zh-Hant": "噗"
+  },
+  "coolapk/54_hongyaowan": {
+    "zh-Hans": "红药丸",
+    "zh-Hant": "紅藥丸"
+  },
+  "coolapk/55_lvyaowan": {
+    "zh-Hans": "绿药丸",
+    "zh-Hant": "綠藥丸"
+  },
+  "coolapk/56_dogexiaoku": {
+    "zh-Hans": "doge笑哭",
+    "zh-Hant": "doge笑哭"
+  },
+  "coolapk/57_dogehechi": {
+    "zh-Hans": "doge呵斥",
+    "zh-Hant": "doge呵斥"
+  },
+  "coolapk/58_dogeyuanliangta": {
+    "zh-Hans": "doge原谅ta",
+    "zh-Hant": "doge原諒ta"
+  },
+  "coolapk/59_erha": {
+    "zh-Hans": "二哈",
+    "zh-Hant": "二哈"
+  },
+  "coolapk/60_kuan": {
+    "zh-Hans": "酷安",
+    "zh-Hant": "酷安"
+  },
+  "coolapk/61_lvmao": {
+    "zh-Hans": "绿帽",
+    "zh-Hant": "綠帽"
+  },
+  "coolapk/62_huaji": {
+    "zh-Hans": "滑稽",
+    "zh-Hant": "滑稽"
+  },
+  "coolapk/63_liuhanhuaji": {
+    "zh-Hans": "流汗滑稽",
+    "zh-Hant": "流汗滑稽"
+  },
+  "coolapk/64_shounuehuaji": {
+    "zh-Hans": "受虐滑稽",
+    "zh-Hant": "受虐滑稽"
+  },
+  "coolapk/65_coshuaji": {
+    "zh-Hans": "cos滑稽",
+    "zh-Hant": "cos滑稽"
+  },
+  "coolapk/66_doujiyanhuaji": {
+    "zh-Hans": "斗鸡眼滑稽",
+    "zh-Hant": "鬥雞眼滑稽"
+  },
+  "coolapk/67_mojinghuaji": {
+    "zh-Hans": "墨镜滑稽",
+    "zh-Hant": "墨鏡滑稽"
+  },
+  "coolapk/68": {
+    "zh-Hans": "灰色酷币",
+    "zh-Hant": "灰色酷幣"
+  },
+  "coolapk/69": {
+    "zh-Hans": "绿色酷币",
+    "zh-Hant": "綠色酷幣"
+  },
+  "coolapk/70": {
+    "zh-Hans": "白纹酷币",
+    "zh-Hant": "白紋酷幣"
+  },
+  "coolapk/71": {
+    "zh-Hans": "新酷币",
+    "zh-Hant": "新酷幣"
+  },
+  "coolapk/72": {
+    "zh-Hans": "新币1分",
+    "zh-Hant": "新幣1分"
+  },
+  "coolapk/73": {
+    "zh-Hans": "新酷币50块",
+    "zh-Hant": "新酷幣50塊"
+  },
+  "coolapk/74": {
+    "zh-Hans": "新酷币100块",
+    "zh-Hant": "新酷幣100塊"
+  },
+  "coolapk/75": {
+    "zh-Hans": "新酷币1$",
+    "zh-Hant": "新酷幣1$"
+  },
+  "coolapk/76": {
+    "zh-Hans": "新酷币2$",
+    "zh-Hant": "新酷幣2$"
+  },
+  "coolapk/77": {
+    "zh-Hans": "新酷币5$",
+    "zh-Hant": "新酷幣5$"
+  },
+  "coolapk/78": {
+    "zh-Hans": "新酷币1€",
+    "zh-Hant": "新酷幣1€"
+  },
+  "coolapk/79": {
+    "zh-Hans": "新酷币2€",
+    "zh-Hant": "新酷幣2€"
+  },
+  "coolapk/80": {
+    "zh-Hans": "新酷币5€",
+    "zh-Hant": "新酷幣5€"
+  },
+  "coolapk/81_naikezui": {
+    "zh-Hans": "耐克嘴",
+    "zh-Hant": "耐克嘴"
+  },
+  "coolapk/82_miaomiao": {
+    "zh-Hans": "喵喵",
+    "zh-Hant": "喵喵"
+  },
+  "coolapk/83_huoba": {
+    "zh-Hans": "火把",
+    "zh-Hant": "火把"
+  },
+  "coolapk/84_baiyan": {
+    "zh-Hans": "白眼",
+    "zh-Hant": "白眼"
+  },
+  "coolapk/85": {
+    "zh-Hans": "新酷币2分",
+    "zh-Hant": "新酷幣2分"
+  },
+  "coolapk/86": {
+    "zh-Hans": "新酷币5分",
+    "zh-Hant": "新酷幣5分"
+  },
+  "coolapk/87": {
+    "zh-Hans": "新酷币1毛",
+    "zh-Hant": "新酷幣1毛"
+  },
+  "coolapk/88": {
+    "zh-Hans": "新酷币2毛",
+    "zh-Hant": "新酷幣2毛"
+  },
+  "coolapk/89": {
+    "zh-Hans": "新酷币5毛",
+    "zh-Hant": "新酷幣5毛"
+  },
+  "coolapk/90": {
+    "zh-Hans": "新酷币1块",
+    "zh-Hant": "新酷幣1塊"
+  },
+  "coolapk/91": {
+    "zh-Hans": "新酷币2块",
+    "zh-Hant": "新酷幣2塊"
+  },
+  "coolapk/92": {
+    "zh-Hans": "新酷币5块",
+    "zh-Hant": "新酷幣5塊"
+  },
+  "coolapk/93": {
+    "zh-Hans": "新酷币10块",
+    "zh-Hant": "新酷幣10塊"
+  },
+  "coolapk/94": {
+    "zh-Hans": "新酷币20块",
+    "zh-Hant": "新酷幣20塊"
+  },
+  "coolapk/95_erhading": {
+    "zh-Hans": "二哈盯",
+    "zh-Hant": "二哈盯"
+  },
+  "coolapk/96_kuanlvmao": {
+    "zh-Hans": "酷安绿帽",
+    "zh-Hant": "酷安綠帽"
+  },
+  "coolapk/97_haixiu": {
+    "zh-Hans": "害羞",
+    "zh-Hant": "害羞"
+  },
+  "coolapk/98_wunai": {
+    "zh-Hans": "无奈",
+    "zh-Hant": "無奈"
+  },
+  "coolapk/99_zhoumei": {
+    "zh-Hans": "皱眉",
+    "zh-Hant": "皺眉"
+  },
+  "coolapk/100_qqdoge": {
+    "zh-Hans": "qqdoge",
+    "zh-Hant": "qqdoge"
+  },
+  "coolapk/101_pyjiaoyi": {
+    "zh-Hans": "py交易",
+    "zh-Hant": "py交易"
+  },
+  "coolapk/102_fadai": {
+    "zh-Hans": "发呆",
+    "zh-Hant": "發呆"
+  },
+  "coolapk/103_nb": {
+    "zh-Hans": "牛啤",
+    "zh-Hant": "牛啤"
+  },
+  "coolapk/104": {
+    "zh-Hans": "爆怒",
+    "zh-Hant": "爆怒"
+  },
+  "coolapk/105": {
+    "zh-Hans": "t耐克嘴",
+    "zh-Hant": "t耐克嘴"
+  },
+  "coolapk/106": {
+    "zh-Hans": "舒服",
+    "zh-Hant": "舒服"
+  },
+  "coolapk/107": {
+    "zh-Hans": "懒得理",
+    "zh-Hant": "懶得理"
+  },
+  "coolapk/108": {
+    "zh-Hans": "不开心",
+    "zh-Hant": "不開心"
+  },
+  "coolapk/109": {
+    "zh-Hans": "挑眉坏笑",
+    "zh-Hant": "挑眉壞笑"
+  },
+  "coolapk/1010": {
+    "zh-Hans": "害怕",
+    "zh-Hant": "害怕"
+  },
+  "coolapk/1011": {
+    "zh-Hans": "哼唧",
+    "zh-Hant": "哼唧"
+  },
+  "coolapk/1012": {
+    "zh-Hans": "挨打",
+    "zh-Hant": "挨打"
+  },
+  "coolapk/1013": {
+    "zh-Hans": "小嘴滑稽",
+    "zh-Hant": "小嘴滑稽"
+  },
+  "coolapk/1014": {
+    "zh-Hans": "假笑",
+    "zh-Hant": "假笑"
+  },
+  "coolapk/1015": {
+    "zh-Hans": "偷看",
+    "zh-Hant": "偷看"
+  },
+  "coolapk/1016": {
+    "zh-Hans": "喝茶",
+    "zh-Hant": "喝茶"
+  },
+  "coolapk/1017": {
+    "zh-Hans": "哦吼吼",
+    "zh-Hant": "哦吼吼"
+  },
+  "coolapk/1018": {
+    "zh-Hans": "掩面笑",
+    "zh-Hant": "掩面笑"
+  },
+  "coolapk/1019": {
+    "zh-Hans": "表面哭泣",
+    "zh-Hant": "表面哭泣"
+  },
+  "coolapk/1020": {
+    "zh-Hans": "表面开心",
+    "zh-Hant": "表面開心"
+  },
+  "coolapk/1021": {
+    "zh-Hans": "酷安钓鱼",
+    "zh-Hant": "酷安釣魚"
+  },
+  "coolapk/1022_zhenbuchuo": {
+    "zh-Hans": "针不戳",
+    "zh-Hant": "針不戳"
+  },
+  "coolapk/1023_liewenhuke": {
+    "zh-Hans": "列文虎克",
+    "zh-Hant": "列文虎克"
+  },
+  "coolapk/1024": {
+    "zh-Hans": "真正的音乐",
+    "zh-Hant": "真正的音樂"
+  },
+  "coolapk/1025": {
+    "zh-Hans": "感知不强",
+    "zh-Hant": "感知不強"
+  },
+  "coolapk/1026": {
+    "zh-Hans": "给我整一个",
+    "zh-Hant": "給我整一個"
+  },
+  "coolapk/1027": {
+    "zh-Hans": "yyds",
+    "zh-Hant": "yyds"
+  },
+  "coolapk/1028": {
+    "zh-Hans": "夏阁艾迪剑",
+    "zh-Hant": "夏閣艾迪劍"
+  },
+  "coolapk/1029": {
+    "zh-Hans": "下次一定",
+    "zh-Hant": "下次一定"
+  },
+  "coolapk/1030": {
+    "zh-Hans": "酷安土豆",
+    "zh-Hant": "酷安土豆"
+  },
+  "coolapk/1031": {
+    "zh-Hans": "头条通知书",
+    "zh-Hant": "頭條通知書"
+  },
+  "niuniu/aggrieved": {
+    "zh-Hans": "牛牛伤心",
+    "zh-Hant": "牛牛傷心"
+  },
+  "niuniu/angry": {
+    "zh-Hans": "牛牛生气",
+    "zh-Hant": "牛牛生氣"
+  },
+  "niuniu/awkward": {
+    "zh-Hans": "牛牛冷汗",
+    "zh-Hant": "牛牛冷汗"
+  },
+  "niuniu/babble": {
+    "zh-Hans": "牛牛阿巴",
+    "zh-Hant": "牛牛阿巴"
+  },
+  "niuniu/cold_sweat": {
+    "zh-Hans": "牛牛害怕",
+    "zh-Hant": "牛牛害怕"
+  },
+  "niuniu/coy": {
+    "zh-Hans": "牛牛害羞",
+    "zh-Hant": "牛牛害羞"
+  },
+  "niuniu/delicious": {
+    "zh-Hans": "牛牛真香",
+    "zh-Hant": "牛牛真香"
+  },
+  "niuniu/grin": {
+    "zh-Hans": "牛牛呲牙笑",
+    "zh-Hant": "牛牛呲牙笑"
+  },
+  "niuniu/headphones": {
+    "zh-Hans": "牛牛戴耳机",
+    "zh-Hant": "牛牛戴耳機"
+  },
+  "niuniu/love": {
+    "zh-Hans": "牛牛喜欢",
+    "zh-Hant": "牛牛喜歡"
+  },
+  "niuniu/money_grubber": {
+    "zh-Hans": "牛牛财奴",
+    "zh-Hant": "牛牛財奴"
+  },
+  "niuniu/nauseous": {
+    "zh-Hans": "牛牛恶心",
+    "zh-Hant": "牛牛噁心"
+  },
+  "niuniu/pleading": {
+    "zh-Hans": "牛牛求饶",
+    "zh-Hant": "牛牛求饒"
+  },
+  "niuniu/puzzled": {
+    "zh-Hans": "牛牛疑惑",
+    "zh-Hant": "牛牛疑惑"
+  },
+  "niuniu/question_face": {
+    "zh-Hans": "牛牛问号脸",
+    "zh-Hant": "牛牛問號臉"
+  },
+  "niuniu/sad": {
+    "zh-Hans": "牛牛委屈",
+    "zh-Hant": "牛牛委屈"
+  },
+  "niuniu/scared": {
+    "zh-Hans": "牛牛尴尬",
+    "zh-Hant": "牛牛尷尬"
+  },
+  "niuniu/serious": {
+    "zh-Hans": "牛牛认真脸",
+    "zh-Hant": "牛牛認真臉"
+  },
+  "niuniu/shout": {
+    "zh-Hans": "牛牛大喊",
+    "zh-Hant": "牛牛大喊"
+  },
+  "niuniu/shy": {
+    "zh-Hans": "牛牛娇羞",
+    "zh-Hant": "牛牛嬌羞"
+  },
+  "niuniu/sick": {
+    "zh-Hans": "牛牛生病",
+    "zh-Hant": "牛牛生病"
+  },
+  "niuniu/silly_face": {
+    "zh-Hans": "牛牛鬼脸",
+    "zh-Hant": "牛牛鬼臉"
+  },
+  "niuniu/smile": {
+    "zh-Hans": "牛牛微笑",
+    "zh-Hant": "牛牛微笑"
+  },
+  "niuniu/star_eyes": {
+    "zh-Hans": "牛牛星星眼",
+    "zh-Hant": "牛牛星星眼"
+  },
+  "niuniu/sunglasses": {
+    "zh-Hans": "牛牛墨镜",
+    "zh-Hant": "牛牛墨鏡"
+  },
+  "niuniu/super_praise": {
+    "zh-Hans": "牛牛爆赞",
+    "zh-Hant": "牛牛爆贊"
+  },
+  "niuniu/surprised": {
+    "zh-Hans": "牛牛惊讶",
+    "zh-Hant": "牛牛驚訝"
+  },
+  "niuniu/thinking": {
+    "zh-Hans": "牛牛思考",
+    "zh-Hant": "牛牛思考"
+  },
+  "niuniu/thumbs_up": {
+    "zh-Hans": "牛牛点赞",
+    "zh-Hant": "牛牛點讚"
+  },
+  "niuniu/tired": {
+    "zh-Hans": "牛牛疲惫",
+    "zh-Hant": "牛牛疲憊"
+  },
+  "niuniu/wave": {
+    "zh-Hans": "牛牛挥手",
+    "zh-Hant": "牛牛揮手"
+  },
+  "niuniu/wink": {
+    "zh-Hans": "牛牛眨眼",
+    "zh-Hant": "牛牛眨眼"
+  }
 }

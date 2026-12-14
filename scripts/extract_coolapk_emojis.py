@@ -156,10 +156,20 @@ def make_index(out_dir: str, dirs: dict) -> None:
         )
         for f in files:
             name = os.path.splitext(f)[0]
+            display = display_names.get(f"{set_key}/{name}")
+            if isinstance(display, dict):
+                display_hans = display.get("zh-Hans") or display.get("hans") or name
+                display_hant = display.get("zh-Hant") or display.get("hant") or display_hans
+            elif isinstance(display, str):
+                display_hans = display
+                display_hant = display
+            else:
+                display_hans = display_hant = name
             entries.append({
                 "set": set_key,
                 "name": name,
-                "display": display_names.get(f"{set_key}/{name}", name),
+                "display": display_hans,
+                "displayHant": display_hant,
                 "file": f"{folder}/{f}",
             })
 

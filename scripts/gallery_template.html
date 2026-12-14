@@ -53,13 +53,18 @@ button,input{font-family:inherit}
 .toolbar-links{display:flex;gap:8px;margin-left:auto;flex:none}
 .gh-link{font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:11px;padding:8px 12px;background:#fff;white-space:nowrap;color:#334155;box-shadow:var(--shadow-sm);transition:border-color .15s,color .15s,transform .15s}
 .gh-link:hover{border-color:#bbf7d0;color:var(--accent-dark);transform:translateY(-1px)}
+.lang-switch{display:flex;align-items:center;gap:2px;background:#e9edf2;border-radius:11px;padding:3px;flex:none}
+.lang-btn{border:0;background:transparent;border-radius:8px;padding:6px 9px;font-size:12px;font-weight:600;color:#64748b;cursor:pointer;white-space:nowrap;font-family:inherit;transition:background .15s,color .15s,box-shadow .15s}
+.lang-btn:hover{color:#0f172a}
+.lang-btn.active{background:#fff;color:var(--accent-dark);box-shadow:0 1px 2px rgba(15,23,42,.08)}
+.lang-btn:focus-visible{outline:3px solid rgba(22,163,74,.35);outline-offset:1px}
 
 /* Gallery */
 main{max-width:1280px;margin:0 auto;padding:24px 28px 8px}
 .count{display:flex;align-items:center;font-size:12px;letter-spacing:.03em;color:var(--muted);margin:0 0 16px}
 .count::before{content:"";display:inline-block;width:18px;height:2px;border-radius:2px;background:var(--accent);margin-right:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px}
-.card{position:relative;padding:6px 6px 10px;transition:transform .2s ease;display:flex;flex-direction:column;align-items:center;gap:6px}
+.card{position:relative;padding:6px 6px 12px;transition:transform .2s ease;display:flex;flex-direction:column;align-items:center;gap:8px}
 .card:hover{transform:translateY(-4px)}
 .thumb-wrap{position:relative}
 .thumb-btn{border:0;background:transparent;padding:0;margin:0;cursor:pointer;border-radius:32px;display:block}
@@ -74,15 +79,6 @@ main{max-width:1280px;margin:0 auto;padding:24px 28px 8px}
 .preview-btn:focus-visible{outline:3px solid rgba(22,163,74,.35);outline-offset:1px}
 .preview-btn svg{width:15px;height:15px;display:block}
 .name{font-size:11px;font-weight:500;color:#64748b;letter-spacing:.01em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.card-actions{display:flex;gap:2px;width:100%;margin-top:0}
-.mini-btn{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid transparent;border-radius:999px;padding:6px 6px;font:inherit;font-size:11px;font-weight:500;line-height:1.15;cursor:pointer;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums;transition:background .15s,border-color .15s,color .15s,transform .15s,box-shadow .15s}
-.mini-btn:active{transform:scale(.98)}
-.mini-btn:focus-visible{outline:3px solid rgba(22,163,74,.35);outline-offset:1px}
-.mini-btn b{font-weight:700}
-.mini-btn.copy{background:transparent;border-color:transparent;color:#64748b}
-.mini-btn.copy:hover{background:#fff;border-color:var(--line);color:#0f172a;box-shadow:0 4px 12px rgba(15,23,42,.05)}
-.mini-btn.dl{background:rgba(236,253,245,.78);border-color:rgba(187,247,208,.9);color:#047857}
-.mini-btn.dl:hover{background:#dcfce7;border-color:#86efac}
 .empty{display:none;margin:24px 0;padding:48px 20px;text-align:center;border:1px dashed #cbd5e1;border-radius:20px;background:rgba(255,255,255,.6);color:var(--muted);font-size:14px}
 
 /* Ranking */
@@ -185,14 +181,14 @@ footer a{color:#475569;text-decoration-color:#cbd5e1;text-underline-offset:2px}
   <div class="hero-inner">
     <div class="hero-copy">
       <div class="eyebrow">Coolapk · Built-in Emoji</div>
-      <h1>酷安內建 <span>Emoji</span></h1>
-      <p class="tagline">點一下直接複製，放大鏡看細節。把酷安文章裡最有靈魂的表情，帶進你的聊天室。</p>
+      <h1 data-i18n-html="heroTitleHtml">酷安內建 <span>Emoji</span></h1>
+      <p class="tagline" data-i18n="tagline">點一下直接複製，放大鏡看細節。把酷安文章裡最有靈魂的表情，帶進你的聊天室。</p>
       <div class="hero-chips">
-        <span class="chip">共 <strong id="totalCount"></strong> 張</span>
-        <span class="chip">96×96 透明 PNG</span>
-        <span class="chip">點圖即複製</span>
-        <span class="chip">下載 <strong id="heroDl">0</strong></span>
-        <span class="chip">複製 <strong id="heroCp">0</strong></span>
+        <span class="chip"><span data-i18n="chipTotalPrefix">共</span> <strong id="totalCount"></strong> <span data-i18n="chipTotalSuffix">張</span></span>
+        <span class="chip" data-i18n="chipPng">96×96 透明 PNG</span>
+        <span class="chip" data-i18n="chipClickCopy">點圖即複製</span>
+        <span class="chip"><span data-i18n="chipDownload">下載</span> <strong id="heroDl">0</strong></span>
+        <span class="chip"><span data-i18n="chipCopy">複製</span> <strong id="heroCp">0</strong></span>
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
@@ -209,16 +205,20 @@ footer a{color:#475569;text-decoration-color:#cbd5e1;text-underline-offset:2px}
     <div class="controls">
       <div class="search-wrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search" class="search" type="search" placeholder="搜尋中文名或檔名，例如 doge、huaji、滑稽…" autocomplete="off" aria-label="搜尋表情">
+        <input id="search" class="search" type="search" placeholder="搜尋中文名或檔名，例如 doge、huaji、滑稽…" autocomplete="off" aria-label="搜尋表情" data-i18n-attr="placeholder:searchPlaceholder;aria-label:searchAria">
       </div>
-      <div class="tabs" role="tablist" aria-label="表情組">
-        <button class="tab active" data-set="all" role="tab" aria-selected="true">全部</button>
-        <button class="tab" data-set="coolapk" role="tab" aria-selected="false">酷安表情</button>
-        <button class="tab" data-set="niuniu" role="tab" aria-selected="false">牛牛表情</button>
+      <div class="tabs" role="tablist" aria-label="表情組" data-i18n-attr="aria-label:tabsAria">
+        <button class="tab active" data-set="all" role="tab" aria-selected="true" data-i18n="tabAll">全部</button>
+        <button class="tab" data-set="coolapk" role="tab" aria-selected="false" data-i18n="tabCoolapk">酷安表情</button>
+        <button class="tab" data-set="niuniu" role="tab" aria-selected="false" data-i18n="tabNiuniu">牛牛表情</button>
       </div>
     </div>
     <div class="toolbar-links">
-      <a class="gh-link" href="#ranking">排行榜</a>
+      <div class="lang-switch" role="group" aria-label="語言切換" data-i18n-attr="aria-label:langSwitchAria">
+        <button class="lang-btn active" type="button" data-lang="zh-Hant" aria-pressed="true">繁中</button>
+        <button class="lang-btn" type="button" data-lang="zh-Hans" aria-pressed="false">简中</button>
+      </div>
+      <a class="gh-link" href="#ranking" data-i18n="rankingLink">排行榜</a>
       <a class="gh-link" href="https://github.com/kizaki-R/coolapk-coomoji" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </div>
@@ -227,14 +227,14 @@ footer a{color:#475569;text-decoration-color:#cbd5e1;text-underline-offset:2px}
 <main>
   <p class="count" id="count"></p>
   <div class="grid" id="grid"></div>
-  <div class="empty" id="empty">找不到符合的表情，試試其他關鍵字。</div>
+  <div class="empty" id="empty" data-i18n="empty">找不到符合的表情，試試其他關鍵字。</div>
 
   <section id="ranking" aria-labelledby="ranking-title">
     <div class="ranking-head">
-      <h2 id="ranking-title">排行榜</h2>
-      <div class="rank-tabs" role="tablist" aria-label="排行榜類型">
-        <button class="rank-tab active" type="button" data-metric="dl" role="tab" aria-selected="true">下載榜</button>
-        <button class="rank-tab" type="button" data-metric="cp" role="tab" aria-selected="false">複製榜</button>
+      <h2 id="ranking-title" data-i18n="rankingTitle">排行榜</h2>
+      <div class="rank-tabs" role="tablist" aria-label="排行榜類型" data-i18n-attr="aria-label:rankTabsAria">
+        <button class="rank-tab active" type="button" data-metric="dl" role="tab" aria-selected="true" data-i18n="rankDlTab">下載榜</button>
+        <button class="rank-tab" type="button" data-metric="cp" role="tab" aria-selected="false" data-i18n="rankCpTab">複製榜</button>
       </div>
     </div>
     <p class="rank-meta"><span class="rank-total" id="rankTotal"></span><span id="rankNote"></span></p>
@@ -243,43 +243,43 @@ footer a{color:#475569;text-decoration-color:#cbd5e1;text-underline-offset:2px}
 </main>
 
 <footer>
-  圖片提取自 Coolapk Android 16.7.5，著作權屬於酷安及其創作者，僅供個人收藏與研究，請勿商用。
-  頁面以酷安官方中文標籤顯示，原始檔名與下載檔名保持不變。
-  下載／複製次數由 <a href="https://github.com/JasonLovesDoggo/abacus" target="_blank" rel="noopener">Abacus</a> 匿名計數，排行榜約每 2 小時更新。
-  <a href="https://github.com/kizaki-R/coolapk-coomoji" target="_blank" rel="noopener">原始碼與說明</a>
+  <span data-i18n="footerLine1">圖片提取自 Coolapk Android 16.7.5，著作權屬於酷安及其創作者，僅供個人收藏與研究，請勿商用。</span><br>
+  <span data-i18n="footerLine2">頁面以酷安官方中文標籤顯示，原始檔名與下載檔名保持不變。</span><br>
+  <span data-i18n="footerLine3Prefix">下載／複製次數由 </span><a href="https://github.com/JasonLovesDoggo/abacus" target="_blank" rel="noopener">Abacus</a><span data-i18n="footerLine3Suffix"> 匿名計數，排行榜約每 2 小時更新。</span><br>
+  <a href="https://github.com/kizaki-R/coolapk-coomoji" target="_blank" rel="noopener" data-i18n="sourceLink">原始碼與說明</a>
 </footer>
 
-<dialog id="viewer" aria-label="表情預覽">
+<dialog id="viewer" aria-label="表情預覽" data-i18n-attr="aria-label:viewerAria">
   <div class="viewer">
     <div class="viewer-top">
       <div class="viewer-heading">
         <div class="viewer-title" id="viewerTitle"></div>
         <div class="viewer-file" id="viewerFile"></div>
       </div>
-      <button class="icon-btn" id="closeBtn" type="button" aria-label="關閉">✕</button>
+      <button class="icon-btn" id="closeBtn" type="button" aria-label="關閉" data-i18n-attr="aria-label:closeAria">✕</button>
     </div>
     <div class="stage">
-      <button class="nav" id="prevBtn" type="button" aria-label="上一張">‹</button>
-      <button class="viewer-copy" id="viewerCopyBtn" type="button" title="點擊複製圖片" aria-label="複製目前的表情圖片">
+      <button class="nav" id="prevBtn" type="button" aria-label="上一張" data-i18n-attr="aria-label:prevAria">‹</button>
+      <button class="viewer-copy" id="viewerCopyBtn" type="button" title="點擊複製圖片" aria-label="複製目前的表情圖片" data-i18n-attr="title:viewerCopyTitle;aria-label:viewerCopyAria">
         <img id="viewerImg" alt="" width="300" height="300">
       </button>
-      <button class="nav" id="nextBtn" type="button" aria-label="下一張">›</button>
+      <button class="nav" id="nextBtn" type="button" aria-label="下一張" data-i18n-attr="aria-label:nextAria">›</button>
     </div>
     <div class="actions">
-      <a class="btn primary" id="downloadBtn" download title="下載 PNG">
+      <a class="btn primary" id="downloadBtn" download title="下載 PNG" data-i18n-attr="title:downloadPngTitle">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
-        下載 <span id="downloadBtnCount">0</span>
+        <span data-i18n="downloadLabel">下載</span> <span id="downloadBtnCount">0</span>
       </a>
-      <button class="btn" id="copyBtn" type="button" title="複製圖片">
+      <button class="btn" id="copyBtn" type="button" title="複製圖片" data-i18n-attr="title:copyImageTitle">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        複製 <span id="copyBtnCount">0</span>
+        <span data-i18n="copyLabel">複製</span> <span id="copyBtnCount">0</span>
       </button>
       <button class="btn" id="copyLinkBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-        複製連結
+        <span data-i18n="copyLinkLabel">複製連結</span>
       </button>
     </div>
-    <p class="hint">點擊大圖或按「複製」會把 PNG 放進剪貼簿，可直接貼到 LINE、Discord、Notion 等應用程式；若瀏覽器不支援，會提示你改用下載。</p>
+    <p class="hint" data-i18n="hint">點擊大圖或按「複製」會把 PNG 放進剪貼簿，可直接貼到 LINE、Discord、Notion 等應用程式；若瀏覽器不支援，會提示你改用下載。</p>
   </div>
   <div id="toastInDialog" class="toast" role="status" aria-live="polite"></div>
 </dialog>
@@ -289,7 +289,126 @@ footer a{color:#475569;text-decoration-color:#cbd5e1;text-underline-offset:2px}
 <script>
 const EMOJIS = __EMOJIS__;
 const SET_LABEL = { coolapk: '酷安表情', niuniu: '牛牛表情' };
-const displayOf = (emoji) => emoji.display || emoji.name;
+const I18N = {
+  'zh-Hant': {
+    docTitle: '酷安內建 Emoji · 複製、下載與排行榜',
+    metaDescription: '酷安內建 Emoji 整理：163 張 96×96 透明 PNG，點圖直接複製、放大鏡預覽、下載與排行榜。',
+    heroTitleHtml: '酷安內建 <span>Emoji</span>',
+    tagline: '點一下直接複製，放大鏡看細節。把酷安文章裡最有靈魂的表情，帶進你的聊天室。',
+    chipTotalPrefix: '共', chipTotalSuffix: '張',
+    chipPng: '96×96 透明 PNG', chipClickCopy: '點圖即複製',
+    chipDownload: '下載', chipCopy: '複製',
+    searchPlaceholder: '搜尋中文名或檔名，例如 doge、huaji、滑稽…',
+    searchAria: '搜尋表情', tabsAria: '表情分組',
+    tabAll: '全部', tabCoolapk: '酷安表情', tabNiuniu: '牛牛表情',
+    rankingLink: '排行榜', langSwitchAria: '語言切換',
+    countLine: (shown, total) => `顯示 ${shown} / 共 ${total} 張`,
+    empty: '找不到符合的表情，試試其他關鍵字。',
+    rankingTitle: '排行榜', rankTabsAria: '排行榜類型',
+    rankDlTab: '下載榜', rankCpTab: '複製榜',
+    footerLine1: '圖片提取自 Coolapk Android 16.7.5，著作權屬於酷安及其創作者，僅供個人收藏與研究，請勿商用。',
+    footerLine2: '頁面以酷安官方中文標籤顯示，原始檔名與下載檔名保持不變。',
+    footerLine3Prefix: '下載／複製次數由 ',
+    footerLine3Suffix: ' 匿名計數，排行榜約每 2 小時更新。',
+    sourceLink: '原始碼與說明',
+    viewerAria: '表情預覽', closeAria: '關閉',
+    prevAria: '上一張', nextAria: '下一張',
+    viewerCopyTitle: '點擊複製圖片', viewerCopyAria: '複製目前的表情圖片',
+    downloadPngTitle: '下載 PNG', downloadLabel: '下載',
+    copyImageTitle: '複製圖片', copyLabel: '複製', copyImageAriaDefault: '複製目前的表情圖片',
+    copyLinkLabel: '複製連結',
+    hint: '點擊大圖或按「複製」會把 PNG 放進剪貼簿，可直接貼到 LINE、Discord、Notion 等應用程式；若瀏覽器不支援，會提示你改用下載。',
+    cardThumbTitle: '點擊複製圖片', cardCopyAria: (label) => `複製 ${label} 圖片`,
+    previewTitle: '預覽', previewAria: (label) => `預覽 ${label}`,
+    copyUnsupported: '此瀏覽器不支援直接複製圖片，請用「下載 PNG」',
+    copySuccess: '已複製圖片，可直接貼上',
+    copyFailed: '複製失敗：瀏覽器不支援或未允許剪貼簿權限，請改用「下載 PNG」',
+    copyLinkSuccess: '已複製圖片連結',
+    copyLinkFailed: '複製連結失敗，請手動複製網址',
+    downloadTitleCount: (n) => `下載 PNG（已下載 ${n} 次）`,
+    downloadAriaCount: (n) => `下載 PNG，已下載 ${n} 次`,
+    copyTitleCount: (n) => `複製圖片（已複製 ${n} 次）`,
+    copyAriaCount: (n) => `複製圖片，已複製 ${n} 次`,
+    rankTotal: (dl, cp) => `總計：下載 ${dl} 次 · 複製 ${cp} 次`,
+    rankNoteLoading: ' · 統計載入中…',
+    rankNoteError: ' · 無法載入 stats.json',
+    rankNoteEmpty: (label) => ` · 還沒有${label}紀錄，點一張表情開始吧`,
+    rankNoteSort: (label, when) => ` · 依${label}次數排序（前 20 名）· 快照更新：${when}`,
+    rankEmptyLoading: '排行榜載入中…',
+    rankEmptyError: '統計資料暫時無法取得，請稍後再試。',
+    rankEmptyNone: (label) => `目前還沒有${label}紀錄。`,
+    rankRowAria: (label, rank) => `預覽 ${label}（第 ${rank} 名）`,
+    rankMetricText: (label, value) => `${label} ${value} 次`,
+    unknownTime: '未知'
+  },
+  'zh-Hans': {
+    docTitle: '酷安内建 Emoji · 复制、下载与排行榜',
+    metaDescription: '酷安内建 Emoji 整理：163 张 96×96 透明 PNG，点图直接复制、放大镜预览、下载与排行榜。',
+    heroTitleHtml: '酷安内建 <span>Emoji</span>',
+    tagline: '点一下直接复制，放大镜看细节。把酷安文章里最有灵魂的表情，带进你的聊天室。',
+    chipTotalPrefix: '共', chipTotalSuffix: '张',
+    chipPng: '96×96 透明 PNG', chipClickCopy: '点图即复制',
+    chipDownload: '下载', chipCopy: '复制',
+    searchPlaceholder: '搜索中文名或文件名，例如 doge、huaji、滑稽…',
+    searchAria: '搜索表情', tabsAria: '表情分组',
+    tabAll: '全部', tabCoolapk: '酷安表情', tabNiuniu: '牛牛表情',
+    rankingLink: '排行榜', langSwitchAria: '语言切换',
+    countLine: (shown, total) => `显示 ${shown} / 共 ${total} 张`,
+    empty: '找不到符合的表情，试试其他关键词。',
+    rankingTitle: '排行榜', rankTabsAria: '排行榜类型',
+    rankDlTab: '下载榜', rankCpTab: '复制榜',
+    footerLine1: '图片提取自 Coolapk Android 16.7.5，著作权属于酷安及其创作者，仅供个人收藏与研究，请勿商用。',
+    footerLine2: '页面以酷安官方中文标签显示，原始文件名与下载文件名保持不变。',
+    footerLine3Prefix: '下载／复制次数由 ',
+    footerLine3Suffix: ' 匿名计数，排行榜约每 2 小时更新。',
+    sourceLink: '源代码与说明',
+    viewerAria: '表情预览', closeAria: '关闭',
+    prevAria: '上一张', nextAria: '下一张',
+    viewerCopyTitle: '点击复制图片', viewerCopyAria: '复制当前的表情图片',
+    downloadPngTitle: '下载 PNG', downloadLabel: '下载',
+    copyImageTitle: '复制图片', copyLabel: '复制', copyImageAriaDefault: '复制当前的表情图片',
+    copyLinkLabel: '复制链接',
+    hint: '点击大图或按「复制」会把 PNG 放进剪贴板，可直接贴到 LINE、Discord、Notion 等应用程序；若浏览器不支持，会提示你改用下载。',
+    cardThumbTitle: '点击复制图片', cardCopyAria: (label) => `复制 ${label} 图片`,
+    previewTitle: '预览', previewAria: (label) => `预览 ${label}`,
+    copyUnsupported: '此浏览器不支持直接复制图片，请用「下载 PNG」',
+    copySuccess: '已复制图片，可直接粘贴',
+    copyFailed: '复制失败：浏览器不支持或未允许剪贴板权限，请改用「下载 PNG」',
+    copyLinkSuccess: '已复制图片链接',
+    copyLinkFailed: '复制链接失败，请手动复制网址',
+    downloadTitleCount: (n) => `下载 PNG（已下载 ${n} 次）`,
+    downloadAriaCount: (n) => `下载 PNG，已下载 ${n} 次`,
+    copyTitleCount: (n) => `复制图片（已复制 ${n} 次）`,
+    copyAriaCount: (n) => `复制图片，已复制 ${n} 次`,
+    rankTotal: (dl, cp) => `总计：下载 ${dl} 次 · 复制 ${cp} 次`,
+    rankNoteLoading: ' · 统计加载中…',
+    rankNoteError: ' · 无法加载 stats.json',
+    rankNoteEmpty: (label) => ` · 还没有${label}记录，点一张表情开始吧`,
+    rankNoteSort: (label, when) => ` · 依${label}次数排序（前 20 名）· 快照更新：${when}`,
+    rankEmptyLoading: '排行榜加载中…',
+    rankEmptyError: '统计数据暂时无法取得，请稍后再试。',
+    rankEmptyNone: (label) => `目前还没有${label}记录。`,
+    rankRowAria: (label, rank) => `预览 ${label}（第 ${rank} 名）`,
+    rankMetricText: (label, value) => `${label} ${value} 次`,
+    unknownTime: '未知'
+  }
+};
+let currentLang = 'zh-Hant';
+try {
+  const savedLang = localStorage.getItem('coolapk-coomoji-lang');
+  if (savedLang === 'zh-Hant' || savedLang === 'zh-Hans') currentLang = savedLang;
+  else if ((navigator.language || '').toLowerCase().startsWith('zh-cn')) currentLang = 'zh-Hans';
+} catch (err) {}
+function tr(key, ...args) {
+  const dict = I18N[currentLang] || I18N['zh-Hant'];
+  const value = dict[key];
+  if (typeof value === 'function') return value(...args);
+  return value === undefined ? key : value;
+}
+function displayOf(emoji) {
+  if (currentLang === 'zh-Hans') return emoji.display || emoji.name;
+  return emoji.displayHant || emoji.display || emoji.name;
+}
 const gridEl = document.getElementById('grid');
 const countEl = document.getElementById('count');
 const emptyEl = document.getElementById('empty');
@@ -313,6 +432,7 @@ const heroDlEl = document.getElementById('heroDl');
 const heroCpEl = document.getElementById('heroCp');
 const rankNoteEl = document.getElementById('rankNote');
 const rankTabs = Array.from(document.querySelectorAll('.rank-tab'));
+const langButtons = Array.from(document.querySelectorAll('.lang-btn'));
 const COUNTER_BASE = 'https://abacus.jasoncameron.dev';
 const COUNTER_NAMESPACE = 'kizaki-r-coolapk-coomoji';
 
@@ -324,7 +444,6 @@ let visible = [];
 let pos = 0;
 let toastTimer = 0;
 const cards = [];
-const cardStats = [];
 let statsStatus = 'loading';
 let rankMetric = 'dl';
 const STATS = { updated_at: null, items: {} };
@@ -340,8 +459,8 @@ EMOJIS.forEach((emoji, index) => {
   const thumbBtn = document.createElement('button');
   thumbBtn.type = 'button';
   thumbBtn.className = 'thumb-btn';
-  thumbBtn.title = '點擊複製圖片';
-  thumbBtn.setAttribute('aria-label', '複製 ' + label + ' 圖片');
+  thumbBtn.title = tr('cardThumbTitle');
+  thumbBtn.setAttribute('aria-label', tr('cardCopyAria', label));
   const thumb = document.createElement('span');
   thumb.className = 'thumb';
   const aura = AURAS[index % AURAS.length];
@@ -361,8 +480,8 @@ EMOJIS.forEach((emoji, index) => {
   const previewBtn = document.createElement('button');
   previewBtn.type = 'button';
   previewBtn.className = 'preview-btn';
-  previewBtn.title = '預覽';
-  previewBtn.setAttribute('aria-label', '預覽 ' + label);
+  previewBtn.title = tr('previewTitle');
+  previewBtn.setAttribute('aria-label', tr('previewAria', label));
   previewBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
   previewBtn.addEventListener('click', () => openViewer(index));
   thumbWrap.appendChild(thumbBtn);
@@ -373,36 +492,9 @@ EMOJIS.forEach((emoji, index) => {
   name.textContent = label;
   name.title = emoji.name + '.png';
 
-  const actions = document.createElement('div');
-  actions.className = 'card-actions';
-  const copyMiniBtn = document.createElement('button');
-  copyMiniBtn.type = 'button';
-  copyMiniBtn.className = 'mini-btn copy';
-  copyMiniBtn.title = '複製圖片（已複製 0 次）';
-  copyMiniBtn.appendChild(document.createTextNode('複製 '));
-  const copyCountEl = document.createElement('b');
-  copyCountEl.textContent = '0';
-  copyMiniBtn.appendChild(copyCountEl);
-  copyMiniBtn.addEventListener('click', () => copyImage(emoji));
-
-  const dlMiniBtn = document.createElement('a');
-  dlMiniBtn.className = 'mini-btn dl';
-  dlMiniBtn.href = emoji.file;
-  dlMiniBtn.download = emoji.name + '.png';
-  dlMiniBtn.title = '下載 PNG（已下載 0 次）';
-  dlMiniBtn.appendChild(document.createTextNode('下載 '));
-  const dlCountEl = document.createElement('b');
-  dlCountEl.textContent = '0';
-  dlMiniBtn.appendChild(dlCountEl);
-  dlMiniBtn.addEventListener('click', () => recordHit(emoji, 'dl'));
-
-  actions.appendChild(copyMiniBtn);
-  actions.appendChild(dlMiniBtn);
   card.appendChild(thumbWrap);
   card.appendChild(name);
-  card.appendChild(actions);
   cards.push(card);
-  cardStats.push({ dl: dlCountEl, cp: copyCountEl, copyBtn: copyMiniBtn, dlBtn: dlMiniBtn });
   gridEl.appendChild(card);
 });
 
@@ -411,13 +503,13 @@ function render() {
   const shown = [];
   cards.forEach((card, i) => {
     const e = EMOJIS[i];
-    const haystack = (e.name + ' ' + displayOf(e) + ' ' + SET_LABEL[e.set]).toLowerCase();
+    const haystack = (e.name + ' ' + (e.display || '') + ' ' + (e.displayHant || '') + ' ' + SET_LABEL[e.set]).toLowerCase();
     const match = (activeSet === 'all' || e.set === activeSet) && (!q || haystack.includes(q));
     card.style.display = match ? '' : 'none';
     if (match) shown.push(i);
   });
   visible = shown;
-  countEl.textContent = '顯示 ' + shown.length + ' / 共 ' + EMOJIS.length + ' 張';
+  countEl.textContent = tr('countLine', shown.length, EMOJIS.length);
   emptyEl.style.display = shown.length ? 'none' : 'block';
 }
 
@@ -532,7 +624,7 @@ function statsFor(emoji) {
 
 function formatTime(iso) {
   const d = new Date(iso);
-  if (isNaN(d.getTime())) return String(iso || '未知');
+  if (isNaN(d.getTime())) return String(iso || tr('unknownTime'));
   const pad = n => String(n).padStart(2, '0');
   return d.getFullYear() + '/' + pad(d.getMonth() + 1) + '/' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
 }
@@ -541,23 +633,13 @@ function updateViewerStats(emoji) {
   const s = statsFor(emoji);
   downloadBtnCountEl.textContent = s.dl;
   copyBtnCountEl.textContent = s.cp;
-  downloadBtn.title = '下載 PNG（已下載 ' + s.dl + ' 次）';
-  downloadBtn.setAttribute('aria-label', '下載 PNG，已下載 ' + s.dl + ' 次');
-  copyBtn.title = '複製圖片（已複製 ' + s.cp + ' 次）';
-  copyBtn.setAttribute('aria-label', '複製圖片，已複製 ' + s.cp + ' 次');
+  downloadBtn.title = tr('downloadTitleCount', s.dl);
+  downloadBtn.setAttribute('aria-label', tr('downloadAriaCount', s.dl));
+  copyBtn.title = tr('copyTitleCount', s.cp);
+  copyBtn.setAttribute('aria-label', tr('copyAriaCount', s.cp));
 }
 
 function updateStatsUI() {
-  EMOJIS.forEach((emoji, i) => {
-    const s = statsFor(emoji);
-    const els = cardStats[i];
-    els.dl.textContent = s.dl;
-    els.cp.textContent = s.cp;
-    els.copyBtn.title = '複製圖片（已複製 ' + s.cp + ' 次）';
-    els.copyBtn.setAttribute('aria-label', '複製圖片，已複製 ' + s.cp + ' 次');
-    els.dlBtn.title = '下載 PNG（已下載 ' + s.dl + ' 次）';
-    els.dlBtn.setAttribute('aria-label', '下載 PNG，已下載 ' + s.dl + ' 次');
-  });
   if (dialog.open) {
     const e = currentEmoji();
     if (e) updateViewerStats(e);
@@ -566,7 +648,7 @@ function updateStatsUI() {
 }
 
 function buildRanking() {
-  const label = rankMetric === 'dl' ? '下載' : '複製';
+  const label = rankMetric === 'dl' ? tr('chipDownload') : tr('chipCopy');
   const rows = EMOJIS.map((emoji, index) => ({ emoji, index, stats: statsFor(emoji) }))
     .map(row => ({ ...row, value: rankMetric === 'dl' ? row.stats.dl : row.stats.cp }))
     .filter(row => row.value > 0)
@@ -581,19 +663,19 @@ function buildRanking() {
     totalDl += s.dl;
     totalCp += s.cp;
   });
-  rankTotalEl.textContent = '總計：下載 ' + totalDl + ' 次 · 複製 ' + totalCp + ' 次';
+  rankTotalEl.textContent = tr('rankTotal', totalDl, totalCp);
   heroDlEl.textContent = totalDl;
   heroCpEl.textContent = totalCp;
 
   if (statsStatus === 'loading' && !rows.length) {
-    rankNoteEl.textContent = ' · 統計載入中…';
+    rankNoteEl.textContent = tr('rankNoteLoading');
   } else if (statsStatus === 'error' && !rows.length) {
-    rankNoteEl.textContent = ' · 無法載入 stats.json';
+    rankNoteEl.textContent = tr('rankNoteError');
   } else if (!rows.length) {
-    rankNoteEl.textContent = ' · 還沒有' + label + '紀錄，點一張表情開始吧';
+    rankNoteEl.textContent = tr('rankNoteEmpty', label);
   } else {
-    const when = STATS.updated_at ? formatTime(STATS.updated_at) : '未知';
-    rankNoteEl.textContent = ' · 依' + label + '次數排序（前 20 名）· 快照更新：' + when;
+    const when = STATS.updated_at ? formatTime(STATS.updated_at) : tr('unknownTime');
+    rankNoteEl.textContent = tr('rankNoteSort', label, when);
   }
 
   rankListEl.replaceChildren();
@@ -601,10 +683,10 @@ function buildRanking() {
     const li = document.createElement('li');
     li.className = 'rank-empty';
     li.textContent = statsStatus === 'loading'
-      ? '排行榜載入中…'
+      ? tr('rankEmptyLoading')
       : statsStatus === 'error'
-        ? '統計資料暫時無法取得，請稍後再試。'
-        : '目前還沒有' + label + '紀錄。';
+        ? tr('rankEmptyError')
+        : tr('rankEmptyNone', label);
     rankListEl.appendChild(li);
     return;
   }
@@ -615,7 +697,7 @@ function buildRanking() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'rank-row';
-    btn.setAttribute('aria-label', '預覽 ' + displayOf(row.emoji) + '（第 ' + (idx + 1) + ' 名）');
+    btn.setAttribute('aria-label', tr('rankRowAria', displayOf(row.emoji), idx + 1));
     btn.title = row.emoji.name + '.png';
     const num = document.createElement('span');
     num.className = 'rank-num' + (idx < 3 ? ' top' + (idx + 1) : '');
@@ -624,7 +706,7 @@ function buildRanking() {
     thumb.className = 'rank-thumb';
     const img = document.createElement('img');
     img.src = row.emoji.file;
-    img.alt = row.emoji.name;
+    img.alt = displayOf(row.emoji);
     img.width = 44;
     img.height = 44;
     img.loading = 'lazy';
@@ -642,7 +724,7 @@ function buildRanking() {
     info.appendChild(setEl);
     const metric = document.createElement('span');
     metric.className = 'rank-metric';
-    metric.textContent = label + ' ' + row.value + ' 次';
+    metric.textContent = tr('rankMetricText', label, row.value);
     btn.appendChild(num);
     btn.appendChild(thumb);
     btn.appendChild(info);
@@ -710,7 +792,7 @@ async function copyImage(e) {
   if (!e) return;
   const url = new URL(e.file, location.href).href;
   if (!navigator.clipboard || !window.ClipboardItem) {
-    toast('此瀏覽器不支援直接複製圖片，請用「下載 PNG」');
+    toast(tr('copyUnsupported'));
     return;
   }
   try {
@@ -720,16 +802,16 @@ async function copyImage(e) {
       return res.blob();
     });
     await navigator.clipboard.write([new ClipboardItem({ 'image/png': blobPromise })]);
-    toast('已複製圖片，可直接貼上');
+    toast(tr('copySuccess'));
     recordHit(e, 'cp');
   } catch (err1) {
     try {
       const blob = await (await fetch(url)).blob();
       await navigator.clipboard.write([new ClipboardItem({ [blob.type || 'image/png']: blob })]);
-      toast('已複製圖片，可直接貼上');
+      toast(tr('copySuccess'));
       recordHit(e, 'cp');
     } catch (err2) {
-      toast('複製失敗：瀏覽器不支援或未允許剪貼簿權限，請改用「下載 PNG」');
+      toast(tr('copyFailed'));
     }
   }
 }
@@ -740,7 +822,7 @@ async function copyLink() {
   const url = new URL(e.file, location.href).href;
   try {
     await navigator.clipboard.writeText(url);
-    toast('已複製圖片連結');
+    toast(tr('copyLinkSuccess'));
     recordHit(e, 'cp');
   } catch (err) {
     const area = document.createElement('textarea');
@@ -751,13 +833,74 @@ async function copyLink() {
     area.select();
     try {
       document.execCommand('copy');
-      toast('已複製圖片連結');
+      toast(tr('copyLinkSuccess'));
       recordHit(e, 'cp');
     } catch (err2) {
-      toast('複製連結失敗，請手動複製網址');
+      toast(tr('copyLinkFailed'));
     }
     area.remove();
   }
+}
+
+function applyLanguage(lang, persist = true) {
+  if (lang !== 'zh-Hant' && lang !== 'zh-Hans') lang = 'zh-Hant';
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  if (persist) {
+    try { localStorage.setItem('coolapk-coomoji-lang', lang); } catch (err) {}
+  }
+  document.title = tr('docTitle');
+  const meta = document.querySelector('meta[name="description"]');
+  if (meta) meta.setAttribute('content', tr('metaDescription'));
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = tr(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = tr(el.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-attr]').forEach(el => {
+    el.dataset.i18nAttr.split(';').forEach(pair => {
+      const i = pair.indexOf(':');
+      if (i < 0) return;
+      const attr = pair.slice(0, i).trim();
+      const key = pair.slice(i + 1).trim();
+      if (attr && key) el.setAttribute(attr, tr(key));
+    });
+  });
+  langButtons.forEach(btn => {
+    const active = btn.dataset.lang === lang;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+  cards.forEach((card, i) => {
+    const emoji = EMOJIS[i];
+    const label = displayOf(emoji);
+    const nameEl = card.querySelector('.name');
+    if (nameEl) nameEl.textContent = label;
+    const img = card.querySelector('.thumb img');
+    if (img) img.alt = label;
+    const thumbBtn = card.querySelector('.thumb-btn');
+    if (thumbBtn) {
+      thumbBtn.title = tr('cardThumbTitle');
+      thumbBtn.setAttribute('aria-label', tr('cardCopyAria', label));
+    }
+    const previewBtn = card.querySelector('.preview-btn');
+    if (previewBtn) {
+      previewBtn.title = tr('previewTitle');
+      previewBtn.setAttribute('aria-label', tr('previewAria', label));
+    }
+  });
+  viewerCopyBtn.title = tr('viewerCopyTitle');
+  viewerCopyBtn.setAttribute('aria-label', tr('viewerCopyAria'));
+  downloadBtn.title = tr('downloadPngTitle');
+  downloadBtn.setAttribute('aria-label', tr('downloadPngTitle'));
+  copyBtn.title = tr('copyImageTitle');
+  copyBtn.setAttribute('aria-label', tr('copyImageAriaDefault'));
+  if (dialog.open) {
+    const e = currentEmoji();
+    if (e) {
+      viewerTitle.textContent = displayOf(e) + ' · ' + SET_LABEL[e.set];
+      updateViewerStats(e);
+    }
+  }
+  render();
+  buildRanking();
 }
 
 copyBtn.addEventListener('click', () => copyImage(currentEmoji()));
@@ -767,9 +910,11 @@ downloadBtn.addEventListener('click', () => {
   const e = currentEmoji();
   if (e) recordHit(e, 'dl');
 });
+langButtons.forEach(btn => {
+  btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+});
 
-render();
-buildRanking();
+applyLanguage(currentLang, false);
 loadStats();
 </script>
 </body>

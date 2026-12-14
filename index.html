@@ -53,13 +53,18 @@ button,input{font-family:inherit}
 .toolbar-links{display:flex;gap:8px;margin-left:auto;flex:none}
 .gh-link{font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:11px;padding:8px 12px;background:#fff;white-space:nowrap;color:#334155;box-shadow:var(--shadow-sm);transition:border-color .15s,color .15s,transform .15s}
 .gh-link:hover{border-color:#bbf7d0;color:var(--accent-dark);transform:translateY(-1px)}
+.lang-switch{display:flex;align-items:center;gap:2px;background:#e9edf2;border-radius:11px;padding:3px;flex:none}
+.lang-btn{border:0;background:transparent;border-radius:8px;padding:6px 9px;font-size:12px;font-weight:600;color:#64748b;cursor:pointer;white-space:nowrap;font-family:inherit;transition:background .15s,color .15s,box-shadow .15s}
+.lang-btn:hover{color:#0f172a}
+.lang-btn.active{background:#fff;color:var(--accent-dark);box-shadow:0 1px 2px rgba(15,23,42,.08)}
+.lang-btn:focus-visible{outline:3px solid rgba(22,163,74,.35);outline-offset:1px}
 
 /* Gallery */
 main{max-width:1280px;margin:0 auto;padding:24px 28px 8px}
 .count{display:flex;align-items:center;font-size:12px;letter-spacing:.03em;color:var(--muted);margin:0 0 16px}
 .count::before{content:"";display:inline-block;width:18px;height:2px;border-radius:2px;background:var(--accent);margin-right:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px}
-.card{position:relative;padding:6px 6px 10px;transition:transform .2s ease;display:flex;flex-direction:column;align-items:center;gap:6px}
+.card{position:relative;padding:6px 6px 12px;transition:transform .2s ease;display:flex;flex-direction:column;align-items:center;gap:8px}
 .card:hover{transform:translateY(-4px)}
 .thumb-wrap{position:relative}
 .thumb-btn{border:0;background:transparent;padding:0;margin:0;cursor:pointer;border-radius:32px;display:block}
@@ -74,15 +79,6 @@ main{max-width:1280px;margin:0 auto;padding:24px 28px 8px}
 .preview-btn:focus-visible{outline:3px solid rgba(22,163,74,.35);outline-offset:1px}
 .preview-btn svg{width:15px;height:15px;display:block}
 .name{font-size:11px;font-weight:500;color:#64748b;letter-spacing:.01em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.card-actions{display:flex;gap:2px;width:100%;margin-top:0}
-.mini-btn{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid transparent;border-radius:999px;padding:6px 6px;font:inherit;font-size:11px;font-weight:500;line-height:1.15;cursor:pointer;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums;transition:background .15s,border-color .15s,color .15s,transform .15s,box-shadow .15s}
-.mini-btn:active{transform:scale(.98)}
-.mini-btn:focus-visible{outline:3px solid rgba(22,163,74,.35);outline-offset:1px}
-.mini-btn b{font-weight:700}
-.mini-btn.copy{background:transparent;border-color:transparent;color:#64748b}
-.mini-btn.copy:hover{background:#fff;border-color:var(--line);color:#0f172a;box-shadow:0 4px 12px rgba(15,23,42,.05)}
-.mini-btn.dl{background:rgba(236,253,245,.78);border-color:rgba(187,247,208,.9);color:#047857}
-.mini-btn.dl:hover{background:#dcfce7;border-color:#86efac}
 .empty{display:none;margin:24px 0;padding:48px 20px;text-align:center;border:1px dashed #cbd5e1;border-radius:20px;background:rgba(255,255,255,.6);color:var(--muted);font-size:14px}
 
 /* Ranking */
@@ -185,14 +181,14 @@ footer a{color:#475569;text-decoration-color:#cbd5e1;text-underline-offset:2px}
   <div class="hero-inner">
     <div class="hero-copy">
       <div class="eyebrow">Coolapk · Built-in Emoji</div>
-      <h1>酷安內建 <span>Emoji</span></h1>
-      <p class="tagline">點一下直接複製，放大鏡看細節。把酷安文章裡最有靈魂的表情，帶進你的聊天室。</p>
+      <h1 data-i18n-html="heroTitleHtml">酷安內建 <span>Emoji</span></h1>
+      <p class="tagline" data-i18n="tagline">點一下直接複製，放大鏡看細節。把酷安文章裡最有靈魂的表情，帶進你的聊天室。</p>
       <div class="hero-chips">
-        <span class="chip">共 <strong id="totalCount"></strong> 張</span>
-        <span class="chip">96×96 透明 PNG</span>
-        <span class="chip">點圖即複製</span>
-        <span class="chip">下載 <strong id="heroDl">0</strong></span>
-        <span class="chip">複製 <strong id="heroCp">0</strong></span>
+        <span class="chip"><span data-i18n="chipTotalPrefix">共</span> <strong id="totalCount"></strong> <span data-i18n="chipTotalSuffix">張</span></span>
+        <span class="chip" data-i18n="chipPng">96×96 透明 PNG</span>
+        <span class="chip" data-i18n="chipClickCopy">點圖即複製</span>
+        <span class="chip"><span data-i18n="chipDownload">下載</span> <strong id="heroDl">0</strong></span>
+        <span class="chip"><span data-i18n="chipCopy">複製</span> <strong id="heroCp">0</strong></span>
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
@@ -209,16 +205,20 @@ footer a{color:#475569;text-decoration-color:#cbd5e1;text-underline-offset:2px}
     <div class="controls">
       <div class="search-wrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search" class="search" type="search" placeholder="搜尋中文名或檔名，例如 doge、huaji、滑稽…" autocomplete="off" aria-label="搜尋表情">
+        <input id="search" class="search" type="search" placeholder="搜尋中文名或檔名，例如 doge、huaji、滑稽…" autocomplete="off" aria-label="搜尋表情" data-i18n-attr="placeholder:searchPlaceholder;aria-label:searchAria">
       </div>
-      <div class="tabs" role="tablist" aria-label="表情組">
-        <button class="tab active" data-set="all" role="tab" aria-selected="true">全部</button>
-        <button class="tab" data-set="coolapk" role="tab" aria-selected="false">酷安表情</button>
-        <button class="tab" data-set="niuniu" role="tab" aria-selected="false">牛牛表情</button>
+      <div class="tabs" role="tablist" aria-label="表情組" data-i18n-attr="aria-label:tabsAria">
+        <button class="tab active" data-set="all" role="tab" aria-selected="true" data-i18n="tabAll">全部</button>
+        <button class="tab" data-set="coolapk" role="tab" aria-selected="false" data-i18n="tabCoolapk">酷安表情</button>
+        <button class="tab" data-set="niuniu" role="tab" aria-selected="false" data-i18n="tabNiuniu">牛牛表情</button>
       </div>
     </div>
     <div class="toolbar-links">
-      <a class="gh-link" href="#ranking">排行榜</a>
+      <div class="lang-switch" role="group" aria-label="語言切換" data-i18n-attr="aria-label:langSwitchAria">
+        <button class="lang-btn active" type="button" data-lang="zh-Hant" aria-pressed="true">繁中</button>
+        <button class="lang-btn" type="button" data-lang="zh-Hans" aria-pressed="false">简中</button>
+      </div>
+      <a class="gh-link" href="#ranking" data-i18n="rankingLink">排行榜</a>
       <a class="gh-link" href="https://github.com/kizaki-R/coolapk-coomoji" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </div>
@@ -227,14 +227,14 @@ footer a{color:#475569;text-decoration-color:#cbd5e1;text-underline-offset:2px}
 <main>
   <p class="count" id="count"></p>
   <div class="grid" id="grid"></div>
-  <div class="empty" id="empty">找不到符合的表情，試試其他關鍵字。</div>
+  <div class="empty" id="empty" data-i18n="empty">找不到符合的表情，試試其他關鍵字。</div>
 
   <section id="ranking" aria-labelledby="ranking-title">
     <div class="ranking-head">
-      <h2 id="ranking-title">排行榜</h2>
-      <div class="rank-tabs" role="tablist" aria-label="排行榜類型">
-        <button class="rank-tab active" type="button" data-metric="dl" role="tab" aria-selected="true">下載榜</button>
-        <button class="rank-tab" type="button" data-metric="cp" role="tab" aria-selected="false">複製榜</button>
+      <h2 id="ranking-title" data-i18n="rankingTitle">排行榜</h2>
+      <div class="rank-tabs" role="tablist" aria-label="排行榜類型" data-i18n-attr="aria-label:rankTabsAria">
+        <button class="rank-tab active" type="button" data-metric="dl" role="tab" aria-selected="true" data-i18n="rankDlTab">下載榜</button>
+        <button class="rank-tab" type="button" data-metric="cp" role="tab" aria-selected="false" data-i18n="rankCpTab">複製榜</button>
       </div>
     </div>
     <p class="rank-meta"><span class="rank-total" id="rankTotal"></span><span id="rankNote"></span></p>
@@ -243,43 +243,43 @@ footer a{color:#475569;text-decoration-color:#cbd5e1;text-underline-offset:2px}
 </main>
 
 <footer>
-  圖片提取自 Coolapk Android 16.7.5，著作權屬於酷安及其創作者，僅供個人收藏與研究，請勿商用。
-  頁面以酷安官方中文標籤顯示，原始檔名與下載檔名保持不變。
-  下載／複製次數由 <a href="https://github.com/JasonLovesDoggo/abacus" target="_blank" rel="noopener">Abacus</a> 匿名計數，排行榜約每 2 小時更新。
-  <a href="https://github.com/kizaki-R/coolapk-coomoji" target="_blank" rel="noopener">原始碼與說明</a>
+  <span data-i18n="footerLine1">圖片提取自 Coolapk Android 16.7.5，著作權屬於酷安及其創作者，僅供個人收藏與研究，請勿商用。</span><br>
+  <span data-i18n="footerLine2">頁面以酷安官方中文標籤顯示，原始檔名與下載檔名保持不變。</span><br>
+  <span data-i18n="footerLine3Prefix">下載／複製次數由 </span><a href="https://github.com/JasonLovesDoggo/abacus" target="_blank" rel="noopener">Abacus</a><span data-i18n="footerLine3Suffix"> 匿名計數，排行榜約每 2 小時更新。</span><br>
+  <a href="https://github.com/kizaki-R/coolapk-coomoji" target="_blank" rel="noopener" data-i18n="sourceLink">原始碼與說明</a>
 </footer>
 
-<dialog id="viewer" aria-label="表情預覽">
+<dialog id="viewer" aria-label="表情預覽" data-i18n-attr="aria-label:viewerAria">
   <div class="viewer">
     <div class="viewer-top">
       <div class="viewer-heading">
         <div class="viewer-title" id="viewerTitle"></div>
         <div class="viewer-file" id="viewerFile"></div>
       </div>
-      <button class="icon-btn" id="closeBtn" type="button" aria-label="關閉">✕</button>
+      <button class="icon-btn" id="closeBtn" type="button" aria-label="關閉" data-i18n-attr="aria-label:closeAria">✕</button>
     </div>
     <div class="stage">
-      <button class="nav" id="prevBtn" type="button" aria-label="上一張">‹</button>
-      <button class="viewer-copy" id="viewerCopyBtn" type="button" title="點擊複製圖片" aria-label="複製目前的表情圖片">
+      <button class="nav" id="prevBtn" type="button" aria-label="上一張" data-i18n-attr="aria-label:prevAria">‹</button>
+      <button class="viewer-copy" id="viewerCopyBtn" type="button" title="點擊複製圖片" aria-label="複製目前的表情圖片" data-i18n-attr="title:viewerCopyTitle;aria-label:viewerCopyAria">
         <img id="viewerImg" alt="" width="300" height="300">
       </button>
-      <button class="nav" id="nextBtn" type="button" aria-label="下一張">›</button>
+      <button class="nav" id="nextBtn" type="button" aria-label="下一張" data-i18n-attr="aria-label:nextAria">›</button>
     </div>
     <div class="actions">
-      <a class="btn primary" id="downloadBtn" download title="下載 PNG">
+      <a class="btn primary" id="downloadBtn" download title="下載 PNG" data-i18n-attr="title:downloadPngTitle">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
-        下載 <span id="downloadBtnCount">0</span>
+        <span data-i18n="downloadLabel">下載</span> <span id="downloadBtnCount">0</span>
       </a>
-      <button class="btn" id="copyBtn" type="button" title="複製圖片">
+      <button class="btn" id="copyBtn" type="button" title="複製圖片" data-i18n-attr="title:copyImageTitle">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        複製 <span id="copyBtnCount">0</span>
+        <span data-i18n="copyLabel">複製</span> <span id="copyBtnCount">0</span>
       </button>
       <button class="btn" id="copyLinkBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-        複製連結
+        <span data-i18n="copyLinkLabel">複製連結</span>
       </button>
     </div>
-    <p class="hint">點擊大圖或按「複製」會把 PNG 放進剪貼簿，可直接貼到 LINE、Discord、Notion 等應用程式；若瀏覽器不支援，會提示你改用下載。</p>
+    <p class="hint" data-i18n="hint">點擊大圖或按「複製」會把 PNG 放進剪貼簿，可直接貼到 LINE、Discord、Notion 等應用程式；若瀏覽器不支援，會提示你改用下載。</p>
   </div>
   <div id="toastInDialog" class="toast" role="status" aria-live="polite"></div>
 </dialog>
@@ -287,9 +287,128 @@ footer a{color:#475569;text-decoration-color:#cbd5e1;text-underline-offset:2px}
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
-const EMOJIS = [{"set": "coolapk", "name": "1_hahaha", "display": "哈哈哈", "file": "酷安表情/1_hahaha.png"}, {"set": "coolapk", "name": "2_jingya", "display": "惊讶", "file": "酷安表情/2_jingya.png"}, {"set": "coolapk", "name": "3_ciya", "display": "呲牙", "file": "酷安表情/3_ciya.png"}, {"set": "coolapk", "name": "4_liulei", "display": "流泪", "file": "酷安表情/4_liulei.png"}, {"set": "coolapk", "name": "5_keai", "display": "可爱", "file": "酷安表情/5_keai.png"}, {"set": "coolapk", "name": "6_weixiao", "display": "微笑", "file": "酷安表情/6_weixiao.png"}, {"set": "coolapk", "name": "7_hehe", "display": "呵呵", "file": "酷安表情/7_hehe.png"}, {"set": "coolapk", "name": "8_piezui", "display": "撇嘴", "file": "酷安表情/8_piezui.png"}, {"set": "coolapk", "name": "9_se", "display": "色", "file": "酷安表情/9_se.png"}, {"set": "coolapk", "name": "10_aoman", "display": "傲慢", "file": "酷安表情/10_aoman.png"}, {"set": "coolapk", "name": "11_yiwen", "display": "疑问", "file": "酷安表情/11_yiwen.png"}, {"set": "coolapk", "name": "12_wuyu", "display": "无语", "file": "酷安表情/12_wuyu.png"}, {"set": "coolapk", "name": "13_huaixiao", "display": "坏笑", "file": "酷安表情/13_huaixiao.png"}, {"set": "coolapk", "name": "14_bishi", "display": "鄙视", "file": "酷安表情/14_bishi.png"}, {"set": "coolapk", "name": "15_fanu", "display": "发怒", "file": "酷安表情/15_fanu.png"}, {"set": "coolapk", "name": "16_tuosai", "display": "托腮", "file": "酷安表情/16_tuosai.png"}, {"set": "coolapk", "name": "17_tushe", "display": "吐舌", "file": "酷安表情/17_tushe.png"}, {"set": "coolapk", "name": "18_han", "display": "汗", "file": "酷安表情/18_han.png"}, {"set": "coolapk", "name": "19_koubi", "display": "抠鼻", "file": "酷安表情/19_koubi.png"}, {"set": "coolapk", "name": "20_qinqin", "display": "亲亲", "file": "酷安表情/20_qinqin.png"}, {"set": "coolapk", "name": "21_penxue", "display": "喷血", "file": "酷安表情/21_penxue.png"}, {"set": "coolapk", "name": "22_xiaoyan", "display": "笑眼", "file": "酷安表情/22_xiaoyan.png"}, {"set": "coolapk", "name": "23_shui", "display": "睡", "file": "酷安表情/23_shui.png"}, {"set": "coolapk", "name": "24_wuzuixiao", "display": "捂嘴笑", "file": "酷安表情/24_wuzuixiao.png"}, {"set": "coolapk", "name": "25_zaijian", "display": "再见", "file": "酷安表情/25_zaijian.png"}, {"set": "coolapk", "name": "26_kelian", "display": "可怜", "file": "酷安表情/26_kelian.png"}, {"set": "coolapk", "name": "27_qiang", "display": "强", "file": "酷安表情/27_qiang.png"}, {"set": "coolapk", "name": "28_ruo", "display": "弱", "file": "酷安表情/28_ruo.png"}, {"set": "coolapk", "name": "29_baoquan", "display": "抱拳", "file": "酷安表情/29_baoquan.png"}, {"set": "coolapk", "name": "30_ok", "display": "ok", "file": "酷安表情/30_ok.png"}, {"set": "coolapk", "name": "31_xiaoku", "display": "笑哭", "file": "酷安表情/31_xiaoku.png"}, {"set": "coolapk", "name": "32_heiha", "display": "嘿哈", "file": "酷安表情/32_heiha.png"}, {"set": "coolapk", "name": "33_wulian", "display": "捂脸", "file": "酷安表情/33_wulian.png"}, {"set": "coolapk", "name": "34_jizhi", "display": "机智", "file": "酷安表情/34_jizhi.png"}, {"set": "coolapk", "name": "35_ye", "display": "耶", "file": "酷安表情/35_ye.png"}, {"set": "coolapk", "name": "36_ku", "display": "酷", "file": "酷安表情/36_ku.png"}, {"set": "coolapk", "name": "37_doge", "display": "doge", "file": "酷安表情/37_doge.png"}, {"set": "coolapk", "name": "38_wozuimei", "display": "我最美", "file": "酷安表情/38_wozuimei.png"}, {"set": "coolapk", "name": "39_caidao", "display": "菜刀", "file": "酷安表情/39_caidao.png"}, {"set": "coolapk", "name": "40_aixin", "display": "爱心", "file": "酷安表情/40_aixin.png"}, {"set": "coolapk", "name": "41_meigui", "display": "玫瑰", "file": "酷安表情/41_meigui.png"}, {"set": "coolapk", "name": "42_diaoxie", "display": "凋谢", "file": "酷安表情/42_diaoxie.png"}, {"set": "coolapk", "name": "43_heixian", "display": "黑线", "file": "酷安表情/43_heixian.png"}, {"set": "coolapk", "name": "44_pen", "display": "喷", "file": "酷安表情/44_pen.png"}, {"set": "coolapk", "name": "45_yinxian", "display": "阴险", "file": "酷安表情/45_yinxian.png"}, {"set": "coolapk", "name": "46_nanguo", "display": "难过", "file": "酷安表情/46_nanguo.png"}, {"set": "coolapk", "name": "47_weiqu", "display": "委屈", "file": "酷安表情/47_weiqu.png"}, {"set": "coolapk", "name": "48_weiweiyixiao", "display": "微微一笑", "file": "酷安表情/48_weiweiyixiao.png"}, {"set": "coolapk", "name": "49_huanhu", "display": "欢呼", "file": "酷安表情/49_huanhu.png"}, {"set": "coolapk", "name": "50_xinsui", "display": "心碎", "file": "酷安表情/50_xinsui.png"}, {"set": "coolapk", "name": "51_chigua", "display": "吃瓜", "file": "酷安表情/51_chigua.png"}, {"set": "coolapk", "name": "52_hejiu", "display": "喝酒", "file": "酷安表情/52_hejiu.png"}, {"set": "coolapk", "name": "53_pu", "display": "噗", "file": "酷安表情/53_pu.png"}, {"set": "coolapk", "name": "54_hongyaowan", "display": "红药丸", "file": "酷安表情/54_hongyaowan.png"}, {"set": "coolapk", "name": "55_lvyaowan", "display": "绿药丸", "file": "酷安表情/55_lvyaowan.png"}, {"set": "coolapk", "name": "56_dogexiaoku", "display": "doge笑哭", "file": "酷安表情/56_dogexiaoku.png"}, {"set": "coolapk", "name": "57_dogehechi", "display": "doge呵斥", "file": "酷安表情/57_dogehechi.png"}, {"set": "coolapk", "name": "58_dogeyuanliangta", "display": "doge原谅ta", "file": "酷安表情/58_dogeyuanliangta.png"}, {"set": "coolapk", "name": "59_erha", "display": "二哈", "file": "酷安表情/59_erha.png"}, {"set": "coolapk", "name": "60_kuan", "display": "酷安", "file": "酷安表情/60_kuan.png"}, {"set": "coolapk", "name": "61_lvmao", "display": "绿帽", "file": "酷安表情/61_lvmao.png"}, {"set": "coolapk", "name": "62_huaji", "display": "滑稽", "file": "酷安表情/62_huaji.png"}, {"set": "coolapk", "name": "63_liuhanhuaji", "display": "流汗滑稽", "file": "酷安表情/63_liuhanhuaji.png"}, {"set": "coolapk", "name": "64_shounuehuaji", "display": "受虐滑稽", "file": "酷安表情/64_shounuehuaji.png"}, {"set": "coolapk", "name": "65_coshuaji", "display": "cos滑稽", "file": "酷安表情/65_coshuaji.png"}, {"set": "coolapk", "name": "66_doujiyanhuaji", "display": "斗鸡眼滑稽", "file": "酷安表情/66_doujiyanhuaji.png"}, {"set": "coolapk", "name": "67_mojinghuaji", "display": "墨镜滑稽", "file": "酷安表情/67_mojinghuaji.png"}, {"set": "coolapk", "name": "68", "display": "灰色酷币", "file": "酷安表情/68.png"}, {"set": "coolapk", "name": "69", "display": "绿色酷币", "file": "酷安表情/69.png"}, {"set": "coolapk", "name": "70", "display": "白纹酷币", "file": "酷安表情/70.png"}, {"set": "coolapk", "name": "71", "display": "新酷币", "file": "酷安表情/71.png"}, {"set": "coolapk", "name": "72", "display": "新币1分", "file": "酷安表情/72.png"}, {"set": "coolapk", "name": "73", "display": "新酷币50块", "file": "酷安表情/73.png"}, {"set": "coolapk", "name": "74", "display": "新酷币100块", "file": "酷安表情/74.png"}, {"set": "coolapk", "name": "75", "display": "新酷币1$", "file": "酷安表情/75.png"}, {"set": "coolapk", "name": "76", "display": "新酷币2$", "file": "酷安表情/76.png"}, {"set": "coolapk", "name": "77", "display": "新酷币5$", "file": "酷安表情/77.png"}, {"set": "coolapk", "name": "78", "display": "新酷币1€", "file": "酷安表情/78.png"}, {"set": "coolapk", "name": "79", "display": "新酷币2€", "file": "酷安表情/79.png"}, {"set": "coolapk", "name": "80", "display": "新酷币5€", "file": "酷安表情/80.png"}, {"set": "coolapk", "name": "81_naikezui", "display": "耐克嘴", "file": "酷安表情/81_naikezui.png"}, {"set": "coolapk", "name": "82_miaomiao", "display": "喵喵", "file": "酷安表情/82_miaomiao.png"}, {"set": "coolapk", "name": "83_huoba", "display": "火把", "file": "酷安表情/83_huoba.png"}, {"set": "coolapk", "name": "84_baiyan", "display": "白眼", "file": "酷安表情/84_baiyan.png"}, {"set": "coolapk", "name": "85", "display": "新酷币2分", "file": "酷安表情/85.png"}, {"set": "coolapk", "name": "86", "display": "新酷币5分", "file": "酷安表情/86.png"}, {"set": "coolapk", "name": "87", "display": "新酷币1毛", "file": "酷安表情/87.png"}, {"set": "coolapk", "name": "88", "display": "新酷币2毛", "file": "酷安表情/88.png"}, {"set": "coolapk", "name": "89", "display": "新酷币5毛", "file": "酷安表情/89.png"}, {"set": "coolapk", "name": "90", "display": "新酷币1块", "file": "酷安表情/90.png"}, {"set": "coolapk", "name": "91", "display": "新酷币2块", "file": "酷安表情/91.png"}, {"set": "coolapk", "name": "92", "display": "新酷币5块", "file": "酷安表情/92.png"}, {"set": "coolapk", "name": "93", "display": "新酷币10块", "file": "酷安表情/93.png"}, {"set": "coolapk", "name": "94", "display": "新酷币20块", "file": "酷安表情/94.png"}, {"set": "coolapk", "name": "95_erhading", "display": "二哈盯", "file": "酷安表情/95_erhading.png"}, {"set": "coolapk", "name": "96_kuanlvmao", "display": "酷安绿帽", "file": "酷安表情/96_kuanlvmao.png"}, {"set": "coolapk", "name": "97_haixiu", "display": "害羞", "file": "酷安表情/97_haixiu.png"}, {"set": "coolapk", "name": "98_wunai", "display": "无奈", "file": "酷安表情/98_wunai.png"}, {"set": "coolapk", "name": "99_zhoumei", "display": "皱眉", "file": "酷安表情/99_zhoumei.png"}, {"set": "coolapk", "name": "100_qqdoge", "display": "qqdoge", "file": "酷安表情/100_qqdoge.png"}, {"set": "coolapk", "name": "101_pyjiaoyi", "display": "py交易", "file": "酷安表情/101_pyjiaoyi.png"}, {"set": "coolapk", "name": "102_fadai", "display": "发呆", "file": "酷安表情/102_fadai.png"}, {"set": "coolapk", "name": "103_nb", "display": "牛啤", "file": "酷安表情/103_nb.png"}, {"set": "coolapk", "name": "104", "display": "爆怒", "file": "酷安表情/104.png"}, {"set": "coolapk", "name": "105", "display": "t耐克嘴", "file": "酷安表情/105.png"}, {"set": "coolapk", "name": "106", "display": "舒服", "file": "酷安表情/106.png"}, {"set": "coolapk", "name": "107", "display": "懒得理", "file": "酷安表情/107.png"}, {"set": "coolapk", "name": "108", "display": "不开心", "file": "酷安表情/108.png"}, {"set": "coolapk", "name": "109", "display": "挑眉坏笑", "file": "酷安表情/109.png"}, {"set": "coolapk", "name": "1010", "display": "害怕", "file": "酷安表情/1010.png"}, {"set": "coolapk", "name": "1011", "display": "哼唧", "file": "酷安表情/1011.png"}, {"set": "coolapk", "name": "1012", "display": "挨打", "file": "酷安表情/1012.png"}, {"set": "coolapk", "name": "1013", "display": "小嘴滑稽", "file": "酷安表情/1013.png"}, {"set": "coolapk", "name": "1014", "display": "假笑", "file": "酷安表情/1014.png"}, {"set": "coolapk", "name": "1015", "display": "偷看", "file": "酷安表情/1015.png"}, {"set": "coolapk", "name": "1016", "display": "喝茶", "file": "酷安表情/1016.png"}, {"set": "coolapk", "name": "1017", "display": "哦吼吼", "file": "酷安表情/1017.png"}, {"set": "coolapk", "name": "1018", "display": "掩面笑", "file": "酷安表情/1018.png"}, {"set": "coolapk", "name": "1019", "display": "表面哭泣", "file": "酷安表情/1019.png"}, {"set": "coolapk", "name": "1020", "display": "表面开心", "file": "酷安表情/1020.png"}, {"set": "coolapk", "name": "1021", "display": "酷安钓鱼", "file": "酷安表情/1021.png"}, {"set": "coolapk", "name": "1022_zhenbuchuo", "display": "针不戳", "file": "酷安表情/1022_zhenbuchuo.png"}, {"set": "coolapk", "name": "1023_liewenhuke", "display": "列文虎克", "file": "酷安表情/1023_liewenhuke.png"}, {"set": "coolapk", "name": "1024", "display": "真正的音乐", "file": "酷安表情/1024.png"}, {"set": "coolapk", "name": "1025", "display": "感知不强", "file": "酷安表情/1025.png"}, {"set": "coolapk", "name": "1026", "display": "给我整一个", "file": "酷安表情/1026.png"}, {"set": "coolapk", "name": "1027", "display": "yyds", "file": "酷安表情/1027.png"}, {"set": "coolapk", "name": "1028", "display": "夏阁艾迪剑", "file": "酷安表情/1028.png"}, {"set": "coolapk", "name": "1029", "display": "下次一定", "file": "酷安表情/1029.png"}, {"set": "coolapk", "name": "1030", "display": "酷安土豆", "file": "酷安表情/1030.png"}, {"set": "coolapk", "name": "1031", "display": "头条通知书", "file": "酷安表情/1031.png"}, {"set": "niuniu", "name": "aggrieved", "display": "牛牛伤心", "file": "牛牛表情/aggrieved.png"}, {"set": "niuniu", "name": "angry", "display": "牛牛生气", "file": "牛牛表情/angry.png"}, {"set": "niuniu", "name": "awkward", "display": "牛牛冷汗", "file": "牛牛表情/awkward.png"}, {"set": "niuniu", "name": "babble", "display": "牛牛阿巴", "file": "牛牛表情/babble.png"}, {"set": "niuniu", "name": "cold_sweat", "display": "牛牛害怕", "file": "牛牛表情/cold_sweat.png"}, {"set": "niuniu", "name": "coy", "display": "牛牛害羞", "file": "牛牛表情/coy.png"}, {"set": "niuniu", "name": "delicious", "display": "牛牛真香", "file": "牛牛表情/delicious.png"}, {"set": "niuniu", "name": "grin", "display": "牛牛呲牙笑", "file": "牛牛表情/grin.png"}, {"set": "niuniu", "name": "headphones", "display": "牛牛戴耳机", "file": "牛牛表情/headphones.png"}, {"set": "niuniu", "name": "love", "display": "牛牛喜欢", "file": "牛牛表情/love.png"}, {"set": "niuniu", "name": "money_grubber", "display": "牛牛财奴", "file": "牛牛表情/money_grubber.png"}, {"set": "niuniu", "name": "nauseous", "display": "牛牛恶心", "file": "牛牛表情/nauseous.png"}, {"set": "niuniu", "name": "pleading", "display": "牛牛求饶", "file": "牛牛表情/pleading.png"}, {"set": "niuniu", "name": "puzzled", "display": "牛牛疑惑", "file": "牛牛表情/puzzled.png"}, {"set": "niuniu", "name": "question_face", "display": "牛牛问号脸", "file": "牛牛表情/question_face.png"}, {"set": "niuniu", "name": "sad", "display": "牛牛委屈", "file": "牛牛表情/sad.png"}, {"set": "niuniu", "name": "scared", "display": "牛牛尴尬", "file": "牛牛表情/scared.png"}, {"set": "niuniu", "name": "serious", "display": "牛牛认真脸", "file": "牛牛表情/serious.png"}, {"set": "niuniu", "name": "shout", "display": "牛牛大喊", "file": "牛牛表情/shout.png"}, {"set": "niuniu", "name": "shy", "display": "牛牛娇羞", "file": "牛牛表情/shy.png"}, {"set": "niuniu", "name": "sick", "display": "牛牛生病", "file": "牛牛表情/sick.png"}, {"set": "niuniu", "name": "silly_face", "display": "牛牛鬼脸", "file": "牛牛表情/silly_face.png"}, {"set": "niuniu", "name": "smile", "display": "牛牛微笑", "file": "牛牛表情/smile.png"}, {"set": "niuniu", "name": "star_eyes", "display": "牛牛星星眼", "file": "牛牛表情/star_eyes.png"}, {"set": "niuniu", "name": "sunglasses", "display": "牛牛墨镜", "file": "牛牛表情/sunglasses.png"}, {"set": "niuniu", "name": "super_praise", "display": "牛牛爆赞", "file": "牛牛表情/super_praise.png"}, {"set": "niuniu", "name": "surprised", "display": "牛牛惊讶", "file": "牛牛表情/surprised.png"}, {"set": "niuniu", "name": "thinking", "display": "牛牛思考", "file": "牛牛表情/thinking.png"}, {"set": "niuniu", "name": "thumbs_up", "display": "牛牛点赞", "file": "牛牛表情/thumbs_up.png"}, {"set": "niuniu", "name": "tired", "display": "牛牛疲惫", "file": "牛牛表情/tired.png"}, {"set": "niuniu", "name": "wave", "display": "牛牛挥手", "file": "牛牛表情/wave.png"}, {"set": "niuniu", "name": "wink", "display": "牛牛眨眼", "file": "牛牛表情/wink.png"}];
+const EMOJIS = [{"set": "coolapk", "name": "1_hahaha", "display": "哈哈哈", "displayHant": "哈哈哈", "file": "酷安表情/1_hahaha.png"}, {"set": "coolapk", "name": "2_jingya", "display": "惊讶", "displayHant": "驚訝", "file": "酷安表情/2_jingya.png"}, {"set": "coolapk", "name": "3_ciya", "display": "呲牙", "displayHant": "呲牙", "file": "酷安表情/3_ciya.png"}, {"set": "coolapk", "name": "4_liulei", "display": "流泪", "displayHant": "流淚", "file": "酷安表情/4_liulei.png"}, {"set": "coolapk", "name": "5_keai", "display": "可爱", "displayHant": "可愛", "file": "酷安表情/5_keai.png"}, {"set": "coolapk", "name": "6_weixiao", "display": "微笑", "displayHant": "微笑", "file": "酷安表情/6_weixiao.png"}, {"set": "coolapk", "name": "7_hehe", "display": "呵呵", "displayHant": "呵呵", "file": "酷安表情/7_hehe.png"}, {"set": "coolapk", "name": "8_piezui", "display": "撇嘴", "displayHant": "撇嘴", "file": "酷安表情/8_piezui.png"}, {"set": "coolapk", "name": "9_se", "display": "色", "displayHant": "色", "file": "酷安表情/9_se.png"}, {"set": "coolapk", "name": "10_aoman", "display": "傲慢", "displayHant": "傲慢", "file": "酷安表情/10_aoman.png"}, {"set": "coolapk", "name": "11_yiwen", "display": "疑问", "displayHant": "疑問", "file": "酷安表情/11_yiwen.png"}, {"set": "coolapk", "name": "12_wuyu", "display": "无语", "displayHant": "無語", "file": "酷安表情/12_wuyu.png"}, {"set": "coolapk", "name": "13_huaixiao", "display": "坏笑", "displayHant": "壞笑", "file": "酷安表情/13_huaixiao.png"}, {"set": "coolapk", "name": "14_bishi", "display": "鄙视", "displayHant": "鄙視", "file": "酷安表情/14_bishi.png"}, {"set": "coolapk", "name": "15_fanu", "display": "发怒", "displayHant": "發怒", "file": "酷安表情/15_fanu.png"}, {"set": "coolapk", "name": "16_tuosai", "display": "托腮", "displayHant": "托腮", "file": "酷安表情/16_tuosai.png"}, {"set": "coolapk", "name": "17_tushe", "display": "吐舌", "displayHant": "吐舌", "file": "酷安表情/17_tushe.png"}, {"set": "coolapk", "name": "18_han", "display": "汗", "displayHant": "汗", "file": "酷安表情/18_han.png"}, {"set": "coolapk", "name": "19_koubi", "display": "抠鼻", "displayHant": "摳鼻", "file": "酷安表情/19_koubi.png"}, {"set": "coolapk", "name": "20_qinqin", "display": "亲亲", "displayHant": "親親", "file": "酷安表情/20_qinqin.png"}, {"set": "coolapk", "name": "21_penxue", "display": "喷血", "displayHant": "噴血", "file": "酷安表情/21_penxue.png"}, {"set": "coolapk", "name": "22_xiaoyan", "display": "笑眼", "displayHant": "笑眼", "file": "酷安表情/22_xiaoyan.png"}, {"set": "coolapk", "name": "23_shui", "display": "睡", "displayHant": "睡", "file": "酷安表情/23_shui.png"}, {"set": "coolapk", "name": "24_wuzuixiao", "display": "捂嘴笑", "displayHant": "捂嘴笑", "file": "酷安表情/24_wuzuixiao.png"}, {"set": "coolapk", "name": "25_zaijian", "display": "再见", "displayHant": "再見", "file": "酷安表情/25_zaijian.png"}, {"set": "coolapk", "name": "26_kelian", "display": "可怜", "displayHant": "可憐", "file": "酷安表情/26_kelian.png"}, {"set": "coolapk", "name": "27_qiang", "display": "强", "displayHant": "強", "file": "酷安表情/27_qiang.png"}, {"set": "coolapk", "name": "28_ruo", "display": "弱", "displayHant": "弱", "file": "酷安表情/28_ruo.png"}, {"set": "coolapk", "name": "29_baoquan", "display": "抱拳", "displayHant": "抱拳", "file": "酷安表情/29_baoquan.png"}, {"set": "coolapk", "name": "30_ok", "display": "ok", "displayHant": "ok", "file": "酷安表情/30_ok.png"}, {"set": "coolapk", "name": "31_xiaoku", "display": "笑哭", "displayHant": "笑哭", "file": "酷安表情/31_xiaoku.png"}, {"set": "coolapk", "name": "32_heiha", "display": "嘿哈", "displayHant": "嘿哈", "file": "酷安表情/32_heiha.png"}, {"set": "coolapk", "name": "33_wulian", "display": "捂脸", "displayHant": "捂臉", "file": "酷安表情/33_wulian.png"}, {"set": "coolapk", "name": "34_jizhi", "display": "机智", "displayHant": "機智", "file": "酷安表情/34_jizhi.png"}, {"set": "coolapk", "name": "35_ye", "display": "耶", "displayHant": "耶", "file": "酷安表情/35_ye.png"}, {"set": "coolapk", "name": "36_ku", "display": "酷", "displayHant": "酷", "file": "酷安表情/36_ku.png"}, {"set": "coolapk", "name": "37_doge", "display": "doge", "displayHant": "doge", "file": "酷安表情/37_doge.png"}, {"set": "coolapk", "name": "38_wozuimei", "display": "我最美", "displayHant": "我最美", "file": "酷安表情/38_wozuimei.png"}, {"set": "coolapk", "name": "39_caidao", "display": "菜刀", "displayHant": "菜刀", "file": "酷安表情/39_caidao.png"}, {"set": "coolapk", "name": "40_aixin", "display": "爱心", "displayHant": "愛心", "file": "酷安表情/40_aixin.png"}, {"set": "coolapk", "name": "41_meigui", "display": "玫瑰", "displayHant": "玫瑰", "file": "酷安表情/41_meigui.png"}, {"set": "coolapk", "name": "42_diaoxie", "display": "凋谢", "displayHant": "凋謝", "file": "酷安表情/42_diaoxie.png"}, {"set": "coolapk", "name": "43_heixian", "display": "黑线", "displayHant": "黑線", "file": "酷安表情/43_heixian.png"}, {"set": "coolapk", "name": "44_pen", "display": "喷", "displayHant": "噴", "file": "酷安表情/44_pen.png"}, {"set": "coolapk", "name": "45_yinxian", "display": "阴险", "displayHant": "陰險", "file": "酷安表情/45_yinxian.png"}, {"set": "coolapk", "name": "46_nanguo", "display": "难过", "displayHant": "難過", "file": "酷安表情/46_nanguo.png"}, {"set": "coolapk", "name": "47_weiqu", "display": "委屈", "displayHant": "委屈", "file": "酷安表情/47_weiqu.png"}, {"set": "coolapk", "name": "48_weiweiyixiao", "display": "微微一笑", "displayHant": "微微一笑", "file": "酷安表情/48_weiweiyixiao.png"}, {"set": "coolapk", "name": "49_huanhu", "display": "欢呼", "displayHant": "歡呼", "file": "酷安表情/49_huanhu.png"}, {"set": "coolapk", "name": "50_xinsui", "display": "心碎", "displayHant": "心碎", "file": "酷安表情/50_xinsui.png"}, {"set": "coolapk", "name": "51_chigua", "display": "吃瓜", "displayHant": "吃瓜", "file": "酷安表情/51_chigua.png"}, {"set": "coolapk", "name": "52_hejiu", "display": "喝酒", "displayHant": "喝酒", "file": "酷安表情/52_hejiu.png"}, {"set": "coolapk", "name": "53_pu", "display": "噗", "displayHant": "噗", "file": "酷安表情/53_pu.png"}, {"set": "coolapk", "name": "54_hongyaowan", "display": "红药丸", "displayHant": "紅藥丸", "file": "酷安表情/54_hongyaowan.png"}, {"set": "coolapk", "name": "55_lvyaowan", "display": "绿药丸", "displayHant": "綠藥丸", "file": "酷安表情/55_lvyaowan.png"}, {"set": "coolapk", "name": "56_dogexiaoku", "display": "doge笑哭", "displayHant": "doge笑哭", "file": "酷安表情/56_dogexiaoku.png"}, {"set": "coolapk", "name": "57_dogehechi", "display": "doge呵斥", "displayHant": "doge呵斥", "file": "酷安表情/57_dogehechi.png"}, {"set": "coolapk", "name": "58_dogeyuanliangta", "display": "doge原谅ta", "displayHant": "doge原諒ta", "file": "酷安表情/58_dogeyuanliangta.png"}, {"set": "coolapk", "name": "59_erha", "display": "二哈", "displayHant": "二哈", "file": "酷安表情/59_erha.png"}, {"set": "coolapk", "name": "60_kuan", "display": "酷安", "displayHant": "酷安", "file": "酷安表情/60_kuan.png"}, {"set": "coolapk", "name": "61_lvmao", "display": "绿帽", "displayHant": "綠帽", "file": "酷安表情/61_lvmao.png"}, {"set": "coolapk", "name": "62_huaji", "display": "滑稽", "displayHant": "滑稽", "file": "酷安表情/62_huaji.png"}, {"set": "coolapk", "name": "63_liuhanhuaji", "display": "流汗滑稽", "displayHant": "流汗滑稽", "file": "酷安表情/63_liuhanhuaji.png"}, {"set": "coolapk", "name": "64_shounuehuaji", "display": "受虐滑稽", "displayHant": "受虐滑稽", "file": "酷安表情/64_shounuehuaji.png"}, {"set": "coolapk", "name": "65_coshuaji", "display": "cos滑稽", "displayHant": "cos滑稽", "file": "酷安表情/65_coshuaji.png"}, {"set": "coolapk", "name": "66_doujiyanhuaji", "display": "斗鸡眼滑稽", "displayHant": "鬥雞眼滑稽", "file": "酷安表情/66_doujiyanhuaji.png"}, {"set": "coolapk", "name": "67_mojinghuaji", "display": "墨镜滑稽", "displayHant": "墨鏡滑稽", "file": "酷安表情/67_mojinghuaji.png"}, {"set": "coolapk", "name": "68", "display": "灰色酷币", "displayHant": "灰色酷幣", "file": "酷安表情/68.png"}, {"set": "coolapk", "name": "69", "display": "绿色酷币", "displayHant": "綠色酷幣", "file": "酷安表情/69.png"}, {"set": "coolapk", "name": "70", "display": "白纹酷币", "displayHant": "白紋酷幣", "file": "酷安表情/70.png"}, {"set": "coolapk", "name": "71", "display": "新酷币", "displayHant": "新酷幣", "file": "酷安表情/71.png"}, {"set": "coolapk", "name": "72", "display": "新币1分", "displayHant": "新幣1分", "file": "酷安表情/72.png"}, {"set": "coolapk", "name": "73", "display": "新酷币50块", "displayHant": "新酷幣50塊", "file": "酷安表情/73.png"}, {"set": "coolapk", "name": "74", "display": "新酷币100块", "displayHant": "新酷幣100塊", "file": "酷安表情/74.png"}, {"set": "coolapk", "name": "75", "display": "新酷币1$", "displayHant": "新酷幣1$", "file": "酷安表情/75.png"}, {"set": "coolapk", "name": "76", "display": "新酷币2$", "displayHant": "新酷幣2$", "file": "酷安表情/76.png"}, {"set": "coolapk", "name": "77", "display": "新酷币5$", "displayHant": "新酷幣5$", "file": "酷安表情/77.png"}, {"set": "coolapk", "name": "78", "display": "新酷币1€", "displayHant": "新酷幣1€", "file": "酷安表情/78.png"}, {"set": "coolapk", "name": "79", "display": "新酷币2€", "displayHant": "新酷幣2€", "file": "酷安表情/79.png"}, {"set": "coolapk", "name": "80", "display": "新酷币5€", "displayHant": "新酷幣5€", "file": "酷安表情/80.png"}, {"set": "coolapk", "name": "81_naikezui", "display": "耐克嘴", "displayHant": "耐克嘴", "file": "酷安表情/81_naikezui.png"}, {"set": "coolapk", "name": "82_miaomiao", "display": "喵喵", "displayHant": "喵喵", "file": "酷安表情/82_miaomiao.png"}, {"set": "coolapk", "name": "83_huoba", "display": "火把", "displayHant": "火把", "file": "酷安表情/83_huoba.png"}, {"set": "coolapk", "name": "84_baiyan", "display": "白眼", "displayHant": "白眼", "file": "酷安表情/84_baiyan.png"}, {"set": "coolapk", "name": "85", "display": "新酷币2分", "displayHant": "新酷幣2分", "file": "酷安表情/85.png"}, {"set": "coolapk", "name": "86", "display": "新酷币5分", "displayHant": "新酷幣5分", "file": "酷安表情/86.png"}, {"set": "coolapk", "name": "87", "display": "新酷币1毛", "displayHant": "新酷幣1毛", "file": "酷安表情/87.png"}, {"set": "coolapk", "name": "88", "display": "新酷币2毛", "displayHant": "新酷幣2毛", "file": "酷安表情/88.png"}, {"set": "coolapk", "name": "89", "display": "新酷币5毛", "displayHant": "新酷幣5毛", "file": "酷安表情/89.png"}, {"set": "coolapk", "name": "90", "display": "新酷币1块", "displayHant": "新酷幣1塊", "file": "酷安表情/90.png"}, {"set": "coolapk", "name": "91", "display": "新酷币2块", "displayHant": "新酷幣2塊", "file": "酷安表情/91.png"}, {"set": "coolapk", "name": "92", "display": "新酷币5块", "displayHant": "新酷幣5塊", "file": "酷安表情/92.png"}, {"set": "coolapk", "name": "93", "display": "新酷币10块", "displayHant": "新酷幣10塊", "file": "酷安表情/93.png"}, {"set": "coolapk", "name": "94", "display": "新酷币20块", "displayHant": "新酷幣20塊", "file": "酷安表情/94.png"}, {"set": "coolapk", "name": "95_erhading", "display": "二哈盯", "displayHant": "二哈盯", "file": "酷安表情/95_erhading.png"}, {"set": "coolapk", "name": "96_kuanlvmao", "display": "酷安绿帽", "displayHant": "酷安綠帽", "file": "酷安表情/96_kuanlvmao.png"}, {"set": "coolapk", "name": "97_haixiu", "display": "害羞", "displayHant": "害羞", "file": "酷安表情/97_haixiu.png"}, {"set": "coolapk", "name": "98_wunai", "display": "无奈", "displayHant": "無奈", "file": "酷安表情/98_wunai.png"}, {"set": "coolapk", "name": "99_zhoumei", "display": "皱眉", "displayHant": "皺眉", "file": "酷安表情/99_zhoumei.png"}, {"set": "coolapk", "name": "100_qqdoge", "display": "qqdoge", "displayHant": "qqdoge", "file": "酷安表情/100_qqdoge.png"}, {"set": "coolapk", "name": "101_pyjiaoyi", "display": "py交易", "displayHant": "py交易", "file": "酷安表情/101_pyjiaoyi.png"}, {"set": "coolapk", "name": "102_fadai", "display": "发呆", "displayHant": "發呆", "file": "酷安表情/102_fadai.png"}, {"set": "coolapk", "name": "103_nb", "display": "牛啤", "displayHant": "牛啤", "file": "酷安表情/103_nb.png"}, {"set": "coolapk", "name": "104", "display": "爆怒", "displayHant": "爆怒", "file": "酷安表情/104.png"}, {"set": "coolapk", "name": "105", "display": "t耐克嘴", "displayHant": "t耐克嘴", "file": "酷安表情/105.png"}, {"set": "coolapk", "name": "106", "display": "舒服", "displayHant": "舒服", "file": "酷安表情/106.png"}, {"set": "coolapk", "name": "107", "display": "懒得理", "displayHant": "懶得理", "file": "酷安表情/107.png"}, {"set": "coolapk", "name": "108", "display": "不开心", "displayHant": "不開心", "file": "酷安表情/108.png"}, {"set": "coolapk", "name": "109", "display": "挑眉坏笑", "displayHant": "挑眉壞笑", "file": "酷安表情/109.png"}, {"set": "coolapk", "name": "1010", "display": "害怕", "displayHant": "害怕", "file": "酷安表情/1010.png"}, {"set": "coolapk", "name": "1011", "display": "哼唧", "displayHant": "哼唧", "file": "酷安表情/1011.png"}, {"set": "coolapk", "name": "1012", "display": "挨打", "displayHant": "挨打", "file": "酷安表情/1012.png"}, {"set": "coolapk", "name": "1013", "display": "小嘴滑稽", "displayHant": "小嘴滑稽", "file": "酷安表情/1013.png"}, {"set": "coolapk", "name": "1014", "display": "假笑", "displayHant": "假笑", "file": "酷安表情/1014.png"}, {"set": "coolapk", "name": "1015", "display": "偷看", "displayHant": "偷看", "file": "酷安表情/1015.png"}, {"set": "coolapk", "name": "1016", "display": "喝茶", "displayHant": "喝茶", "file": "酷安表情/1016.png"}, {"set": "coolapk", "name": "1017", "display": "哦吼吼", "displayHant": "哦吼吼", "file": "酷安表情/1017.png"}, {"set": "coolapk", "name": "1018", "display": "掩面笑", "displayHant": "掩面笑", "file": "酷安表情/1018.png"}, {"set": "coolapk", "name": "1019", "display": "表面哭泣", "displayHant": "表面哭泣", "file": "酷安表情/1019.png"}, {"set": "coolapk", "name": "1020", "display": "表面开心", "displayHant": "表面開心", "file": "酷安表情/1020.png"}, {"set": "coolapk", "name": "1021", "display": "酷安钓鱼", "displayHant": "酷安釣魚", "file": "酷安表情/1021.png"}, {"set": "coolapk", "name": "1022_zhenbuchuo", "display": "针不戳", "displayHant": "針不戳", "file": "酷安表情/1022_zhenbuchuo.png"}, {"set": "coolapk", "name": "1023_liewenhuke", "display": "列文虎克", "displayHant": "列文虎克", "file": "酷安表情/1023_liewenhuke.png"}, {"set": "coolapk", "name": "1024", "display": "真正的音乐", "displayHant": "真正的音樂", "file": "酷安表情/1024.png"}, {"set": "coolapk", "name": "1025", "display": "感知不强", "displayHant": "感知不強", "file": "酷安表情/1025.png"}, {"set": "coolapk", "name": "1026", "display": "给我整一个", "displayHant": "給我整一個", "file": "酷安表情/1026.png"}, {"set": "coolapk", "name": "1027", "display": "yyds", "displayHant": "yyds", "file": "酷安表情/1027.png"}, {"set": "coolapk", "name": "1028", "display": "夏阁艾迪剑", "displayHant": "夏閣艾迪劍", "file": "酷安表情/1028.png"}, {"set": "coolapk", "name": "1029", "display": "下次一定", "displayHant": "下次一定", "file": "酷安表情/1029.png"}, {"set": "coolapk", "name": "1030", "display": "酷安土豆", "displayHant": "酷安土豆", "file": "酷安表情/1030.png"}, {"set": "coolapk", "name": "1031", "display": "头条通知书", "displayHant": "頭條通知書", "file": "酷安表情/1031.png"}, {"set": "niuniu", "name": "aggrieved", "display": "牛牛伤心", "displayHant": "牛牛傷心", "file": "牛牛表情/aggrieved.png"}, {"set": "niuniu", "name": "angry", "display": "牛牛生气", "displayHant": "牛牛生氣", "file": "牛牛表情/angry.png"}, {"set": "niuniu", "name": "awkward", "display": "牛牛冷汗", "displayHant": "牛牛冷汗", "file": "牛牛表情/awkward.png"}, {"set": "niuniu", "name": "babble", "display": "牛牛阿巴", "displayHant": "牛牛阿巴", "file": "牛牛表情/babble.png"}, {"set": "niuniu", "name": "cold_sweat", "display": "牛牛害怕", "displayHant": "牛牛害怕", "file": "牛牛表情/cold_sweat.png"}, {"set": "niuniu", "name": "coy", "display": "牛牛害羞", "displayHant": "牛牛害羞", "file": "牛牛表情/coy.png"}, {"set": "niuniu", "name": "delicious", "display": "牛牛真香", "displayHant": "牛牛真香", "file": "牛牛表情/delicious.png"}, {"set": "niuniu", "name": "grin", "display": "牛牛呲牙笑", "displayHant": "牛牛呲牙笑", "file": "牛牛表情/grin.png"}, {"set": "niuniu", "name": "headphones", "display": "牛牛戴耳机", "displayHant": "牛牛戴耳機", "file": "牛牛表情/headphones.png"}, {"set": "niuniu", "name": "love", "display": "牛牛喜欢", "displayHant": "牛牛喜歡", "file": "牛牛表情/love.png"}, {"set": "niuniu", "name": "money_grubber", "display": "牛牛财奴", "displayHant": "牛牛財奴", "file": "牛牛表情/money_grubber.png"}, {"set": "niuniu", "name": "nauseous", "display": "牛牛恶心", "displayHant": "牛牛噁心", "file": "牛牛表情/nauseous.png"}, {"set": "niuniu", "name": "pleading", "display": "牛牛求饶", "displayHant": "牛牛求饒", "file": "牛牛表情/pleading.png"}, {"set": "niuniu", "name": "puzzled", "display": "牛牛疑惑", "displayHant": "牛牛疑惑", "file": "牛牛表情/puzzled.png"}, {"set": "niuniu", "name": "question_face", "display": "牛牛问号脸", "displayHant": "牛牛問號臉", "file": "牛牛表情/question_face.png"}, {"set": "niuniu", "name": "sad", "display": "牛牛委屈", "displayHant": "牛牛委屈", "file": "牛牛表情/sad.png"}, {"set": "niuniu", "name": "scared", "display": "牛牛尴尬", "displayHant": "牛牛尷尬", "file": "牛牛表情/scared.png"}, {"set": "niuniu", "name": "serious", "display": "牛牛认真脸", "displayHant": "牛牛認真臉", "file": "牛牛表情/serious.png"}, {"set": "niuniu", "name": "shout", "display": "牛牛大喊", "displayHant": "牛牛大喊", "file": "牛牛表情/shout.png"}, {"set": "niuniu", "name": "shy", "display": "牛牛娇羞", "displayHant": "牛牛嬌羞", "file": "牛牛表情/shy.png"}, {"set": "niuniu", "name": "sick", "display": "牛牛生病", "displayHant": "牛牛生病", "file": "牛牛表情/sick.png"}, {"set": "niuniu", "name": "silly_face", "display": "牛牛鬼脸", "displayHant": "牛牛鬼臉", "file": "牛牛表情/silly_face.png"}, {"set": "niuniu", "name": "smile", "display": "牛牛微笑", "displayHant": "牛牛微笑", "file": "牛牛表情/smile.png"}, {"set": "niuniu", "name": "star_eyes", "display": "牛牛星星眼", "displayHant": "牛牛星星眼", "file": "牛牛表情/star_eyes.png"}, {"set": "niuniu", "name": "sunglasses", "display": "牛牛墨镜", "displayHant": "牛牛墨鏡", "file": "牛牛表情/sunglasses.png"}, {"set": "niuniu", "name": "super_praise", "display": "牛牛爆赞", "displayHant": "牛牛爆贊", "file": "牛牛表情/super_praise.png"}, {"set": "niuniu", "name": "surprised", "display": "牛牛惊讶", "displayHant": "牛牛驚訝", "file": "牛牛表情/surprised.png"}, {"set": "niuniu", "name": "thinking", "display": "牛牛思考", "displayHant": "牛牛思考", "file": "牛牛表情/thinking.png"}, {"set": "niuniu", "name": "thumbs_up", "display": "牛牛点赞", "displayHant": "牛牛點讚", "file": "牛牛表情/thumbs_up.png"}, {"set": "niuniu", "name": "tired", "display": "牛牛疲惫", "displayHant": "牛牛疲憊", "file": "牛牛表情/tired.png"}, {"set": "niuniu", "name": "wave", "display": "牛牛挥手", "displayHant": "牛牛揮手", "file": "牛牛表情/wave.png"}, {"set": "niuniu", "name": "wink", "display": "牛牛眨眼", "displayHant": "牛牛眨眼", "file": "牛牛表情/wink.png"}];
 const SET_LABEL = { coolapk: '酷安表情', niuniu: '牛牛表情' };
-const displayOf = (emoji) => emoji.display || emoji.name;
+const I18N = {
+  'zh-Hant': {
+    docTitle: '酷安內建 Emoji · 複製、下載與排行榜',
+    metaDescription: '酷安內建 Emoji 整理：163 張 96×96 透明 PNG，點圖直接複製、放大鏡預覽、下載與排行榜。',
+    heroTitleHtml: '酷安內建 <span>Emoji</span>',
+    tagline: '點一下直接複製，放大鏡看細節。把酷安文章裡最有靈魂的表情，帶進你的聊天室。',
+    chipTotalPrefix: '共', chipTotalSuffix: '張',
+    chipPng: '96×96 透明 PNG', chipClickCopy: '點圖即複製',
+    chipDownload: '下載', chipCopy: '複製',
+    searchPlaceholder: '搜尋中文名或檔名，例如 doge、huaji、滑稽…',
+    searchAria: '搜尋表情', tabsAria: '表情分組',
+    tabAll: '全部', tabCoolapk: '酷安表情', tabNiuniu: '牛牛表情',
+    rankingLink: '排行榜', langSwitchAria: '語言切換',
+    countLine: (shown, total) => `顯示 ${shown} / 共 ${total} 張`,
+    empty: '找不到符合的表情，試試其他關鍵字。',
+    rankingTitle: '排行榜', rankTabsAria: '排行榜類型',
+    rankDlTab: '下載榜', rankCpTab: '複製榜',
+    footerLine1: '圖片提取自 Coolapk Android 16.7.5，著作權屬於酷安及其創作者，僅供個人收藏與研究，請勿商用。',
+    footerLine2: '頁面以酷安官方中文標籤顯示，原始檔名與下載檔名保持不變。',
+    footerLine3Prefix: '下載／複製次數由 ',
+    footerLine3Suffix: ' 匿名計數，排行榜約每 2 小時更新。',
+    sourceLink: '原始碼與說明',
+    viewerAria: '表情預覽', closeAria: '關閉',
+    prevAria: '上一張', nextAria: '下一張',
+    viewerCopyTitle: '點擊複製圖片', viewerCopyAria: '複製目前的表情圖片',
+    downloadPngTitle: '下載 PNG', downloadLabel: '下載',
+    copyImageTitle: '複製圖片', copyLabel: '複製', copyImageAriaDefault: '複製目前的表情圖片',
+    copyLinkLabel: '複製連結',
+    hint: '點擊大圖或按「複製」會把 PNG 放進剪貼簿，可直接貼到 LINE、Discord、Notion 等應用程式；若瀏覽器不支援，會提示你改用下載。',
+    cardThumbTitle: '點擊複製圖片', cardCopyAria: (label) => `複製 ${label} 圖片`,
+    previewTitle: '預覽', previewAria: (label) => `預覽 ${label}`,
+    copyUnsupported: '此瀏覽器不支援直接複製圖片，請用「下載 PNG」',
+    copySuccess: '已複製圖片，可直接貼上',
+    copyFailed: '複製失敗：瀏覽器不支援或未允許剪貼簿權限，請改用「下載 PNG」',
+    copyLinkSuccess: '已複製圖片連結',
+    copyLinkFailed: '複製連結失敗，請手動複製網址',
+    downloadTitleCount: (n) => `下載 PNG（已下載 ${n} 次）`,
+    downloadAriaCount: (n) => `下載 PNG，已下載 ${n} 次`,
+    copyTitleCount: (n) => `複製圖片（已複製 ${n} 次）`,
+    copyAriaCount: (n) => `複製圖片，已複製 ${n} 次`,
+    rankTotal: (dl, cp) => `總計：下載 ${dl} 次 · 複製 ${cp} 次`,
+    rankNoteLoading: ' · 統計載入中…',
+    rankNoteError: ' · 無法載入 stats.json',
+    rankNoteEmpty: (label) => ` · 還沒有${label}紀錄，點一張表情開始吧`,
+    rankNoteSort: (label, when) => ` · 依${label}次數排序（前 20 名）· 快照更新：${when}`,
+    rankEmptyLoading: '排行榜載入中…',
+    rankEmptyError: '統計資料暫時無法取得，請稍後再試。',
+    rankEmptyNone: (label) => `目前還沒有${label}紀錄。`,
+    rankRowAria: (label, rank) => `預覽 ${label}（第 ${rank} 名）`,
+    rankMetricText: (label, value) => `${label} ${value} 次`,
+    unknownTime: '未知'
+  },
+  'zh-Hans': {
+    docTitle: '酷安内建 Emoji · 复制、下载与排行榜',
+    metaDescription: '酷安内建 Emoji 整理：163 张 96×96 透明 PNG，点图直接复制、放大镜预览、下载与排行榜。',
+    heroTitleHtml: '酷安内建 <span>Emoji</span>',
+    tagline: '点一下直接复制，放大镜看细节。把酷安文章里最有灵魂的表情，带进你的聊天室。',
+    chipTotalPrefix: '共', chipTotalSuffix: '张',
+    chipPng: '96×96 透明 PNG', chipClickCopy: '点图即复制',
+    chipDownload: '下载', chipCopy: '复制',
+    searchPlaceholder: '搜索中文名或文件名，例如 doge、huaji、滑稽…',
+    searchAria: '搜索表情', tabsAria: '表情分组',
+    tabAll: '全部', tabCoolapk: '酷安表情', tabNiuniu: '牛牛表情',
+    rankingLink: '排行榜', langSwitchAria: '语言切换',
+    countLine: (shown, total) => `显示 ${shown} / 共 ${total} 张`,
+    empty: '找不到符合的表情，试试其他关键词。',
+    rankingTitle: '排行榜', rankTabsAria: '排行榜类型',
+    rankDlTab: '下载榜', rankCpTab: '复制榜',
+    footerLine1: '图片提取自 Coolapk Android 16.7.5，著作权属于酷安及其创作者，仅供个人收藏与研究，请勿商用。',
+    footerLine2: '页面以酷安官方中文标签显示，原始文件名与下载文件名保持不变。',
+    footerLine3Prefix: '下载／复制次数由 ',
+    footerLine3Suffix: ' 匿名计数，排行榜约每 2 小时更新。',
+    sourceLink: '源代码与说明',
+    viewerAria: '表情预览', closeAria: '关闭',
+    prevAria: '上一张', nextAria: '下一张',
+    viewerCopyTitle: '点击复制图片', viewerCopyAria: '复制当前的表情图片',
+    downloadPngTitle: '下载 PNG', downloadLabel: '下载',
+    copyImageTitle: '复制图片', copyLabel: '复制', copyImageAriaDefault: '复制当前的表情图片',
+    copyLinkLabel: '复制链接',
+    hint: '点击大图或按「复制」会把 PNG 放进剪贴板，可直接贴到 LINE、Discord、Notion 等应用程序；若浏览器不支持，会提示你改用下载。',
+    cardThumbTitle: '点击复制图片', cardCopyAria: (label) => `复制 ${label} 图片`,
+    previewTitle: '预览', previewAria: (label) => `预览 ${label}`,
+    copyUnsupported: '此浏览器不支持直接复制图片，请用「下载 PNG」',
+    copySuccess: '已复制图片，可直接粘贴',
+    copyFailed: '复制失败：浏览器不支持或未允许剪贴板权限，请改用「下载 PNG」',
+    copyLinkSuccess: '已复制图片链接',
+    copyLinkFailed: '复制链接失败，请手动复制网址',
+    downloadTitleCount: (n) => `下载 PNG（已下载 ${n} 次）`,
+    downloadAriaCount: (n) => `下载 PNG，已下载 ${n} 次`,
+    copyTitleCount: (n) => `复制图片（已复制 ${n} 次）`,
+    copyAriaCount: (n) => `复制图片，已复制 ${n} 次`,
+    rankTotal: (dl, cp) => `总计：下载 ${dl} 次 · 复制 ${cp} 次`,
+    rankNoteLoading: ' · 统计加载中…',
+    rankNoteError: ' · 无法加载 stats.json',
+    rankNoteEmpty: (label) => ` · 还没有${label}记录，点一张表情开始吧`,
+    rankNoteSort: (label, when) => ` · 依${label}次数排序（前 20 名）· 快照更新：${when}`,
+    rankEmptyLoading: '排行榜加载中…',
+    rankEmptyError: '统计数据暂时无法取得，请稍后再试。',
+    rankEmptyNone: (label) => `目前还没有${label}记录。`,
+    rankRowAria: (label, rank) => `预览 ${label}（第 ${rank} 名）`,
+    rankMetricText: (label, value) => `${label} ${value} 次`,
+    unknownTime: '未知'
+  }
+};
+let currentLang = 'zh-Hant';
+try {
+  const savedLang = localStorage.getItem('coolapk-coomoji-lang');
+  if (savedLang === 'zh-Hant' || savedLang === 'zh-Hans') currentLang = savedLang;
+  else if ((navigator.language || '').toLowerCase().startsWith('zh-cn')) currentLang = 'zh-Hans';
+} catch (err) {}
+function tr(key, ...args) {
+  const dict = I18N[currentLang] || I18N['zh-Hant'];
+  const value = dict[key];
+  if (typeof value === 'function') return value(...args);
+  return value === undefined ? key : value;
+}
+function displayOf(emoji) {
+  if (currentLang === 'zh-Hans') return emoji.display || emoji.name;
+  return emoji.displayHant || emoji.display || emoji.name;
+}
 const gridEl = document.getElementById('grid');
 const countEl = document.getElementById('count');
 const emptyEl = document.getElementById('empty');
@@ -313,6 +432,7 @@ const heroDlEl = document.getElementById('heroDl');
 const heroCpEl = document.getElementById('heroCp');
 const rankNoteEl = document.getElementById('rankNote');
 const rankTabs = Array.from(document.querySelectorAll('.rank-tab'));
+const langButtons = Array.from(document.querySelectorAll('.lang-btn'));
 const COUNTER_BASE = 'https://abacus.jasoncameron.dev';
 const COUNTER_NAMESPACE = 'kizaki-r-coolapk-coomoji';
 
@@ -324,7 +444,6 @@ let visible = [];
 let pos = 0;
 let toastTimer = 0;
 const cards = [];
-const cardStats = [];
 let statsStatus = 'loading';
 let rankMetric = 'dl';
 const STATS = { updated_at: null, items: {} };
@@ -340,8 +459,8 @@ EMOJIS.forEach((emoji, index) => {
   const thumbBtn = document.createElement('button');
   thumbBtn.type = 'button';
   thumbBtn.className = 'thumb-btn';
-  thumbBtn.title = '點擊複製圖片';
-  thumbBtn.setAttribute('aria-label', '複製 ' + label + ' 圖片');
+  thumbBtn.title = tr('cardThumbTitle');
+  thumbBtn.setAttribute('aria-label', tr('cardCopyAria', label));
   const thumb = document.createElement('span');
   thumb.className = 'thumb';
   const aura = AURAS[index % AURAS.length];
@@ -361,8 +480,8 @@ EMOJIS.forEach((emoji, index) => {
   const previewBtn = document.createElement('button');
   previewBtn.type = 'button';
   previewBtn.className = 'preview-btn';
-  previewBtn.title = '預覽';
-  previewBtn.setAttribute('aria-label', '預覽 ' + label);
+  previewBtn.title = tr('previewTitle');
+  previewBtn.setAttribute('aria-label', tr('previewAria', label));
   previewBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
   previewBtn.addEventListener('click', () => openViewer(index));
   thumbWrap.appendChild(thumbBtn);
@@ -373,36 +492,9 @@ EMOJIS.forEach((emoji, index) => {
   name.textContent = label;
   name.title = emoji.name + '.png';
 
-  const actions = document.createElement('div');
-  actions.className = 'card-actions';
-  const copyMiniBtn = document.createElement('button');
-  copyMiniBtn.type = 'button';
-  copyMiniBtn.className = 'mini-btn copy';
-  copyMiniBtn.title = '複製圖片（已複製 0 次）';
-  copyMiniBtn.appendChild(document.createTextNode('複製 '));
-  const copyCountEl = document.createElement('b');
-  copyCountEl.textContent = '0';
-  copyMiniBtn.appendChild(copyCountEl);
-  copyMiniBtn.addEventListener('click', () => copyImage(emoji));
-
-  const dlMiniBtn = document.createElement('a');
-  dlMiniBtn.className = 'mini-btn dl';
-  dlMiniBtn.href = emoji.file;
-  dlMiniBtn.download = emoji.name + '.png';
-  dlMiniBtn.title = '下載 PNG（已下載 0 次）';
-  dlMiniBtn.appendChild(document.createTextNode('下載 '));
-  const dlCountEl = document.createElement('b');
-  dlCountEl.textContent = '0';
-  dlMiniBtn.appendChild(dlCountEl);
-  dlMiniBtn.addEventListener('click', () => recordHit(emoji, 'dl'));
-
-  actions.appendChild(copyMiniBtn);
-  actions.appendChild(dlMiniBtn);
   card.appendChild(thumbWrap);
   card.appendChild(name);
-  card.appendChild(actions);
   cards.push(card);
-  cardStats.push({ dl: dlCountEl, cp: copyCountEl, copyBtn: copyMiniBtn, dlBtn: dlMiniBtn });
   gridEl.appendChild(card);
 });
 
@@ -411,13 +503,13 @@ function render() {
   const shown = [];
   cards.forEach((card, i) => {
     const e = EMOJIS[i];
-    const haystack = (e.name + ' ' + displayOf(e) + ' ' + SET_LABEL[e.set]).toLowerCase();
+    const haystack = (e.name + ' ' + (e.display || '') + ' ' + (e.displayHant || '') + ' ' + SET_LABEL[e.set]).toLowerCase();
     const match = (activeSet === 'all' || e.set === activeSet) && (!q || haystack.includes(q));
     card.style.display = match ? '' : 'none';
     if (match) shown.push(i);
   });
   visible = shown;
-  countEl.textContent = '顯示 ' + shown.length + ' / 共 ' + EMOJIS.length + ' 張';
+  countEl.textContent = tr('countLine', shown.length, EMOJIS.length);
   emptyEl.style.display = shown.length ? 'none' : 'block';
 }
 
@@ -532,7 +624,7 @@ function statsFor(emoji) {
 
 function formatTime(iso) {
   const d = new Date(iso);
-  if (isNaN(d.getTime())) return String(iso || '未知');
+  if (isNaN(d.getTime())) return String(iso || tr('unknownTime'));
   const pad = n => String(n).padStart(2, '0');
   return d.getFullYear() + '/' + pad(d.getMonth() + 1) + '/' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
 }
@@ -541,23 +633,13 @@ function updateViewerStats(emoji) {
   const s = statsFor(emoji);
   downloadBtnCountEl.textContent = s.dl;
   copyBtnCountEl.textContent = s.cp;
-  downloadBtn.title = '下載 PNG（已下載 ' + s.dl + ' 次）';
-  downloadBtn.setAttribute('aria-label', '下載 PNG，已下載 ' + s.dl + ' 次');
-  copyBtn.title = '複製圖片（已複製 ' + s.cp + ' 次）';
-  copyBtn.setAttribute('aria-label', '複製圖片，已複製 ' + s.cp + ' 次');
+  downloadBtn.title = tr('downloadTitleCount', s.dl);
+  downloadBtn.setAttribute('aria-label', tr('downloadAriaCount', s.dl));
+  copyBtn.title = tr('copyTitleCount', s.cp);
+  copyBtn.setAttribute('aria-label', tr('copyAriaCount', s.cp));
 }
 
 function updateStatsUI() {
-  EMOJIS.forEach((emoji, i) => {
-    const s = statsFor(emoji);
-    const els = cardStats[i];
-    els.dl.textContent = s.dl;
-    els.cp.textContent = s.cp;
-    els.copyBtn.title = '複製圖片（已複製 ' + s.cp + ' 次）';
-    els.copyBtn.setAttribute('aria-label', '複製圖片，已複製 ' + s.cp + ' 次');
-    els.dlBtn.title = '下載 PNG（已下載 ' + s.dl + ' 次）';
-    els.dlBtn.setAttribute('aria-label', '下載 PNG，已下載 ' + s.dl + ' 次');
-  });
   if (dialog.open) {
     const e = currentEmoji();
     if (e) updateViewerStats(e);
@@ -566,7 +648,7 @@ function updateStatsUI() {
 }
 
 function buildRanking() {
-  const label = rankMetric === 'dl' ? '下載' : '複製';
+  const label = rankMetric === 'dl' ? tr('chipDownload') : tr('chipCopy');
   const rows = EMOJIS.map((emoji, index) => ({ emoji, index, stats: statsFor(emoji) }))
     .map(row => ({ ...row, value: rankMetric === 'dl' ? row.stats.dl : row.stats.cp }))
     .filter(row => row.value > 0)
@@ -581,19 +663,19 @@ function buildRanking() {
     totalDl += s.dl;
     totalCp += s.cp;
   });
-  rankTotalEl.textContent = '總計：下載 ' + totalDl + ' 次 · 複製 ' + totalCp + ' 次';
+  rankTotalEl.textContent = tr('rankTotal', totalDl, totalCp);
   heroDlEl.textContent = totalDl;
   heroCpEl.textContent = totalCp;
 
   if (statsStatus === 'loading' && !rows.length) {
-    rankNoteEl.textContent = ' · 統計載入中…';
+    rankNoteEl.textContent = tr('rankNoteLoading');
   } else if (statsStatus === 'error' && !rows.length) {
-    rankNoteEl.textContent = ' · 無法載入 stats.json';
+    rankNoteEl.textContent = tr('rankNoteError');
   } else if (!rows.length) {
-    rankNoteEl.textContent = ' · 還沒有' + label + '紀錄，點一張表情開始吧';
+    rankNoteEl.textContent = tr('rankNoteEmpty', label);
   } else {
-    const when = STATS.updated_at ? formatTime(STATS.updated_at) : '未知';
-    rankNoteEl.textContent = ' · 依' + label + '次數排序（前 20 名）· 快照更新：' + when;
+    const when = STATS.updated_at ? formatTime(STATS.updated_at) : tr('unknownTime');
+    rankNoteEl.textContent = tr('rankNoteSort', label, when);
   }
 
   rankListEl.replaceChildren();
@@ -601,10 +683,10 @@ function buildRanking() {
     const li = document.createElement('li');
     li.className = 'rank-empty';
     li.textContent = statsStatus === 'loading'
-      ? '排行榜載入中…'
+      ? tr('rankEmptyLoading')
       : statsStatus === 'error'
-        ? '統計資料暫時無法取得，請稍後再試。'
-        : '目前還沒有' + label + '紀錄。';
+        ? tr('rankEmptyError')
+        : tr('rankEmptyNone', label);
     rankListEl.appendChild(li);
     return;
   }
@@ -615,7 +697,7 @@ function buildRanking() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'rank-row';
-    btn.setAttribute('aria-label', '預覽 ' + displayOf(row.emoji) + '（第 ' + (idx + 1) + ' 名）');
+    btn.setAttribute('aria-label', tr('rankRowAria', displayOf(row.emoji), idx + 1));
     btn.title = row.emoji.name + '.png';
     const num = document.createElement('span');
     num.className = 'rank-num' + (idx < 3 ? ' top' + (idx + 1) : '');
@@ -624,7 +706,7 @@ function buildRanking() {
     thumb.className = 'rank-thumb';
     const img = document.createElement('img');
     img.src = row.emoji.file;
-    img.alt = row.emoji.name;
+    img.alt = displayOf(row.emoji);
     img.width = 44;
     img.height = 44;
     img.loading = 'lazy';
@@ -642,7 +724,7 @@ function buildRanking() {
     info.appendChild(setEl);
     const metric = document.createElement('span');
     metric.className = 'rank-metric';
-    metric.textContent = label + ' ' + row.value + ' 次';
+    metric.textContent = tr('rankMetricText', label, row.value);
     btn.appendChild(num);
     btn.appendChild(thumb);
     btn.appendChild(info);
@@ -710,7 +792,7 @@ async function copyImage(e) {
   if (!e) return;
   const url = new URL(e.file, location.href).href;
   if (!navigator.clipboard || !window.ClipboardItem) {
-    toast('此瀏覽器不支援直接複製圖片，請用「下載 PNG」');
+    toast(tr('copyUnsupported'));
     return;
   }
   try {
@@ -720,16 +802,16 @@ async function copyImage(e) {
       return res.blob();
     });
     await navigator.clipboard.write([new ClipboardItem({ 'image/png': blobPromise })]);
-    toast('已複製圖片，可直接貼上');
+    toast(tr('copySuccess'));
     recordHit(e, 'cp');
   } catch (err1) {
     try {
       const blob = await (await fetch(url)).blob();
       await navigator.clipboard.write([new ClipboardItem({ [blob.type || 'image/png']: blob })]);
-      toast('已複製圖片，可直接貼上');
+      toast(tr('copySuccess'));
       recordHit(e, 'cp');
     } catch (err2) {
-      toast('複製失敗：瀏覽器不支援或未允許剪貼簿權限，請改用「下載 PNG」');
+      toast(tr('copyFailed'));
     }
   }
 }
@@ -740,7 +822,7 @@ async function copyLink() {
   const url = new URL(e.file, location.href).href;
   try {
     await navigator.clipboard.writeText(url);
-    toast('已複製圖片連結');
+    toast(tr('copyLinkSuccess'));
     recordHit(e, 'cp');
   } catch (err) {
     const area = document.createElement('textarea');
@@ -751,13 +833,74 @@ async function copyLink() {
     area.select();
     try {
       document.execCommand('copy');
-      toast('已複製圖片連結');
+      toast(tr('copyLinkSuccess'));
       recordHit(e, 'cp');
     } catch (err2) {
-      toast('複製連結失敗，請手動複製網址');
+      toast(tr('copyLinkFailed'));
     }
     area.remove();
   }
+}
+
+function applyLanguage(lang, persist = true) {
+  if (lang !== 'zh-Hant' && lang !== 'zh-Hans') lang = 'zh-Hant';
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  if (persist) {
+    try { localStorage.setItem('coolapk-coomoji-lang', lang); } catch (err) {}
+  }
+  document.title = tr('docTitle');
+  const meta = document.querySelector('meta[name="description"]');
+  if (meta) meta.setAttribute('content', tr('metaDescription'));
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = tr(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = tr(el.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-attr]').forEach(el => {
+    el.dataset.i18nAttr.split(';').forEach(pair => {
+      const i = pair.indexOf(':');
+      if (i < 0) return;
+      const attr = pair.slice(0, i).trim();
+      const key = pair.slice(i + 1).trim();
+      if (attr && key) el.setAttribute(attr, tr(key));
+    });
+  });
+  langButtons.forEach(btn => {
+    const active = btn.dataset.lang === lang;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+  cards.forEach((card, i) => {
+    const emoji = EMOJIS[i];
+    const label = displayOf(emoji);
+    const nameEl = card.querySelector('.name');
+    if (nameEl) nameEl.textContent = label;
+    const img = card.querySelector('.thumb img');
+    if (img) img.alt = label;
+    const thumbBtn = card.querySelector('.thumb-btn');
+    if (thumbBtn) {
+      thumbBtn.title = tr('cardThumbTitle');
+      thumbBtn.setAttribute('aria-label', tr('cardCopyAria', label));
+    }
+    const previewBtn = card.querySelector('.preview-btn');
+    if (previewBtn) {
+      previewBtn.title = tr('previewTitle');
+      previewBtn.setAttribute('aria-label', tr('previewAria', label));
+    }
+  });
+  viewerCopyBtn.title = tr('viewerCopyTitle');
+  viewerCopyBtn.setAttribute('aria-label', tr('viewerCopyAria'));
+  downloadBtn.title = tr('downloadPngTitle');
+  downloadBtn.setAttribute('aria-label', tr('downloadPngTitle'));
+  copyBtn.title = tr('copyImageTitle');
+  copyBtn.setAttribute('aria-label', tr('copyImageAriaDefault'));
+  if (dialog.open) {
+    const e = currentEmoji();
+    if (e) {
+      viewerTitle.textContent = displayOf(e) + ' · ' + SET_LABEL[e.set];
+      updateViewerStats(e);
+    }
+  }
+  render();
+  buildRanking();
 }
 
 copyBtn.addEventListener('click', () => copyImage(currentEmoji()));
@@ -767,9 +910,11 @@ downloadBtn.addEventListener('click', () => {
   const e = currentEmoji();
   if (e) recordHit(e, 'dl');
 });
+langButtons.forEach(btn => {
+  btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+});
 
-render();
-buildRanking();
+applyLanguage(currentLang, false);
 loadStats();
 </script>
 </body>
