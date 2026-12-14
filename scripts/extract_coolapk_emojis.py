@@ -137,28 +137,30 @@ def make_previews(out_dir: str, preview_dir: str) -> None:
 
 
 def make_index(out_dir: str, dirs: dict) -> None:
-    html = [
-        '<!doctype html><meta charset="utf-8"><title>酷安內建 Emoji</title>',
-        '<style>body{font-family:-apple-system,sans-serif;margin:24px;background:#fafafa}'
-        'h2{margin-top:32px}.grid{display:flex;flex-wrap:wrap;gap:8px}'
-        '.cell{width:116px;text-align:center;font-size:11px;color:#444}'
-        '.cell img{width:96px;height:96px;background:#fff;border-radius:8px}</style>',
-    ]
-    for folder, title in (("酷安表情", "酷安表情"), ("牛牛表情", "牛牛表情")):
+    """用 gallery_template.html 產生可互動的 index.html。"""
+    entries = []
+    for set_key, folder in (("coolapk", "酷安表情"), ("niuniu", "牛牛表情")):
+        folder_path = os.path.join(out_dir, folder)
+        if not os.path.isdir(folder_path):
+            continue
         files = sorted(
-            [os.path.join(out_dir, folder, f) for f in os.listdir(os.path.join(out_dir, folder)) if f.endswith(".png")],
+            [f for f in os.listdir(folder_path) if f.endswith(".png")],
             key=natural_key,
         )
-        html.append(f'<h2>{title} — {len(files)} 張</h2><div class="grid">')
-        for path in files:
-            b = os.path.basename(path)
-            html.append(
-                f'<div class="cell"><img src="{folder}/{b}" loading="lazy"><div>{b[:-4]}</div></div>'
-            )
-        html.append("</div>")
-    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
-        f.write("\n".join(html))
+        for f in files:
+            entries.append({
+                "set": set_key,
+                "name": os.path.splitext(f)[0],
+                "file": f"{folder}/{f}",
+            })
 
+    template_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gallery_template.html")
+    with open(template_path, encoding="utf-8") as f:
+        template = f.read()
+    data = json.dumps(entries, ensure_ascii=False).replace("</", "<\\/")
+    html = template.replace("__EMOJIS__", data)
+    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(html)
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="提取酷安 APK 內建表情")

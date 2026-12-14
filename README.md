@@ -6,6 +6,14 @@
 Built-in emoji extracted from the official Coolapk Android app (v16.7.5):
 163 transparent 96×96 PNGs across two sticker sets, plus extraction scripts.
 
+## 線上瀏覽與下載
+
+- **互動畫廊（GitHub Pages）**：<https://kizaki-r.github.io/coolapk-coomoji/>
+  - 點擊任一張表情即可放大預覽
+  - 可單張「下載 PNG」、把圖片「複製」到剪貼簿，或複製圖片連結
+  - 可依「酷安表情 / 牛牛表情」分組，或輸入檔名搜尋
+- **整包下載**：<https://github.com/kizaki-R/coolapk-coomoji/releases/latest>
+
 ## 預覽
 
 ![酷安表情預覽 1](預覽/preview_coolapk_1.png)
@@ -26,7 +34,7 @@ Built-in emoji extracted from the official Coolapk Android app (v16.7.5):
 - 檔名沿用 APK 資源名並去掉前綴：`酷安表情/1_hahaha.png` 對應 `coolapk_emotion_1_hahaha`。
 - 無重複圖片（131 / 32 張皆唯一）。
 - `labels.json`：App 內表情名稱陣列（酷安 108 個、牛牛 32 個；另有酷幣貼紙名稱清單）。
-- `index.html`：可直接用瀏覽器打開的縮圖瀏覽頁。
+- `index.html`：可互動的縮圖畫廊，支援放大預覽、單張下載、複製圖片、搜尋與分組；GitHub Pages 即由此檔提供。
 
 ## 目錄結構
 
@@ -38,6 +46,7 @@ coolapk-coomoji/
 ├── 預覽/                  3 張預覽拼圖
 ├── scripts/
 │   ├── extract_coolapk_emojis.py
+│   ├── gallery_template.html
 │   └── requirements.txt
 ├── labels.json
 ├── index.html
@@ -62,7 +71,7 @@ pip install -r scripts/requirements.txt
 python scripts/extract_coolapk_emojis.py /path/to/CoolApk-16.7.5.apk -o coolapk-emojis
 ```
 
-腳本會輸出 `酷安表情/`、`牛牛表情/`、`其他/`、`預覽/`、`labels.json` 與 `index.html`。
+腳本會輸出 `酷安表情/`、`牛牛表情/`、`其他/`、`預覽/`、`labels.json` 與 `index.html`（用 `gallery_template.html` 產生）。
 此版本提取自 **CoolApk Android 16.7.5（build 2612081，arm64-v8a）**，APK SHA-256：
 
 ```

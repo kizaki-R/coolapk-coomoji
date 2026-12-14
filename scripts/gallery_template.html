@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>酷安內建 Emoji · Coolapk Coomoji</title>
+<style>
+:root{--bg:#f5f6f7;--card:#fff;--text:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#16a34a;--accent-dark:#15803d}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+a{color:inherit}
+header{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:rgba(255,255,255,.9);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1180px;margin:0 auto;padding:16px 20px 12px}
+.title-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:20px;margin:0;letter-spacing:.2px}
+.sub{margin:4px 0 12px;color:var(--muted);font-size:13px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search{flex:1 1 200px;min-width:180px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-size:14px;outline:none;color:var(--text)}
+.search:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(22,163,74,.12)}
+.tabs{display:flex;gap:4px;background:#eef0f2;border-radius:10px;padding:3px}
+.tab{border:0;background:transparent;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;color:#374151;white-space:nowrap}
+.tab.active{background:#fff;color:var(--accent-dark);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.gh-link{font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff;white-space:nowrap}
+.gh-link:hover{border-color:#c8ccd2}
+main{max-width:1180px;margin:0 auto;padding:20px}
+.count{font-size:13px;color:var(--muted);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px 8px 8px;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease,border-color .12s;display:flex;flex-direction:column;align-items:center;gap:5px;font:inherit;color:inherit}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.08);border-color:#d1d5db}
+.card:active{transform:translateY(0)}
+.card:focus-visible{outline:3px solid rgba(22,163,74,.35);outline-offset:2px}
+.thumb{width:96px;height:96px;display:grid;place-items:center;border-radius:10px;background-color:#fff;background-image:linear-gradient(45deg,#f1f1f1 25%,transparent 25%),linear-gradient(-45deg,#f1f1f1 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#f1f1f1 75%),linear-gradient(-45deg,transparent 75%,#f1f1f1 75%);background-size:12px 12px;background-position:0 0,0 6px,6px -6px,-6px 0}
+.thumb img{width:96px;height:96px;object-fit:contain;display:block}
+.name{font-size:11px;color:#4b5563;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{display:none;padding:60px 0;text-align:center;color:var(--muted);font-size:14px}
+dialog{border:0;padding:0;border-radius:20px;background:transparent;max-width:none;max-height:none;overflow:visible}
+dialog::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(2px)}
+.viewer{background:#fff;border-radius:20px;padding:20px;width:min(92vw,440px);box-shadow:0 25px 60px rgba(0,0,0,.3)}
+.viewer-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.viewer-title{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.icon-btn{border:1px solid var(--line);background:#fff;border-radius:10px;width:34px;height:34px;font-size:16px;line-height:1;cursor:pointer;color:#374151;flex:none}
+.icon-btn:hover{background:#f3f4f6}
+.stage{border-radius:14px;border:1px solid var(--line);min-height:300px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px;padding:8px;background-color:#fff;background-image:linear-gradient(45deg,#f1f1f1 25%,transparent 25%),linear-gradient(-45deg,#f1f1f1 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#f1f1f1 75%),linear-gradient(-45deg,transparent 75%,#f1f1f1 75%);background-size:14px 14px;background-position:0 0,0 7px,7px -7px,-7px 0}
+.stage img{width:min(64vw,300px);height:auto;aspect-ratio:1/1;object-fit:contain;justify-self:center;display:block}
+.nav{border:0;background:#f3f4f6;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:20px;line-height:1;color:#374151;display:grid;place-items:center}
+.nav:hover{background:#e5e7eb}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;justify-content:center}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-size:14px;text-decoration:none;cursor:pointer;color:#111827;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;line-height:1.2}
+.btn:hover{background:#f9fafb}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.btn.primary:hover{background:var(--accent-dark)}
+.btn svg{width:16px;height:16px;flex:none}
+.hint{font-size:12px;color:var(--muted);text-align:center;margin:12px 0 0;line-height:1.6}
+footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:12px;line-height:1.7}
+footer a{color:#4b5563}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#111827;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:480px){
+  .grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+  .card{padding:8px 4px 6px}
+  .thumb,.thumb img{width:84px;height:84px}
+  .stage img{width:min(68vw,250px)}
+  .viewer{padding:16px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="title-row">
+      <h1>酷安內建 Emoji</h1>
+      <a class="gh-link" href="https://github.com/kizaki-R/coolapk-coomoji" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <p class="sub">點選任一張表情即可預覽、下載或複製圖片 · 96×96 透明 PNG · 共 <span id="totalCount"></span> 張</p>
+    <div class="controls">
+      <input id="search" class="search" type="search" placeholder="搜尋檔名，例如 doge、huaji、smile…" autocomplete="off" aria-label="搜尋表情">
+      <div class="tabs" role="tablist" aria-label="表情組">
+        <button class="tab active" data-set="all" role="tab" aria-selected="true">全部</button>
+        <button class="tab" data-set="coolapk" role="tab" aria-selected="false">酷安表情</button>
+        <button class="tab" data-set="niuniu" role="tab" aria-selected="false">牛牛表情</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">找不到符合的表情，試試其他關鍵字。</div>
+</main>
+
+<footer>
+  圖片提取自 Coolapk Android 16.7.5，著作權屬於酷安及其創作者，僅供個人收藏與研究，請勿商用。
+  <a href="https://github.com/kizaki-R/coolapk-coomoji" target="_blank" rel="noopener">原始碼與說明</a>
+</footer>
+
+<dialog id="viewer" aria-label="表情預覽">
+  <div class="viewer">
+    <div class="viewer-top">
+      <div class="viewer-title" id="viewerTitle"></div>
+      <button class="icon-btn" id="closeBtn" type="button" aria-label="關閉">✕</button>
+    </div>
+    <div class="stage">
+      <button class="nav" id="prevBtn" type="button" aria-label="上一張">‹</button>
+      <img id="viewerImg" alt="" width="300" height="300">
+      <button class="nav" id="nextBtn" type="button" aria-label="下一張">›</button>
+    </div>
+    <div class="actions">
+      <a class="btn primary" id="downloadBtn" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+        下載 PNG
+      </a>
+      <button class="btn" id="copyBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        複製圖片
+      </button>
+      <button class="btn" id="copyLinkBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        複製連結
+      </button>
+    </div>
+    <p class="hint">「複製圖片」會把 PNG 放進剪貼簿，可直接貼到 LINE、Discord、Notion 等應用程式；若瀏覽器不支援，會提示你改用下載。</p>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const EMOJIS = __EMOJIS__;
+const SET_LABEL = { coolapk: '酷安表情', niuniu: '牛牛表情' };
+const gridEl = document.getElementById('grid');
+const countEl = document.getElementById('count');
+const emptyEl = document.getElementById('empty');
+const searchEl = document.getElementById('search');
+const tabs = Array.from(document.querySelectorAll('.tab'));
+const dialog = document.getElementById('viewer');
+const viewerImg = document.getElementById('viewerImg');
+const viewerTitle = document.getElementById('viewerTitle');
+const downloadBtn = document.getElementById('downloadBtn');
+const toastEl = document.getElementById('toast');
+
+document.getElementById('totalCount').textContent = EMOJIS.length;
+
+let activeSet = 'all';
+let query = '';
+let visible = [];
+let pos = 0;
+let toastTimer = 0;
+const cards = [];
+
+EMOJIS.forEach((emoji, index) => {
+  const card = document.createElement('button');
+  card.type = 'button';
+  card.className = 'card';
+  card.setAttribute('aria-label', '預覽 ' + emoji.name);
+  const thumb = document.createElement('div');
+  thumb.className = 'thumb';
+  const img = document.createElement('img');
+  img.src = emoji.file;
+  img.alt = emoji.name;
+  img.width = 96;
+  img.height = 96;
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  thumb.appendChild(img);
+  const name = document.createElement('div');
+  name.className = 'name';
+  name.textContent = emoji.name;
+  card.appendChild(thumb);
+  card.appendChild(name);
+  card.addEventListener('click', () => openViewer(index));
+  cards.push(card);
+  gridEl.appendChild(card);
+});
+
+function render() {
+  const q = query.trim().toLowerCase();
+  const shown = [];
+  cards.forEach((card, i) => {
+    const e = EMOJIS[i];
+    const match = (activeSet === 'all' || e.set === activeSet) &&
+      (!q || e.name.toLowerCase().includes(q) || SET_LABEL[e.set].toLowerCase().includes(q));
+    card.style.display = match ? '' : 'none';
+    if (match) shown.push(i);
+  });
+  visible = shown;
+  countEl.textContent = '顯示 ' + shown.length + ' / 共 ' + EMOJIS.length + ' 張';
+  emptyEl.style.display = shown.length ? 'none' : 'block';
+}
+
+function openViewer(cardIndex) {
+  const p = visible.indexOf(cardIndex);
+  if (p === -1) return;
+  pos = p;
+  if (!dialog.open) dialog.showModal();
+  showCurrent();
+}
+
+function showCurrent() {
+  if (!visible.length) return;
+  pos = (pos + visible.length) % visible.length;
+  const e = EMOJIS[visible[pos]];
+  viewerImg.src = e.file;
+  viewerImg.alt = e.name;
+  viewerTitle.textContent = e.name + ' · ' + SET_LABEL[e.set];
+  downloadBtn.href = e.file;
+  downloadBtn.download = e.name + '.png';
+}
+
+function syncViewer() {
+  if (!dialog.open) return;
+  if (!visible.length) { dialog.close(); return; }
+  // 篩選後目前這張若被隱藏，改顯示第一張符合的
+  const currentFile = viewerImg.getAttribute('src');
+  const p = visible.findIndex(i => EMOJIS[i].file === currentFile);
+  pos = p === -1 ? 0 : p;
+  showCurrent();
+}
+
+function step(delta) {
+  if (!visible.length) return;
+  pos = (pos + delta + visible.length) % visible.length;
+  showCurrent();
+}
+
+function closeViewer() {
+  if (dialog.open) dialog.close();
+}
+
+document.getElementById('closeBtn').addEventListener('click', closeViewer);
+document.getElementById('prevBtn').addEventListener('click', () => step(-1));
+document.getElementById('nextBtn').addEventListener('click', () => step(1));
+dialog.addEventListener('click', (event) => {
+  if (event.target === dialog) dialog.close();
+});
+dialog.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1); }
+  if (event.key === 'ArrowRight') { event.preventDefault(); step(1); }
+});
+
+searchEl.addEventListener('input', () => {
+  query = searchEl.value;
+  render();
+  syncViewer();
+});
+tabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    activeSet = tab.dataset.set;
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    render();
+    syncViewer();
+  });
+});
+
+function toast(message) {
+  toastEl.textContent = message;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+}
+
+function currentEmoji() {
+  return visible.length ? EMOJIS[visible[pos]] : null;
+}
+
+async function copyImage() {
+  const e = currentEmoji();
+  if (!e) return;
+  const url = new URL(e.file, location.href).href;
+  if (!navigator.clipboard || !window.ClipboardItem) {
+    toast('此瀏覽器不支援直接複製圖片，請用「下載 PNG」');
+    return;
+  }
+  try {
+    // 先同步建立 ClipboardItem，Safari 需要在使用者手勢中建立
+    const blobPromise = fetch(url).then((res) => {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.blob();
+    });
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': blobPromise })]);
+    toast('已複製圖片，可直接貼上');
+  } catch (err1) {
+    try {
+      const blob = await (await fetch(url)).blob();
+      await navigator.clipboard.write([new ClipboardItem({ [blob.type || 'image/png']: blob })]);
+      toast('已複製圖片，可直接貼上');
+    } catch (err2) {
+      toast('複製失敗：瀏覽器不支援或未允許剪貼簿權限，請改用「下載 PNG」');
+    }
+  }
+}
+
+async function copyLink() {
+  const e = currentEmoji();
+  if (!e) return;
+  const url = new URL(e.file, location.href).href;
+  try {
+    await navigator.clipboard.writeText(url);
+    toast('已複製圖片連結');
+  } catch (err) {
+    const area = document.createElement('textarea');
+    area.value = url;
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      document.execCommand('copy');
+      toast('已複製圖片連結');
+    } catch (err2) {
+      toast('複製連結失敗，請手動複製網址');
+    }
+    area.remove();
+  }
+}
+
+document.getElementById('copyBtn').addEventListener('click', copyImage);
+document.getElementById('copyLinkBtn').addEventListener('click', copyLink);
+
+render();
+</script>
+</body>
+</html>
