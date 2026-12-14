@@ -23,18 +23,6 @@ h1{font-size:20px;margin:0;letter-spacing:.2px}
 .tab.active{background:#fff;color:var(--accent-dark);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .gh-link{font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff;white-space:nowrap}
 .gh-link:hover{border-color:#c8ccd2}
-.title-links{display:flex;align-items:center;gap:8px}
-#extract{max-width:1180px;margin:0 auto;padding:0 20px 24px;scroll-margin-top:120px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
-.panel h2{margin:0 0 6px;font-size:18px}
-.panel p{color:#4b5563;font-size:14px;line-height:1.75;margin:8px 0}
-.panel ol{color:#4b5563;font-size:14px;line-height:1.75;margin:8px 0;padding-left:22px}
-.panel code,.panel .code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.panel p code,.panel li code{font-size:12px;background:#f3f4f6;border-radius:5px;padding:1px 5px}
-.panel .code{display:block;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px 16px;font-size:12px;line-height:1.7;overflow-x:auto;white-space:pre;margin:10px 0;border:0}
-.panel .code code{background:transparent;color:inherit;padding:0;font-size:inherit}
-.panel-links{font-size:13px;margin:10px 0 0!important}
-.panel a{color:var(--accent-dark)}
 main{max-width:1180px;margin:0 auto;padding:20px}
 .count{font-size:13px;color:var(--muted);margin:0 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
@@ -82,10 +70,7 @@ footer a{color:#4b5563}
   <div class="header-inner">
     <div class="title-row">
       <h1>酷安內建 Emoji</h1>
-      <div class="title-links">
-        <a class="gh-link" href="#extract">自己拆</a>
-        <a class="gh-link" href="https://github.com/kizaki-R/coolapk-coomoji" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
+      <a class="gh-link" href="https://github.com/kizaki-R/coolapk-coomoji" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
     <p class="sub">點選任一張表情即可預覽、下載或複製圖片 · 96×96 透明 PNG · 共 <span id="totalCount"></span> 張</p>
     <div class="controls">
@@ -104,24 +89,6 @@ footer a{color:#4b5563}
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty">找不到符合的表情，試試其他關鍵字。</div>
 </main>
-
-<section id="extract" aria-labelledby="extract-title">
-  <div class="panel">
-    <h2 id="extract-title">你也能自己拆</h2>
-    <p>這包表情是直接從酷安 Android APK 的資源表（<code>resources.arsc</code>）中取出的。新版本推出後，你可以自己更新，不需要重新分析 APK：</p>
-    <ol>
-      <li>到 <a href="https://www.coolapk.com/" target="_blank" rel="noopener">酷安官網</a> 按「立即下載酷安Android版」，取得最新 APK。</li>
-      <li>安裝依賴，然後執行下方指令（把 APK 路徑換成實際檔案位置）。</li>
-    </ol>
-    <pre class="code"><code>git clone https://github.com/kizaki-R/coolapk-coomoji.git
-cd coolapk-coomoji
-pip install -r scripts/requirements.txt
-python scripts/extract_coolapk_emojis.py /path/to/CoolApk-新版本.apk -o coolapk-emojis</code></pre>
-    <p>腳本會自動產生 <code>酷安表情/</code>、<code>牛牛表情/</code>、預覽拼圖、<code>labels.json</code> 與這頁畫廊的 <code>index.html</code>。只要酷安仍沿用 <code>coolapk_emotion_*</code>、<code>niuniu_emotion_*</code> 的資源命名，就不需要修改程式碼；若表情改成遠端下載、加密容器或更換前綴，才需要調整腳本。</p>
-    <p>需求：Python 3.9+（本專案以 Python 3.12 測試）。</p>
-    <p class="panel-links"><a href="https://github.com/kizaki-R/coolapk-coomoji/blob/main/scripts/extract_coolapk_emojis.py" target="_blank" rel="noopener">提取腳本</a> · <a href="https://github.com/kizaki-R/coolapk-coomoji/blob/main/README.md" target="_blank" rel="noopener">完整說明</a></p>
-  </div>
-</section>
 
 <footer>
   圖片提取自 Coolapk Android 16.7.5，著作權屬於酷安及其創作者，僅供個人收藏與研究，請勿商用。
