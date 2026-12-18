@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T15:04:54Z",
+  "updated_at": "2026-12-18T20:34:42Z",
   "namespace": "kizaki-r-coolapk-coomoji",
   "items": {
     "coolapk/1_hahaha": {
@@ -256,7 +256,7 @@
     },
     "coolapk/64_shounuehuaji": {
       "dl": 0,
-      "cp": 0
+      "cp": 1
     },
     "coolapk/65_coshuaji": {
       "dl": 0,
@@ -657,6 +657,6 @@
   },
   "totals": {
     "dl": 1,
-    "cp": 3
+    "cp": 4
   }
 }
