@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T06:50:54Z",
+  "updated_at": "2027-01-01T16:42:02Z",
   "namespace": "kizaki-r-coolapk-coomoji",
   "items": {
     "coolapk/1_hahaha": {
@@ -15,7 +15,7 @@
       "cp": 0
     },
     "coolapk/4_liulei": {
-      "dl": 0,
+      "dl": 1,
       "cp": 0
     },
     "coolapk/5_keai": {
@@ -255,8 +255,8 @@
       "cp": 0
     },
     "coolapk/64_shounuehuaji": {
-      "dl": 0,
-      "cp": 1
+      "dl": 7,
+      "cp": 9
     },
     "coolapk/65_coshuaji": {
       "dl": 0,
@@ -656,7 +656,7 @@
     }
   },
   "totals": {
-    "dl": 1,
-    "cp": 4
+    "dl": 9,
+    "cp": 12
   }
 }
